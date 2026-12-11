@@ -13,7 +13,8 @@ project:
 website:
   title: "Python Path"
   description: "Learn Python step by step – right in your browser."
-  site-url: "https://example.github.io/python-path/"   # TODO: nach dem ersten Push anpassen
+  site-url: "https://n-w-g.github.io/Learning-Python/"
+  repo-url: "https://github.com/N-W-G/Learning-Python"
   page-navigation: true
   bread-crumbs: false
   search:
