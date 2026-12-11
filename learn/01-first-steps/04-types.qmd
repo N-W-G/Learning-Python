@@ -1,0 +1,92 @@
+---
+title: "Types and Converting"
+description: "Why \"5\" + 5 doesn't work, and how to fix it."
+engine: markdown
+---
+
+Every value in Python has a **type**. You can ask for it with `type()`:
+
+```python
+print(type("hello"))  # <class 'str'>
+print(type(42))       # <class 'int'>
+print(type(3.14))     # <class 'float'>
+```
+
+The type decides what you can do with a value. `+` adds numbers, but **glues strings together**:
+
+```python
+print(2 + 3)       # 5
+print("2" + "3")   # 23
+```
+
+Mixing them causes an error:
+
+```python
+print("Age: " + 30)
+# TypeError: can only concatenate str (not "int") to str
+```
+
+## Converting
+
+You can convert values with the type's name:
+
+| Function | Converts to | Example | Result |
+|---|---|---|---|
+| `str(x)` | string | `str(30)` | `"30"` |
+| `int(x)` | integer | `int("42")` | `42` |
+| `float(x)` | decimal number | `float("2.5")` | `2.5` |
+
+```python
+age = 30
+print("Age: " + str(age))   # Age: 30
+```
+
+## Your turn
+
+**Exercise 1:** `a` and `b` are strings that contain numbers. Store their **sum as a number** in `result`. The result should be `100`, not `"5050"`.
+
+```{py-exercise}
+#| label: types-sum
+#| task: Convert two numeric strings to int and add them.
+a = "50"
+b = "50"
+result = a + b   # fix this line
+
+## TESTS ##
+assert result != "5050", 'You glued the strings together ("5050"). Convert them to numbers first.'
+assert result == 100, f"result should be the number 100, but it is {result!r}."
+assert type(result) == int, "result should be an int."
+```
+
+::: {.hint}
+`int("50")` turns the string `"50"` into the number `50`.
+:::
+
+::: {.solution}
+```python
+result = int(a) + int(b)
+```
+:::
+
+**Exercise 2:** Print the sentence `I have 3 cats.` using the variable `cats`. Fix the error in the code.
+
+```{py-exercise}
+#| label: types-cats
+#| task: Fix the TypeError by converting cats to str inside print.
+cats = 3
+print("I have " + cats + " cats.")
+
+## TESTS ##
+assert _output.strip() == "I have 3 cats.", f"Expected 'I have 3 cats.' but got {_output.strip()!r}."
+```
+
+::: {.hint}
+You can only glue strings to strings. Which value is not a string?
+:::
+
+::: {.solution}
+```python
+cats = 3
+print("I have " + str(cats) + " cats.")
+```
+:::

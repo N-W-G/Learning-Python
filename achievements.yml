@@ -1,0 +1,98 @@
+# Erfolge – werden von lernpfad.js ausgewertet.
+# rule-Typen:
+#   solved: n          n Aufgaben gelöst (gesamt)
+#   module: <ordner>   alle Aufgaben eines Lern-Moduls gelöst
+#   all-modules: true  alle Lern-Module komplett
+#   practice: <ordner> alle Aufgaben einer Übungsstufe gelöst
+#   first-try: n       n Aufgaben beim ersten Versuch gelöst
+#   no-help: n         n Aufgaben ohne Hinweis/Lösung gelöst
+#   comeback: n        eine Aufgabe nach mind. n Fehlversuchen doch gelöst
+#   streak: n          an n Tagen in Folge geübt
+#   xp: n              n XP gesammelt
+#   hour: [von, bis]   eine Aufgabe zwischen von:00 und bis:00 Uhr gelöst
+# secret: true -> Titel/Beschreibung bleiben bis zum Freischalten verborgen
+
+- id: hello-world
+  icon: "👋"
+  title: "Hello, World!"
+  description: "Solve your very first exercise."
+  rule: { solved: 1 }
+
+- id: warming-up
+  icon: "🔥"
+  title: "Warming Up"
+  description: "Solve 10 exercises."
+  rule: { solved: 10 }
+
+- id: fifty
+  icon: "🏃"
+  title: "In the Flow"
+  description: "Solve 50 exercises."
+  rule: { solved: 50 }
+
+- id: sharpshooter
+  icon: "🎯"
+  title: "Sharpshooter"
+  description: "Solve 5 exercises on the first try."
+  rule: { first-try: 5 }
+
+- id: no-cheat-sheet
+  icon: "🧠"
+  title: "No Cheat Sheet"
+  description: "Solve 10 exercises without opening a hint or the solution."
+  rule: { no-help: 10 }
+
+- id: bug-hunter
+  icon: "🐛"
+  title: "Bug Hunter"
+  description: "Keep going: solve an exercise after 5 or more failed attempts."
+  rule: { comeback: 5 }
+
+- id: module-first-steps
+  icon: "🌱"
+  title: "First Steps"
+  description: "Complete the module “First Steps”."
+  rule: { module: 01-first-steps }
+
+- id: module-strings
+  icon: "🧵"
+  title: "String Theory"
+  description: "Complete the module “Working with Text”."
+  rule: { module: 02-strings }
+
+- id: practice-easy
+  icon: "🥉"
+  title: "Practice Makes Progress"
+  description: "Solve every easy practice exercise."
+  rule: { practice: 1-easy }
+
+- id: streak-3
+  icon: "📅"
+  title: "Habit Forming"
+  description: "Practice on 3 days in a row."
+  rule: { streak: 3 }
+
+- id: streak-7
+  icon: "🗓️"
+  title: "One Week Strong"
+  description: "Practice on 7 days in a row."
+  rule: { streak: 7 }
+
+- id: xp-500
+  icon: "💎"
+  title: "Collector"
+  description: "Earn 500 XP."
+  rule: { xp: 500 }
+
+- id: night-owl
+  icon: "🦉"
+  title: "Night Owl"
+  description: "Solve an exercise between midnight and 4 a.m."
+  rule: { hour: [0, 4] }
+  secret: true
+
+- id: graduate
+  icon: "🎓"
+  title: "Pythonista"
+  description: "Complete every module of the course."
+  rule: { all-modules: true }

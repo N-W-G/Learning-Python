@@ -1,0 +1,79 @@
+---
+title: "String Methods"
+description: "upper, lower, strip, replace, split – your text toolbox."
+engine: markdown
+---
+
+Strings come with built-in **methods**, functions that belong to the string. You call them with a dot:
+
+| Method | What it does | Example | Result |
+|---|---|---|---|
+| `.upper()` | all upper case | `"hi".upper()` | `"HI"` |
+| `.lower()` | all lower case | `"Hi".lower()` | `"hi"` |
+| `.strip()` | removes spaces at both ends | `"  hi ".strip()` | `"hi"` |
+| `.replace(a, b)` | replaces `a` with `b` | `"cat".replace("c", "h")` | `"hat"` |
+| `.count(x)` | how often `x` appears | `"banana".count("a")` | `3` |
+| `.startswith(x)` | starts with `x`? | `"Python".startswith("Py")` | `True` |
+
+Methods don't change the original string. They return a **new** one:
+
+```python
+name = "ada"
+name.upper()
+print(name)          # ada – unchanged!
+name = name.upper()
+print(name)          # ADA
+```
+
+Methods can be chained:
+
+```python
+messy = "   hELLo WoRLD  "
+print(messy.strip().lower())   # hello world
+```
+
+## Your turn
+
+**Exercise 1:** A user typed their e-mail address carelessly. Clean it up: remove the spaces at both ends and make everything lower case. Store the result in `clean`.
+
+```{py-exercise}
+#| label: meth-email
+#| task: Normalize an e-mail with strip() and lower().
+email = "   Ada.Lovelace@Example.COM  "
+clean = email
+
+## TESTS ##
+assert clean == "ada.lovelace@example.com", f"Expected 'ada.lovelace@example.com' but got {clean!r}."
+```
+
+::: {.hint}
+You can chain: `email.strip().lower()`.
+:::
+
+::: {.solution}
+```python
+clean = email.strip().lower()
+```
+:::
+
+**Exercise 2:** Count how many times the letter `"e"` appears in the sentence (upper **and** lower case). Store it in `count_e`.
+
+```{py-exercise}
+#| label: meth-count
+#| task: Count e/E in a sentence using lower() and count().
+sentence = "Every elephant enjoys evening exercise."
+count_e = 0
+
+## TESTS ##
+assert count_e == 10, f"There are 10 e's (counting E too), but count_e is {count_e}."
+```
+
+::: {.hint}
+`.count("e")` only finds lower-case e's. Make the whole sentence lower case first.
+:::
+
+::: {.solution}
+```python
+count_e = sentence.lower().count("e")
+```
+:::

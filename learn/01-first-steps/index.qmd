@@ -1,0 +1,12 @@
+---
+title: "1 · First Steps"
+short-title: "First Steps"
+icon: "🌱"
+description: "Your first lines of Python: printing text, variables, numbers and fixing errors."
+toc: false
+---
+
+In this module you write your very first programs. You'll learn how to make Python **print** something, how to store values in **variables**, how to **calculate**, and how to read **error messages** without panicking.
+
+::: {#lp-this-module}
+:::

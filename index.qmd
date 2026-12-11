@@ -1,0 +1,16 @@
+---
+title: "Learn Python, one step at a time"
+subtitle: "Short lessons, real exercises that check your code instantly, and progress you can see."
+toc: false
+page-layout: article
+---
+
+::: {#lp-dashboard}
+:::
+
+## How it works
+
+1. **Read a short lesson.** Every lesson explains one idea with small examples.
+2. **Solve the exercises.** Write your code in the editor and press **Check**. Your code runs right in your browser, so you don't need to install anything.
+3. **Stuck?** Open a **💡 hint**. If you still can't solve it, the **🔑 solution** unlocks after a few attempts.
+4. **Collect XP and achievements** and keep your streak going. Your progress is saved in this browser.

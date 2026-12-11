@@ -1,0 +1,12 @@
+---
+title: "Hard"
+short-title: "Hard"
+icon: "🥇"
+description: "Small programs that need a plan before you write code."
+toc: false
+---
+
+Small programs that need a plan before you write code.
+
+::: {#lp-this-module}
+:::

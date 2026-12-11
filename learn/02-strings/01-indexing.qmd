@@ -1,0 +1,119 @@
+---
+title: "Length, Indexing and Slicing"
+description: "Getting single characters and pieces out of a string."
+engine: markdown
+---
+
+`len()` tells you how many characters a string has, and spaces count too:
+
+```python
+word = "Python"
+print(len(word))        # 6
+print(len("Hi there"))  # 8
+```
+
+## Indexing
+
+Every character has a position, its **index**. Python starts counting at **0**:
+
+```
+ P   y   t   h   o   n
+ 0   1   2   3   4   5
+-6  -5  -4  -3  -2  -1
+```
+
+```python
+word = "Python"
+print(word[0])    # P   (first character)
+print(word[3])    # h
+print(word[-1])   # n   (negative = counted from the end)
+```
+
+## Slicing
+
+With `[start:stop]` you get a piece of the string. The character at `stop` is **not** included:
+
+```python
+word = "Python"
+print(word[0:2])  # Py
+print(word[2:])   # thon   (from 2 to the end)
+print(word[:4])   # Pyth   (from the start up to 4)
+print(word[::-1]) # nohtyP (backwards!)
+```
+
+## Your turn
+
+**Exercise 1:** Store the **first** and the **last** character of `name` in `first` and `last`. Your code must also work for other names, so don't type the letters yourself.
+
+```{py-exercise}
+#| label: str-first-last
+#| task: Get first and last character of a string with indexing.
+name = "Grace"
+first = ""
+last = ""
+
+## TESTS ##
+assert first == "G", f"first should be 'G', but it is {first!r}."
+assert last == "e", f"last should be 'e', but it is {last!r}."
+```
+
+::: {.hint}
+The first character has index `0`. For the last one, try a negative index.
+:::
+
+::: {.solution}
+```python
+first = name[0]
+last = name[-1]
+```
+:::
+
+**Exercise 2:** Extract the year, month and day from the date string. Each should be a **string**, for example `year` should be `"2026"`.
+
+```{py-exercise}
+#| label: str-date
+#| task: Slice "2026-12-24" into year, month and day strings.
+date = "2026-12-24"
+year = ""
+month = ""
+day = ""
+
+## TESTS ##
+assert year == "2026", f"year should be '2026', got {year!r}."
+assert month == "12", f"month should be '12', got {month!r}."
+assert day == "24", f"day should be '24', got {day!r}."
+```
+
+::: {.hint}
+Write the indexes above the characters: `2`=0, `0`=1, … `-`=4, … The year is `date[0:4]`.
+:::
+
+::: {.solution}
+```python
+year = date[0:4]
+month = date[5:7]
+day = date[8:10]
+```
+:::
+
+**Exercise 3:** A **palindrome** reads the same forwards and backwards, like `"level"`. Set `is_palindrome` to `True` or `False` by **comparing** `word` with its reversed version.
+
+```{py-exercise}
+#| label: str-palindrome
+#| task: Check if word is a palindrome using slicing [::-1] and ==.
+word = "level"
+is_palindrome = None
+
+## TESTS ##
+assert is_palindrome is True, "For 'level', is_palindrome should be True. Compare word with word[::-1]."
+```
+
+::: {.hint}
+`word[::-1]` is the reversed word. `==` compares two values and gives `True` or `False`.
+:::
+
+::: {.solution}
+```python
+is_palindrome = word == word[::-1]
+```
+:::

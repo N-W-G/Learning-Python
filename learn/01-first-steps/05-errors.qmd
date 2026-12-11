@@ -1,0 +1,89 @@
+---
+title: "Reading Error Messages"
+description: "Errors are normal. Here's how to read them and fix your code."
+engine: markdown
+---
+
+Every programmer sees error messages all day. They aren't a sign that you're bad at this. They are Python **telling you exactly what went wrong**. The trick is to read them from the **bottom up**:
+
+```
+Traceback (most recent call last):
+  File "<student>", line 2, in <module>
+NameError: name 'pritn' is not defined
+```
+
+- The **last line** names the type of error and gives a short explanation.
+- `line 2` tells you **where** to look.
+
+## The most common errors
+
+| Error | Typical cause | Example |
+|---|---|---|
+| `SyntaxError` | Something is written wrong: a missing bracket or quote | `print("Hi"` |
+| `NameError` | A typo, or a variable used before it was created | `pritn("Hi")` |
+| `TypeError` | Values of the wrong type combined | `"Age: " + 30` |
+| `IndentationError` | Wrong spaces at the start of a line | ` print("Hi")` |
+
+## Your turn: Bug hunt 🐛
+
+Each of these programs has bugs. Run it, read the error, fix it, and repeat until all tests pass.
+
+**Exercise 1:** This program should print `Python is great!` three times.
+
+```{py-exercise}
+#| label: err-three
+#| task: Fix syntax and name errors so the program prints "Python is great!" three times.
+message = "Python is great!
+print(mesage)
+print(message)
+Print(message)
+
+## TESTS ##
+lines = _output.strip().splitlines()
+assert len(lines) == 3, f"Expected 3 lines of output, got {len(lines)}."
+assert all(l == "Python is great!" for l in lines), "Every line should be: Python is great!"
+```
+
+::: {.hint}
+There are **three** bugs: a missing quote, a typo in a variable name and an upper-case letter that should be lower case.
+:::
+
+::: {.solution}
+```python
+message = "Python is great!"
+print(message)
+print(message)
+print(message)
+```
+:::
+
+**Exercise 2:** This program should calculate the average of three test scores and store it in `average`.
+
+```{py-exercise}
+#| label: err-average
+#| task: Fix the bugs so that average is the mean of three scores (string conversion and operator precedence).
+score1 = 80
+score2 = "90"
+score3 = 70
+average = score1 + score2 + score3 / 3
+
+## TESTS ##
+assert average == 80, f"The average of 80, 90 and 70 is 80, but average is {average!r}."
+```
+
+::: {.hint}
+First fix the `TypeError`: one score is a string.
+:::
+
+::: {.hint}
+Once the error is gone the result is still wrong. Remember that `/` is calculated before `+`. Use brackets.
+:::
+
+::: {.solution}
+```python
+score1 = 80
+score2 = 90
+score3 = 70
+average = (score1 + score2 + score3) / 3
+```
+:::

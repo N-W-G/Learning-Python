@@ -1,0 +1,91 @@
+---
+title: "Hello, Python!"
+description: "Your first program: making Python print text."
+engine: markdown
+---
+
+A **program** is a list of instructions that the computer runs from top to bottom. The simplest instruction in Python is `print()`, which shows something on the screen.
+
+```python
+print("Hello, World!")
+```
+
+Output:
+
+```
+Hello, World!
+```
+
+Some things to notice:
+
+- `print` is a **function**. You call it by writing its name followed by round brackets `( )`.
+- The text inside the brackets is a **string**. Strings are always wrapped in quotes. You can use `"double"` or `'single'` quotes, as long as you start and end with the same kind.
+- Upper and lower case matter. `Print("Hi")` does **not** work. It has to be `print`.
+
+Every `print()` starts a new line:
+
+```python
+print("Line one")
+print("Line two")
+```
+
+```
+Line one
+Line two
+```
+
+## Your turn
+
+Write your code in the editor and press **Check**. If something is wrong, you'll see which test failed.
+
+**Exercise 1:** Make the program print exactly `Hello, World!`
+
+```{py-exercise}
+#| label: hello-world
+#| task: Print exactly "Hello, World!"
+# Write your code below this line
+
+## TESTS ##
+assert _output.strip() != "", "Your program didn't print anything yet. Use print(...)."
+assert _output.strip() == "Hello, World!", "Check the spelling, the comma and the exclamation mark: Hello, World!"
+```
+
+::: {.hint}
+Text always goes inside quotes: `print("...")`.
+:::
+
+::: {.solution}
+```python
+print("Hello, World!")
+```
+:::
+
+**Exercise 2:** Print these two lines. Each line needs its own `print()`.
+
+```
+I am learning Python.
+This is fun!
+```
+
+```{py-exercise}
+#| label: hello-two-lines
+#| task: Print two given lines with two print calls.
+# Write your code below this line
+
+## TESTS ##
+lines = _output.strip().splitlines()
+assert len(lines) == 2, f"Expected 2 lines of output, but got {len(lines)}."
+assert lines[0] == "I am learning Python.", "The first line isn't quite right."
+assert lines[1] == "This is fun!", "The second line isn't quite right."
+```
+
+::: {.hint}
+Call `print()` twice, once for each line.
+:::
+
+::: {.solution}
+```python
+print("I am learning Python.")
+print("This is fun!")
+```
+:::

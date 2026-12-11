@@ -1,0 +1,43 @@
+---
+title: "Username Generator"
+description: "Combining slicing, string methods and f-strings."
+engine: markdown
+xp: 40
+---
+
+Uses: **Modules 1–2**.
+
+A school creates usernames like this:
+
+- the first **3 letters** of the first name,
+- the first **3 letters** of the last name,
+- the **last two digits** of the birth year,
+- everything in **lower case**.
+
+So *Grace Hopper, 1906* becomes `grahop06`.
+
+```{py-exercise}
+#| label: pr-m-username
+#| task: Build a username from first 3 letters of first and last name plus last two digits of the year, lower case.
+first_name = "Grace"
+last_name = "Hopper"
+year = 1906
+username = ""
+
+## TESTS ##
+assert username == "grahop06", f"Expected 'grahop06' but got {username!r}."
+```
+
+::: {.hint}
+`year` is a number. You can't slice numbers, so convert it with `str(year)` first.
+:::
+
+::: {.hint}
+`str(year)[-2:]` gives the last two characters. Put all the pieces together in an f-string and call `.lower()` on the result.
+:::
+
+::: {.solution}
+```python
+username = f"{first_name[:3]}{last_name[:3]}{str(year)[-2:]}".lower()
+```
+:::

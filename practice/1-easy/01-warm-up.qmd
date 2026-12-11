@@ -1,0 +1,80 @@
+---
+title: "Warm-up"
+description: "Printing, variables and arithmetic."
+engine: markdown
+---
+
+Uses: **Module 1** (print, variables, numbers).
+
+**Exercise 1:** Convert `celsius` to Fahrenheit and store it in `fahrenheit`. The formula is *F = C × 9 / 5 + 32*.
+
+```{py-exercise}
+#| label: pr-e-fahrenheit
+#| task: Convert celsius to fahrenheit with F = C * 9 / 5 + 32.
+celsius = 25
+fahrenheit = 0
+
+## TESTS ##
+assert abs(fahrenheit - 77) < 1e-9, f"25 °C is 77 °F, but fahrenheit is {fahrenheit}."
+```
+
+::: {.hint}
+Translate the formula directly: `celsius * 9 / 5 + 32`.
+:::
+
+::: {.solution}
+```python
+fahrenheit = celsius * 9 / 5 + 32
+```
+:::
+
+**Exercise 2:** Is `number` even? Store `True` or `False` in `is_even`.
+
+```{py-exercise}
+#| label: pr-e-even
+#| task: Decide whether number is even using % and ==.
+number = 1234
+is_even = None
+
+## TESTS ##
+assert is_even is True, "1234 is even, so is_even should be True."
+```
+
+::: {.hint}
+A number is even if the remainder of dividing by 2 is `0`.
+:::
+
+::: {.solution}
+```python
+is_even = number % 2 == 0
+```
+:::
+
+**Exercise 3:** Print a little box exactly like this, using **three** `print()` calls:
+
+```
++-----+
+| Hi! |
++-----+
+```
+
+```{py-exercise}
+#| label: pr-e-box
+#| task: Print a 3-line ASCII box.
+# your code
+
+## TESTS ##
+assert _output.rstrip("\n").splitlines() == ["+-----+", "| Hi! |", "+-----+"], "The box doesn't match exactly. Check spaces and dashes."
+```
+
+::: {.hint}
+The top and bottom line are the same: `"+-----+"` (five dashes).
+:::
+
+::: {.solution}
+```python
+print("+-----+")
+print("| Hi! |")
+print("+-----+")
+```
+:::

@@ -1,0 +1,12 @@
+---
+title: "2 · Working with Text"
+short-title: "Working with Text"
+icon: "🧵"
+description: "Strings in depth: length, indexing, slicing, f-strings and useful string methods."
+toc: false
+---
+
+Text is everywhere: names, messages, files, websites. In this module you'll learn how to take strings apart, put them together and change them.
+
+::: {#lp-this-module}
+:::

@@ -1,0 +1,67 @@
+project:
+  type: website
+  output-dir: _site
+  # Erzeugt course.json (Kursstruktur für Fortschritt & Erfolge) aus den .qmd-Dateien
+  pre-render: scripts/build_course.py
+  resources:
+    - course.json
+  render:
+    - "*.qmd"
+    - "!README.md"
+    - "!CLAUDE.md"
+
+website:
+  title: "Python Path"
+  description: "Learn Python step by step – right in your browser."
+  site-url: "https://example.github.io/python-path/"   # TODO: nach dem ersten Push anpassen
+  page-navigation: true
+  bread-crumbs: false
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      - text: "Learn"
+        href: learn/index.qmd
+      - text: "Practice"
+        href: practice/index.qmd
+      - text: "Progress"
+        href: progress.qmd
+    right:
+      # Wird von lernpfad.js mit Streak / XP / Fortschrittsbalken befüllt
+      - text: "&nbsp;"
+        href: progress.qmd
+  sidebar:
+    - id: learn
+      title: "Learn"
+      style: docked
+      collapse-level: 1
+      contents:
+        - learn/index.qmd
+        - auto: "learn/*/"
+    - id: practice
+      title: "Practice"
+      style: docked
+      contents:
+        - practice/index.qmd
+        - auto: "practice/*/"
+  page-footer:
+    center: "Exercises run in your browser with [Pyodide](https://pyodide.org). Progress is saved only in this browser."
+
+format:
+  html:
+    theme:
+      light: [morph, theme/custom.scss]
+    toc: true
+    toc-title: "On this page"
+    code-copy: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    lang: en
+
+filters:
+  - lernpfad
+
+# Einstellungen der lokal kopierten CTM-Extensions
+py-exercise:
+  show-test-hints: true

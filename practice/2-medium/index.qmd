@@ -1,0 +1,12 @@
+---
+title: "Medium"
+short-title: "Medium"
+icon: "🥈"
+description: "Combine several ideas from the course."
+toc: false
+---
+
+Combine several ideas from the course.
+
+::: {#lp-this-module}
+:::

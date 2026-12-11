@@ -1,0 +1,82 @@
+---
+title: "f-Strings"
+description: "The easiest way to put values into text."
+engine: markdown
+---
+
+Gluing strings with `+` and `str()` gets tedious quickly:
+
+```python
+name = "Ada"
+age = 36
+print("My name is " + name + " and I am " + str(age) + " years old.")
+```
+
+**f-strings** make this much easier. Put an `f` in front of the quotes and write variables in curly braces `{ }`:
+
+```python
+print(f"My name is {name} and I am {age} years old.")
+```
+
+You can even calculate inside the braces:
+
+```python
+price = 4.5
+print(f"Two coffees cost {price * 2} euros.")   # Two coffees cost 9.0 euros.
+```
+
+## Formatting numbers
+
+After a colon you can say *how* a value should look. `:.2f` means “2 digits after the dot”:
+
+```python
+pi = 3.14159265
+print(f"Pi is about {pi:.2f}")   # Pi is about 3.14
+```
+
+## Your turn
+
+**Exercise 1:** Use **one** f-string to print `Ada is 36 years old.` with the variables.
+
+```{py-exercise}
+#| label: fstr-age
+#| task: Print "<name> is <age> years old." with an f-string.
+name = "Ada"
+age = 36
+# print the sentence here
+
+## TESTS ##
+assert _output.strip() == "Ada is 36 years old.", f"Expected 'Ada is 36 years old.' but got {_output.strip()!r}."
+```
+
+::: {.hint}
+`print(f"{name} ...")`
+:::
+
+::: {.solution}
+```python
+print(f"{name} is {age} years old.")
+```
+:::
+
+**Exercise 2:** Store a receipt line in `line`. It should look like `Total: 12.50 EUR`, always with **two** decimal places.
+
+```{py-exercise}
+#| label: fstr-receipt
+#| task: Build "Total: 12.50 EUR" with an f-string and :.2f formatting.
+total = 12.5
+line = ""
+
+## TESTS ##
+assert line == "Total: 12.50 EUR", f"Expected 'Total: 12.50 EUR' but got {line!r}."
+```
+
+::: {.hint}
+Use `{total:.2f}` inside the f-string.
+:::
+
+::: {.solution}
+```python
+line = f"Total: {total:.2f} EUR"
+```
+:::

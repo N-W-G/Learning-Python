@@ -1,0 +1,129 @@
+---
+title: "Variables"
+description: "Storing values under a name so you can use them later."
+engine: markdown
+---
+
+A **variable** is a name for a value. You create it with a single equals sign `=`:
+
+```python
+name = "Ada"
+age = 36
+print(name)
+print(age)
+```
+
+```
+Ada
+36
+```
+
+Read `name = "Ada"` as *“name gets the value `"Ada"`”*. It's an **assignment**, not a comparison as in maths.
+
+Notice that `print(name)` has **no quotes**. Without quotes Python looks up the variable. With quotes, `print("name")` would print the word *name*.
+
+## Changing a variable
+
+A variable can get a new value at any time. The old value is replaced:
+
+```python
+score = 10
+score = score + 5
+print(score)   # 15
+```
+
+The line `score = score + 5` means: take the current value of `score`, add 5, and store the result in `score` again.
+
+Everything after a `#` is a **comment**. Python ignores it, and it's there to explain things to humans.
+
+## Rules for names
+
+- Use letters, digits and `_`, but don't start with a digit: `player_1` is fine, `1player` is not.
+- No spaces: write `first_name`, not `first name`.
+- Names are case sensitive: `Name` and `name` are two different variables.
+
+## Your turn
+
+**Exercise 1:** Create a variable `city` with the value `"Berlin"` and a variable `population` with the value `3700000`.
+
+```{py-exercise}
+#| label: var-city
+#| task: Create variables city = "Berlin" and population = 3700000.
+# Create the two variables here
+
+## TESTS ##
+assert "city" in globals(), "There is no variable called city yet."
+assert city == "Berlin", f'city should be "Berlin", but it is {city!r}.'
+assert "population" in globals(), "There is no variable called population yet."
+assert population == 3700000, f"population should be 3700000, but it is {population!r}. (No quotes, no dots or commas!)"
+```
+
+::: {.hint}
+Numbers are written **without** quotes, and without thousands separators: `3700000`.
+:::
+
+::: {.solution}
+```python
+city = "Berlin"
+population = 3700000
+```
+:::
+
+**Exercise 2:** The variable `coins` starts at `20`. You find 15 more coins and then spend 8. Update `coins` in **two** steps, using `coins = coins ...`, so that it ends up with the right amount.
+
+```{py-exercise}
+#| label: var-coins
+#| task: Update coins (start 20) by +15 and then -8 using reassignment.
+coins = 20
+# found 15 coins:
+
+# spent 8 coins:
+
+## TESTS ##
+assert coins == 27, f"coins should be 27 at the end, but it is {coins}."
+```
+
+::: {.hint}
+Finding coins: `coins = coins + 15`. Now do the same for spending.
+:::
+
+::: {.solution}
+```python
+coins = 20
+coins = coins + 15
+coins = coins - 8
+```
+:::
+
+**Exercise 3:** Swap the values of `a` and `b`, so that afterwards `a` is `"right"` and `b` is `"left"`. Don't type the words again. Use a third variable instead.
+
+```{py-exercise}
+#| label: var-swap
+#| task: Swap two variables using a temporary variable, without retyping the values.
+a = "left"
+b = "right"
+# swap them here
+
+## TESTS ##
+assert a == "right" and b == "left", f"After swapping, a should be 'right' and b should be 'left'. Now a={a!r}, b={b!r}."
+```
+
+::: {.hint}
+If you write `a = b` first, the old value of `a` is lost. Save it in a helper variable first, e.g. `temp = a`.
+:::
+
+::: {.hint}
+The order is: `temp = a`, then `a = b`, then `b = temp`.
+:::
+
+::: {.solution}
+```python
+a = "left"
+b = "right"
+temp = a
+a = b
+b = temp
+```
+
+By the way, Python also has a shortcut for this: `a, b = b, a`.
+:::

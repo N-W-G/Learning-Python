@@ -1,0 +1,12 @@
+---
+title: "Easy"
+short-title: "Easy"
+icon: "🥉"
+description: "Short warm-ups using one or two concepts."
+toc: false
+---
+
+Short warm-ups using one or two concepts.
+
+::: {#lp-this-module}
+:::

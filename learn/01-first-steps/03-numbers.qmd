@@ -1,0 +1,90 @@
+---
+title: "Calculating with Numbers"
+description: "Arithmetic operators, integers and decimal numbers."
+engine: markdown
+---
+
+Python is a very good calculator:
+
+| Operator | Meaning | Example | Result |
+|---|---|---|---|
+| `+` | plus | `7 + 2` | `9` |
+| `-` | minus | `7 - 2` | `5` |
+| `*` | times | `7 * 2` | `14` |
+| `/` | divided by | `7 / 2` | `3.5` |
+| `//` | whole-number division | `7 // 2` | `3` |
+| `%` | remainder (“modulo”) | `7 % 2` | `1` |
+| `**` | power | `7 ** 2` | `49` |
+
+Python follows the usual order of operations: `*` and `/` come before `+` and `-`. Use brackets when you want something else: `(2 + 3) * 4` is `20`.
+
+## Two kinds of numbers
+
+- **Integers** (`int`) are whole numbers: `3`, `-12`, `2024`.
+- **Floats** (`float`) are decimal numbers. Python writes them with a **dot**, not a comma: `3.5`, `0.25`.
+
+The division `/` always gives a float, even if the result is whole: `6 / 3` is `2.0`.
+
+## Remainder `%`
+
+`%` gives the remainder of a division. It's more useful than it looks:
+
+```python
+print(17 % 5)   # 2, because 17 = 3 * 5 + 2
+print(10 % 2)   # 0, so 10 is even
+print(11 % 2)   # 1, so 11 is odd
+```
+
+## Your turn
+
+**Exercise 1:** A film is `135` minutes long. Calculate how many **full hours** (`hours`) and how many **remaining minutes** (`minutes`) that is. Use `//` and `%`, and don't just type the answer.
+
+```{py-exercise}
+#| label: num-film
+#| task: Split total_minutes into full hours and remaining minutes using // and %.
+total_minutes = 135
+hours = 0      # replace 0 with a calculation
+minutes = 0    # replace 0 with a calculation
+
+## TESTS ##
+assert hours == 2, f"135 minutes contain 2 full hours, but hours is {hours}."
+assert minutes == 15, f"After 2 hours, 15 minutes remain, but minutes is {minutes}."
+```
+
+::: {.hint}
+How many times does 60 fit into `total_minutes`? That's `total_minutes // 60`.
+:::
+
+::: {.solution}
+```python
+total_minutes = 135
+hours = total_minutes // 60
+minutes = total_minutes % 60
+```
+:::
+
+**Exercise 2:** A pizza costs `9.50` and you buy `3` of them. Delivery costs `2.90` (only once). Store the total price in `total`.
+
+```{py-exercise}
+#| label: num-pizza
+#| task: Compute total = 3 pizzas at 9.50 plus 2.90 delivery.
+price = 9.50
+count = 3
+delivery = 2.90
+total = 0   # calculate the total here
+
+## TESTS ##
+assert abs(total - 31.40) < 0.001, f"The total should be 31.40, but it is {total}. Remember: delivery is paid only once."
+```
+
+::: {.hint}
+First multiply price and count, then add the delivery.
+:::
+
+::: {.solution}
+```python
+total = price * count + delivery
+```
+
+Floats aren't always exact in computers: `9.5 * 3 + 2.9` gives `31.4`, but some calculations show tiny rounding errors like `0.30000000000000004`. That's normal, so don't worry about it.
+:::

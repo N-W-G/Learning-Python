@@ -1,0 +1,8 @@
+---
+title: "Practice"
+subtitle: "Extra exercises to train what you've learned, from easy to hard. They give more XP than lesson exercises."
+toc: false
+---
+
+::: {#lp-practice}
+:::

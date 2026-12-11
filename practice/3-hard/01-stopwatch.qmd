@@ -1,0 +1,39 @@
+---
+title: "Stopwatch Display"
+description: "Arithmetic with // and %, plus number formatting."
+engine: markdown
+xp: 75
+---
+
+Uses: **Modules 1–2**.
+
+A stopwatch counts seconds. Convert `seconds` into a display string `display` in the form `HH:MM:SS`. Every part always has **two digits**, so `3725` seconds becomes `"01:02:05"`.
+
+New: in an f-string `{n:02d}` prints the whole number `n` with at least 2 digits, padded with a leading zero (`5` → `05`).
+
+```{py-exercise}
+#| label: pr-h-stopwatch
+#| task: Format seconds as HH:MM:SS with // and % and {n:02d}.
+seconds = 3725
+display = ""
+
+## TESTS ##
+assert display == "01:02:05", f"3725 seconds should be '01:02:05', got {display!r}."
+```
+
+::: {.hint}
+One hour has 3600 seconds. `seconds // 3600` gives the hours.
+:::
+
+::: {.hint}
+The remaining seconds after the hours are `seconds % 3600`. From those, get the minutes with `// 60` and the seconds with `% 60`.
+:::
+
+::: {.solution}
+```python
+hours = seconds // 3600
+minutes = seconds % 3600 // 60
+secs = seconds % 60
+display = f"{hours:02d}:{minutes:02d}:{secs:02d}"
+```
+:::
