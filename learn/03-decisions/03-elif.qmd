@@ -1,0 +1,132 @@
+---
+title: "elif: More Than Two Options"
+description: "Checking several conditions in a row."
+engine: markdown
+---
+
+Sometimes there are more than two cases. `elif` (short for *else if*) adds more conditions:
+
+```python
+score = 73
+if score >= 90:
+    grade = "A"
+elif score >= 75:
+    grade = "B"
+elif score >= 50:
+    grade = "C"
+else:
+    grade = "F"
+print(grade)   # C
+```
+
+Python checks the conditions **from top to bottom** and runs only the **first** branch that is true. All later ones are skipped, even if they would be true too. That's why the order matters: if `score >= 50` came first, everybody with 50 or more would get a C.
+
+## Nested ifs
+
+An `if` can also be placed inside another one, with more indentation:
+
+```python
+if logged_in:
+    if is_admin:
+        print("Welcome, admin!")
+    else:
+        print("Welcome!")
+else:
+    print("Please log in.")
+```
+
+## Your turn
+
+**Exercise 1:** Classify the `temperature`: below `10` is `"cold"`, from `10` up to (but not including) `25` is `"mild"`, and `25` or more is `"hot"`. Store the word in `weather`.
+
+```{py-exercise}
+#| label: elif-weather
+#| task: Classify temperature into cold/mild/hot with if/elif/else.
+temperature = 18
+weather = ""
+
+## TESTS ##
+assert weather == "mild", f"18 degrees is 'mild', but weather is {weather!r}."
+```
+
+::: {.hint}
+Start with the first case: `if temperature < 10:`. The next one only needs `elif temperature < 25:` because colder values were already caught.
+:::
+
+::: {.solution}
+```python
+if temperature < 10:
+    weather = "cold"
+elif temperature < 25:
+    weather = "mild"
+else:
+    weather = "hot"
+```
+:::
+
+**Exercise 2: FizzBuzz** — a classic! For the number `n`, set `answer` to:
+
+- `"FizzBuzz"` if `n` is divisible by **3 and 5**,
+- `"Fizz"` if it is divisible by **3** only,
+- `"Buzz"` if it is divisible by **5** only,
+- otherwise the number itself as a **string**, e.g. `"7"`.
+
+```{py-exercise}
+#| label: elif-fizzbuzz
+#| task: Single-number FizzBuzz with if/elif/else; check the 15 case first.
+n = 15
+answer = ""
+
+## TESTS ##
+assert answer == "FizzBuzz", f"15 is divisible by 3 and 5, so answer should be 'FizzBuzz', got {answer!r}."
+```
+
+::: {.hint}
+“Divisible by 3” means `n % 3 == 0`.
+:::
+
+::: {.hint}
+Check the **FizzBuzz** case first. If you check `n % 3 == 0` first, 15 would already become “Fizz”.
+:::
+
+::: {.solution}
+```python
+if n % 3 == 0 and n % 5 == 0:
+    answer = "FizzBuzz"
+elif n % 3 == 0:
+    answer = "Fizz"
+elif n % 5 == 0:
+    answer = "Buzz"
+else:
+    answer = str(n)
+```
+:::
+
+**Exercise 3:** A year is a **leap year** if it is divisible by 4, **except** years divisible by 100, which are only leap years if they are also divisible by 400. Set `is_leap` for `year`. (Examples: 2024 yes, 1900 no, 2000 yes.)
+
+```{py-exercise}
+#| label: elif-leap
+#| task: Leap year rule with if/elif/else or a boolean expression.
+year = 1900
+is_leap = None
+
+## TESTS ##
+assert is_leap is False, f"1900 is NOT a leap year (divisible by 100 but not by 400), but is_leap is {is_leap!r}."
+```
+
+::: {.hint}
+Go from the most special rule to the most general: first check `% 400`, then `% 100`, then `% 4`.
+:::
+
+::: {.solution}
+```python
+if year % 400 == 0:
+    is_leap = True
+elif year % 100 == 0:
+    is_leap = False
+elif year % 4 == 0:
+    is_leap = True
+else:
+    is_leap = False
+```
+:::

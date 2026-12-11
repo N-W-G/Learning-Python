@@ -1,0 +1,69 @@
+---
+title: "Gradebook"
+description: "Lists, dictionaries and loops working together."
+engine: markdown
+xp: 40
+---
+
+Uses: **Modules 3–6**.
+
+A teacher stores the points of each student in a dictionary of lists:
+
+```python
+points = {
+    "Mia": [78, 85, 92],
+    "Ben": [55, 61, 48],
+    "Lea": [90, 94, 99],
+    "Tom": [70, 65, 72],
+}
+```
+
+**Exercise 1:** Build a dictionary `averages` that maps every name to the **average** of their points, rounded to 1 decimal.
+
+```{py-exercise}
+#| label: pr-m-averages
+#| task: Dict comprehension-free loop building name -> rounded average.
+points = {"Mia": [78, 85, 92], "Ben": [55, 61, 48], "Lea": [90, 94, 99], "Tom": [70, 65, 72]}
+averages = {}
+
+## TESTS ##
+assert averages == {"Mia": 85.0, "Ben": 54.7, "Lea": 94.3, "Tom": 69.0}, f"Not quite: {averages!r}"
+```
+
+::: {.hint}
+`for name, scores in points.items():` → `averages[name] = round(sum(scores) / len(scores), 1)`.
+:::
+
+::: {.solution}
+```python
+averages = {}
+for name, scores in points.items():
+    averages[name] = round(sum(scores) / len(scores), 1)
+```
+:::
+
+**Exercise 2:** Students with an average of **60 or more** pass. Store the names of all students who passed in a **sorted** list `passed`.
+
+```{py-exercise}
+#| label: pr-m-passed
+#| task: Filter names by average >= 60 and sort them.
+points = {"Mia": [78, 85, 92], "Ben": [55, 61, 48], "Lea": [90, 94, 99], "Tom": [70, 65, 72]}
+passed = []
+
+## TESTS ##
+assert passed == ["Lea", "Mia", "Tom"], f"Expected ['Lea', 'Mia', 'Tom'], got {passed!r}."
+```
+
+::: {.hint}
+Compute each average in the loop, `append` the name if it is at least 60, and sort the list at the end.
+:::
+
+::: {.solution}
+```python
+passed = []
+for name, scores in points.items():
+    if sum(scores) / len(scores) >= 60:
+        passed.append(name)
+passed.sort()
+```
+:::

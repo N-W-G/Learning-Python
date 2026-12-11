@@ -1,0 +1,132 @@
+---
+title: "break and continue"
+description: "Leaving a loop early or skipping a round."
+engine: markdown
+---
+
+Two keywords give you more control inside loops:
+
+- `break` **ends the loop immediately**.
+- `continue` **skips the rest of this round** and goes on with the next one.
+
+```python
+for n in range(1, 100):
+    if n * n > 50:
+        print(f"First square above 50: {n}")
+        break
+```
+
+```python
+for n in range(1, 8):
+    if n % 3 == 0:
+        continue          # skip multiples of 3
+    print(n, end=" ")    # 1 2 4 5 7
+```
+
+`print(..., end=" ")` prints a space instead of a new line at the end.
+
+## A typical pattern: searching
+
+```python
+text = "Find the first digit: abc7xyz3"
+found = None
+for ch in text:
+    if ch.isdigit():
+        found = ch
+        break
+print(found)   # 7
+```
+
+`None` is Python's value for “nothing (yet)”.
+
+## Your turn
+
+**Exercise 1:** Find the **smallest number greater than 100** that is divisible by **both 7 and 11**. Store it in `found` and use `break` to stop as soon as you've found it.
+
+```{py-exercise}
+#| label: break-first-multiple
+#| task: Loop from 101 upwards, break at the first number divisible by 7 and 11.
+found = None
+# your loop
+
+## TESTS ##
+assert found == 154, f"The answer is 154 (= 2 · 77), but found is {found!r}."
+```
+
+::: {.hint}
+Use `for n in range(101, 1000):` and check `n % 7 == 0 and n % 11 == 0`.
+:::
+
+::: {.solution}
+```python
+found = None
+for n in range(101, 1000):
+    if n % 7 == 0 and n % 11 == 0:
+        found = n
+        break
+```
+:::
+
+**Exercise 2:** Sum up all numbers from 1 to 50, but **skip** every number that contains the digit `7` (like 7, 17, 27, 37, 47). Use `continue`. Store the result in `total`.
+
+```{py-exercise}
+#| label: continue-skip-seven
+#| task: Sum 1..50 skipping numbers that contain the digit 7, using continue.
+total = 0
+# your loop
+
+## TESTS ##
+assert total == 1275 - (7 + 17 + 27 + 37 + 47), f"Expected {1275 - 135}, but total is {total}."
+```
+
+::: {.hint}
+Turn the number into a string to check for the digit: `if "7" in str(n):`.
+:::
+
+::: {.solution}
+```python
+total = 0
+for n in range(1, 51):
+    if "7" in str(n):
+        continue
+    total += n
+```
+:::
+
+**Exercise 3: Guessing game (simulated).** The secret number is `secret`. The list of guesses is already written for you in `guesses`. Loop over the guesses, count them in `tries` and **stop** at the correct one. Print `Too low`, `Too high` or `Correct!` for each guess.
+
+```{py-exercise}
+#| label: break-guessing
+#| task: Loop over guesses, print Too low/Too high/Correct!, count tries, break when correct.
+secret = 42
+guesses = [50, 25, 37, 43, 42, 10]
+tries = 0
+# your loop
+
+## TESTS ##
+assert _output.strip().splitlines() == ["Too high", "Too low", "Too low", "Too high", "Correct!"], "Expected: Too high, Too low, Too low, Too high, Correct! – and nothing after the correct guess."
+assert tries == 5, f"The correct guess was the 5th, but tries is {tries}."
+```
+
+::: {.hint}
+`guesses` is a **list**, which you'll learn about in the next module. For now: `for guess in guesses:` gives you one guess per round.
+:::
+
+::: {.hint}
+Count first (`tries += 1`), then compare with `if guess < secret: … elif guess > secret: … else:` and put `break` in the `else` branch.
+:::
+
+::: {.solution}
+```python
+tries = 0
+for guess in guesses:
+    tries += 1
+    if guess < secret:
+        print("Too low")
+    elif guess > secret:
+        print("Too high")
+    else:
+        print("Correct!")
+        break
+```
+:::

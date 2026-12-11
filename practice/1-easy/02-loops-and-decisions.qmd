@@ -1,0 +1,88 @@
+---
+title: "Loops and Decisions"
+description: "if/else and for loops, one step at a time."
+engine: markdown
+---
+
+Uses: **Modules 3–4**.
+
+**Exercise 1:** Print the **multiplication table** of `n` from 1 to 10 in the form `1 x 7 = 7`.
+
+```{py-exercise}
+#| label: pr-e-times-table
+#| task: Print the times table of n with a for loop and an f-string.
+n = 7
+# your loop
+
+## TESTS ##
+lines = _output.strip().splitlines()
+assert len(lines) == 10, f"Expected 10 lines, got {len(lines)}."
+assert lines[0] == "1 x 7 = 7", f"The first line should be '1 x 7 = 7', got {lines[0]!r}."
+assert lines[9] == "10 x 7 = 70", f"The last line should be '10 x 7 = 70', got {lines[9]!r}."
+```
+
+::: {.hint}
+`for i in range(1, 11):` and `print(f"{i} x {n} = {i * n}")`.
+:::
+
+::: {.solution}
+```python
+for i in range(1, 11):
+    print(f"{i} x {n} = {i * n}")
+```
+:::
+
+**Exercise 2:** Count how many numbers from 1 to 100 are divisible by **3 or 5**. Store the count in `count`.
+
+```{py-exercise}
+#| label: pr-e-count-3-5
+#| task: Count numbers 1..100 divisible by 3 or 5.
+count = 0
+# your loop
+
+## TESTS ##
+assert count == 47, f"There are 47 such numbers, but count is {count}."
+```
+
+::: {.hint}
+Loop over `range(1, 101)` and check `n % 3 == 0 or n % 5 == 0`.
+:::
+
+::: {.solution}
+```python
+count = 0
+for n in range(1, 101):
+    if n % 3 == 0 or n % 5 == 0:
+        count += 1
+```
+:::
+
+**Exercise 3:** Print a **staircase** of `#` with `height` steps. For `height = 4`:
+
+```
+#
+##
+###
+####
+```
+
+```{py-exercise}
+#| label: pr-e-staircase
+#| task: Print a staircase with string repetition "#" * i.
+height = 4
+# your loop
+
+## TESTS ##
+assert _output.strip().splitlines() == ["#", "##", "###", "####"], f"The staircase doesn't match: {_output.strip().splitlines()}"
+```
+
+::: {.hint}
+A string times a number repeats it: `"#" * 3` is `"###"`.
+:::
+
+::: {.solution}
+```python
+for i in range(1, height + 1):
+    print("#" * i)
+```
+:::

@@ -1,0 +1,129 @@
+---
+title: "Looping over Lists"
+description: "Summing, finding the maximum and filtering with loops."
+engine: markdown
+---
+
+A `for` loop goes through a list element by element:
+
+```python
+prices = [2.5, 4.0, 1.25]
+for price in prices:
+    print(f"{price:.2f} EUR")
+```
+
+If you also need the **position**, use `enumerate()`:
+
+```python
+for i, name in enumerate(["Ada", "Alan", "Grace"]):
+    print(i, name)    # 0 Ada / 1 Alan / 2 Grace
+```
+
+## Three classic patterns
+
+**Sum:** start at `0` and add.
+
+```python
+total = 0
+for p in prices:
+    total += p
+```
+
+**Maximum:** remember the biggest so far.
+
+```python
+biggest = prices[0]
+for p in prices:
+    if p > biggest:
+        biggest = p
+```
+
+**Filter:** build a new list with only some elements.
+
+```python
+cheap = []
+for p in prices:
+    if p < 3:
+        cheap.append(p)
+```
+
+Python has shortcuts for the first two: `sum(prices)` and `max(prices)`. But it's important to understand how they work, which is why you'll write them yourself here.
+
+## Your turn
+
+**Exercise 1:** Calculate the **average** of `temps` without `sum()` and store it in `average`.
+
+```{py-exercise}
+#| label: list-average
+#| task: Average of a list with a summing loop and len(), no sum().
+#| forbidden-keywords: sum
+temps = [18, 21, 25, 19, 22]
+average = 0
+
+## TESTS ##
+assert abs(average - 21) < 1e-9, f"The average is 21, but average is {average}."
+```
+
+::: {.hint}
+First add everything up in a loop, then divide by `len(temps)`.
+:::
+
+::: {.solution}
+```python
+total = 0
+for t in temps:
+    total += t
+average = total / len(temps)
+```
+:::
+
+**Exercise 2:** Find the **smallest** number in `numbers` without using `min()`. Store it in `smallest`.
+
+```{py-exercise}
+#| label: list-min
+#| task: Find the minimum with a loop, no min().
+#| forbidden-keywords: min, sorted, sort
+numbers = [42, 17, 93, 8, 61, 23]
+smallest = None
+
+## TESTS ##
+assert smallest == 8, f"The smallest number is 8, but smallest is {smallest!r}."
+```
+
+::: {.hint}
+Start with `smallest = numbers[0]` and replace it whenever you find something smaller.
+:::
+
+::: {.solution}
+```python
+smallest = numbers[0]
+for n in numbers:
+    if n < smallest:
+        smallest = n
+```
+:::
+
+**Exercise 3:** Build a new list `evens` that contains only the **even** numbers from `numbers`, in the same order.
+
+```{py-exercise}
+#| label: list-filter-even
+#| task: Filter even numbers into a new list with a loop and append.
+numbers = [3, 8, 15, 22, 7, 10, 41, 64]
+evens = []
+
+## TESTS ##
+assert evens == [8, 22, 10, 64], f"Expected [8, 22, 10, 64], got {evens!r}."
+```
+
+::: {.hint}
+Inside the loop: `if n % 2 == 0: evens.append(n)`.
+:::
+
+::: {.solution}
+```python
+evens = []
+for n in numbers:
+    if n % 2 == 0:
+        evens.append(n)
+```
+:::

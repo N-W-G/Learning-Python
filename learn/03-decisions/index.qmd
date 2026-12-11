@@ -1,0 +1,12 @@
+---
+title: "3 · Making Decisions"
+short-title: "Making Decisions"
+icon: "🔀"
+description: "True and False, comparisons, and letting your program choose with if, elif and else."
+toc: false
+---
+
+So far every program ran from top to bottom, line by line. Now your programs learn to **decide**: do one thing *if* something is true, and something else otherwise.
+
+::: {#lp-this-module}
+:::

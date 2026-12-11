@@ -1,0 +1,12 @@
+---
+title: "4 · Loops"
+short-title: "Loops"
+icon: "🔁"
+description: "Repeating code with for and while: counting, summing, searching and stopping early."
+toc: false
+---
+
+Computers are great at doing the same thing many times without getting bored. **Loops** let you repeat code: ten times, a million times, or until something happens.
+
+::: {#lp-this-module}
+:::

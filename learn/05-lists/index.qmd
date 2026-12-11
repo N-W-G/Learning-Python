@@ -1,0 +1,12 @@
+---
+title: "5 · Lists"
+short-title: "Lists"
+icon: "📋"
+description: "Storing many values in one variable: creating, changing, looping over and sorting lists."
+toc: false
+---
+
+One variable, many values: a **list** stores a whole collection of things in order, like shopping items, scores or names. Together with loops, lists are one of the most useful tools in Python.
+
+::: {#lp-this-module}
+:::

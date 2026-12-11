@@ -1,0 +1,158 @@
+---
+title: "Functions as Building Blocks"
+description: "Functions calling functions, local variables and splitting a problem into parts."
+engine: markdown
+---
+
+Variables you create **inside** a function are **local**: they only exist while the function runs, and they don't clash with variables of the same name outside.
+
+```python
+def add_tax(price):
+    tax = price * 0.19     # local variable
+    return price + tax
+
+print(add_tax(100))   # 119.0
+# print(tax)  -> NameError: tax only exists inside add_tax
+```
+
+That's a good thing: each function is a small, closed box. You only need to know what goes **in** (parameters) and what comes **out** (return value).
+
+## Building big things from small pieces
+
+Good programs are made of small functions that each do **one** thing and call each other:
+
+```python
+def is_vowel(ch):
+    return ch.lower() in "aeiou"
+
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if is_vowel(ch):
+            count += 1
+    return count
+```
+
+Each piece can be tested on its own, which makes errors much easier to find.
+
+## Your turn
+
+**Exercise 1:** Write `is_prime(n)`. It returns `True` if `n` is a prime number (only divisible by 1 and itself) and `False` otherwise. Numbers below 2 are not prime.
+
+```{py-exercise}
+#| label: func-is-prime
+#| task: def is_prime(n) with a loop over possible divisors and early return.
+def is_prime(n):
+    pass
+
+## TESTS ##
+assert is_prime(2) is True, "2 is prime."
+assert is_prime(13) is True, "13 is prime."
+assert is_prime(15) is False, "15 = 3 · 5 is not prime."
+assert is_prime(1) is False, "1 is not prime."
+assert is_prime(0) is False, "0 is not prime."
+assert is_prime(97) is True, "97 is prime."
+```
+
+::: {.hint}
+Handle `n < 2` first with `return False`. Then try every divisor `d` from 2 up to `n - 1`.
+:::
+
+::: {.hint}
+If you find a `d` with `n % d == 0`, you can `return False` immediately. If the loop finishes without finding one, `return True` (after the loop).
+:::
+
+::: {.solution}
+```python
+def is_prime(n):
+    if n < 2:
+        return False
+    for d in range(2, n):
+        if n % d == 0:
+            return False
+    return True
+```
+
+Faster: it's enough to test divisors up to the square root of `n`, i.e. `range(2, int(n ** 0.5) + 1)`.
+:::
+
+**Exercise 2:** Now **use** your `is_prime` to write `primes_up_to(limit)`, which returns a **list** of all primes from 2 up to and including `limit`. Copy your `is_prime` from exercise 1 into the editor.
+
+```{py-exercise}
+#| label: func-primes-up-to
+#| task: def primes_up_to(limit) building a list using is_prime.
+def is_prime(n):
+    pass   # copy your solution from exercise 1
+
+
+def primes_up_to(limit):
+    pass
+
+## TESTS ##
+assert primes_up_to(10) == [2, 3, 5, 7], f"primes_up_to(10) should be [2, 3, 5, 7], got {primes_up_to(10)!r}."
+assert primes_up_to(2) == [2], "primes_up_to(2) should be [2]."
+assert primes_up_to(1) == [], "primes_up_to(1) should be an empty list."
+assert len(primes_up_to(100)) == 25, "There are 25 primes up to 100."
+```
+
+::: {.hint}
+Start with an empty list, loop over `range(2, limit + 1)` and `append` every number for which `is_prime(...)` is `True`.
+:::
+
+::: {.solution}
+```python
+def is_prime(n):
+    if n < 2:
+        return False
+    for d in range(2, n):
+        if n % d == 0:
+            return False
+    return True
+
+
+def primes_up_to(limit):
+    result = []
+    for n in range(2, limit + 1):
+        if is_prime(n):
+            result.append(n)
+    return result
+```
+:::
+
+**Exercise 3:** Write `caesar(text, shift)` that encrypts lower-case `text` with the **Caesar cipher**: every letter moves `shift` places forward in the alphabet, wrapping around after `z`. Other characters (like spaces) stay as they are. Example: `caesar("abc xyz", 2)` → `"cde zab"`.
+
+```{py-exercise}
+#| label: func-caesar
+#| task: Caesar cipher with alphabet.index and % 26, keeping non-letters.
+def caesar(text, shift):
+    alphabet = "abcdefghijklmnopqrstuvwxyz"
+    pass
+
+## TESTS ##
+assert caesar("abc xyz", 2) == "cde zab", f"caesar('abc xyz', 2) should be 'cde zab', got {caesar('abc xyz', 2)!r}."
+assert caesar("hello world", 3) == "khoor zruog", "caesar('hello world', 3) should be 'khoor zruog'."
+assert caesar(caesar("secret message", 5), -5) == "secret message", "Shifting back with -5 should decrypt the message."
+```
+
+::: {.hint}
+`alphabet.index(ch)` gives the position of a letter (a = 0, …, z = 25). The new position is `(position + shift) % 26`. The `% 26` makes it wrap around.
+:::
+
+::: {.hint}
+Build the result like in module 4: start with `result = ""`. For each character: if it is in `alphabet`, add the shifted letter; otherwise add the character unchanged.
+:::
+
+::: {.solution}
+```python
+def caesar(text, shift):
+    alphabet = "abcdefghijklmnopqrstuvwxyz"
+    result = ""
+    for ch in text:
+        if ch in alphabet:
+            new_pos = (alphabet.index(ch) + shift) % 26
+            result += alphabet[new_pos]
+        else:
+            result += ch
+    return result
+```
+:::

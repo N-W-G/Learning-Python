@@ -1,0 +1,115 @@
+---
+title: "if and else"
+description: "Running code only when a condition is true."
+engine: markdown
+---
+
+With `if` your program only runs some lines **when a condition is true**:
+
+```python
+temperature = 30
+if temperature > 25:
+    print("It's hot!")
+    print("Drink some water.")
+print("Have a nice day.")
+```
+
+Two important details:
+
+1. The `if` line ends with a **colon** `:`.
+2. The lines that belong to the `if` are **indented** (4 spaces). The indentation is how Python knows which lines belong together. `print("Have a nice day.")` is not indented, so it always runs.
+
+## else
+
+`else` handles the other case, when the condition is **not** true:
+
+```python
+age = 15
+if age >= 18:
+    print("You may vote.")
+else:
+    print("Not yet!")
+```
+
+::: {.callout-tip}
+In the editor, press **Tab** to indent and **Shift+Tab** to un-indent.
+:::
+
+## Your turn
+
+**Exercise 1:** Print `even` if `number` is even, otherwise print `odd`.
+
+```{py-exercise}
+#| label: if-even-odd
+#| task: Print "even" or "odd" for number using if/else and %.
+number = 7
+# your code
+
+## TESTS ##
+assert _output.strip() == "odd", f"For 7 the output should be 'odd', but it was {_output.strip()!r}."
+```
+
+::: {.hint}
+`number % 2 == 0` is `True` for even numbers.
+:::
+
+::: {.solution}
+```python
+if number % 2 == 0:
+    print("even")
+else:
+    print("odd")
+```
+:::
+
+**Exercise 2:** A cinema ticket costs `12` euros, but children **under 12** pay only `6`. Set `price` depending on `age`.
+
+```{py-exercise}
+#| label: if-ticket
+#| task: Set price to 6 if age < 12 else 12.
+age = 9
+price = 0
+
+## TESTS ##
+assert price == 6, f"A 9-year-old pays 6 euros, but price is {price}."
+```
+
+::: {.hint}
+Assign `price` inside both branches: `price = 6` under `if`, `price = 12` under `else`.
+:::
+
+::: {.solution}
+```python
+if age < 12:
+    price = 6
+else:
+    price = 12
+```
+:::
+
+**Exercise 3:** `a` and `b` are two numbers. Store the **larger** one in `bigger`, without using the built-in `max()`.
+
+```{py-exercise}
+#| label: if-bigger
+#| task: Store the larger of a and b in bigger using if/else, no max().
+#| forbidden-keywords: max
+a = 42
+b = 17
+bigger = None
+
+## TESTS ##
+assert bigger == 42, f"bigger should be 42, but it is {bigger!r}."
+```
+
+::: {.hint}
+Compare with `a > b`. If that's true, the bigger one is `a`.
+:::
+
+::: {.solution}
+```python
+if a > b:
+    bigger = a
+else:
+    bigger = b
+```
+:::

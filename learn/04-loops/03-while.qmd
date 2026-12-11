@@ -1,0 +1,86 @@
+---
+title: "while Loops"
+description: "Repeating as long as a condition is true."
+engine: markdown
+---
+
+A `while` loop repeats **as long as** its condition is true. Use it when you don't know in advance how many rounds you need:
+
+```python
+money = 100
+years = 0
+while money < 200:
+    money = money * 1.05   # 5 % interest
+    years += 1
+print(years)   # 15
+```
+
+Before each round Python checks the condition again. As soon as it is `False`, the loop ends.
+
+::: {.callout-warning}
+If the condition **never** becomes false, the loop runs forever, an **infinite loop**. Always make sure that something inside the loop changes the condition. If you get stuck, the exercise shows a **Stop** button after a while.
+:::
+
+## for or while?
+
+- **for**: you know what you're looping over (a range, a string, a list).
+- **while**: you loop *until something happens*.
+
+## Your turn
+
+**Exercise 1:** Start with `n = 1` and keep **doubling** it until it is **larger than 1000**. Count how many doublings you needed in `steps`.
+
+```{py-exercise}
+#| label: while-double
+#| task: Double n until n > 1000 and count the steps with a while loop.
+n = 1
+steps = 0
+# your loop
+
+## TESTS ##
+assert n == 1024, f"After the loop n should be 1024, but it is {n}."
+assert steps == 10, f"It takes 10 doublings to get from 1 to 1024, but steps is {steps}."
+```
+
+::: {.hint}
+The loop should run `while n <= 1000:`. Inside, double `n` and add 1 to `steps`.
+:::
+
+::: {.solution}
+```python
+n = 1
+steps = 0
+while n <= 1000:
+    n *= 2
+    steps += 1
+```
+:::
+
+**Exercise 2:** Calculate the **digit sum** of `number` (e.g. `4096` → 4+0+9+6 = `19`) using a `while` loop and the operators `%` and `//`. Store it in `digit_sum`.
+
+```{py-exercise}
+#| label: while-digit-sum
+#| task: Digit sum with while number > 0, % 10 and // 10.
+number = 4096
+digit_sum = 0
+
+## TESTS ##
+assert digit_sum == 19, f"The digit sum of 4096 is 19, but digit_sum is {digit_sum}."
+```
+
+::: {.hint}
+`number % 10` is the last digit, and `number // 10` removes the last digit.
+:::
+
+::: {.hint}
+Repeat `while number > 0:` → add the last digit to `digit_sum`, then remove it from `number`.
+:::
+
+::: {.solution}
+```python
+digit_sum = 0
+while number > 0:
+    digit_sum += number % 10
+    number //= 10
+```
+:::

@@ -1,0 +1,117 @@
+---
+title: "Sets"
+description: "Collections without duplicates, and set operations."
+engine: markdown
+---
+
+A **set** is a collection where every element appears **only once**, and order doesn't matter:
+
+```python
+colors = {"red", "green", "red", "blue"}
+print(colors)        # {'red', 'green', 'blue'} – duplicate gone
+print(len(colors))   # 3
+```
+
+The quickest way to remove duplicates from a list is `set(...)`:
+
+```python
+numbers = [1, 2, 2, 3, 3, 3]
+unique = set(numbers)          # {1, 2, 3}
+back = sorted(unique)          # [1, 2, 3] – as a sorted list
+```
+
+::: {.callout-note}
+`{}` creates an empty **dictionary**, not a set. An empty set is written `set()`.
+:::
+
+## Set operations
+
+```python
+a = {1, 2, 3, 4}
+b = {3, 4, 5}
+print(a & b)   # {3, 4}           both (intersection)
+print(a | b)   # {1, 2, 3, 4, 5}  either (union)
+print(a - b)   # {1, 2}           in a but not in b
+```
+
+Checking membership with `in` is extremely fast with sets, even with millions of elements.
+
+## Your turn
+
+**Exercise 1:** How many **different** visitors were there? Store the number in `unique_visitors`.
+
+```{py-exercise}
+#| label: set-unique
+#| task: Count distinct values with len(set(...)).
+visitors = ["ada", "alan", "ada", "grace", "linus", "alan", "ada"]
+unique_visitors = 0
+
+## TESTS ##
+assert unique_visitors == 4, f"There were 4 different visitors, but unique_visitors is {unique_visitors}."
+```
+
+::: {.hint}
+Turn the list into a set and take its length.
+:::
+
+::: {.solution}
+```python
+unique_visitors = len(set(visitors))
+```
+:::
+
+**Exercise 2:** Two friends list their hobbies. Store the hobbies they **share** in `common`, and the ones only **Ada** has in `only_ada`. Both should be sets.
+
+```{py-exercise}
+#| label: set-hobbies
+#| task: Intersection and difference of two sets.
+ada = {"chess", "piano", "hiking", "coding"}
+alan = {"running", "chess", "coding", "cooking"}
+common = set()
+only_ada = set()
+
+## TESTS ##
+assert common == {"chess", "coding"}, f"Shared hobbies: chess and coding. Got {common!r}."
+assert only_ada == {"piano", "hiking"}, f"Only Ada: piano and hiking. Got {only_ada!r}."
+```
+
+::: {.hint}
+`&` gives what's in both, `-` gives what's in the first but not the second.
+:::
+
+::: {.solution}
+```python
+common = ada & alan
+only_ada = ada - alan
+```
+:::
+
+**Exercise 3:** Is `sentence` a **pangram**, i.e. does it contain every letter from a to z at least once? Store `True` or `False` in `is_pangram`.
+
+```{py-exercise}
+#| label: set-pangram
+#| task: Pangram check with sets of letters.
+sentence = "The quick brown fox jumps over the lazy dog"
+is_pangram = None
+
+## TESTS ##
+assert is_pangram is True, f"This sentence is a pangram, but is_pangram is {is_pangram!r}."
+```
+
+::: {.hint}
+`set("abcdefghijklmnopqrstuvwxyz")` is the set of all letters. Compare it with the set of letters in `sentence.lower()`.
+:::
+
+::: {.hint}
+`alphabet - letters` is empty exactly when no letter is missing. An empty set has length 0.
+:::
+
+::: {.solution}
+```python
+alphabet = set("abcdefghijklmnopqrstuvwxyz")
+letters = set(sentence.lower())
+is_pangram = len(alphabet - letters) == 0
+```
+
+Even shorter: `is_pangram = alphabet <= letters` (“is a subset of”).
+:::

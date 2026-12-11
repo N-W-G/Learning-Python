@@ -1,0 +1,127 @@
+---
+title: "Looping over Strings"
+description: "Going through text character by character."
+engine: markdown
+---
+
+A `for` loop doesn't only work with `range()`. It can walk through **any sequence**, including a string, one character at a time:
+
+```python
+for letter in "Hi!":
+    print(letter)
+```
+
+```
+H
+i
+!
+```
+
+Combine this with `if` and you can analyse text:
+
+```python
+text = "banana"
+count = 0
+for ch in text:
+    if ch == "a":
+        count += 1
+print(count)   # 3
+```
+
+## The `in` operator
+
+`in` checks whether something is contained in something else:
+
+```python
+print("a" in "banana")     # True
+print("x" in "banana")     # False
+print(ch in "aeiou")       # True if ch is a vowel
+```
+
+## Building a new string
+
+You can also build up a string in a loop, starting from the empty string `""`:
+
+```python
+result = ""
+for ch in "abc":
+    result = result + ch.upper()
+print(result)   # ABC
+```
+
+## Your turn
+
+**Exercise 1:** Count the **vowels** (a, e, i, o, u) in `text` and store the number in `vowels`. Upper-case vowels count too.
+
+```{py-exercise}
+#| label: str-loop-vowels
+#| task: Count vowels with a for loop over the characters and `in "aeiou"`.
+text = "Programming is Awesome"
+vowels = 0
+
+## TESTS ##
+assert vowels == 8, f"'Programming is Awesome' has 8 vowels, but vowels is {vowels}."
+```
+
+::: {.hint}
+Loop over `text.lower()`, then check `if ch in "aeiou":`.
+:::
+
+::: {.solution}
+```python
+vowels = 0
+for ch in text.lower():
+    if ch in "aeiou":
+        vowels += 1
+```
+:::
+
+**Exercise 2:** Remove all **spaces** from `sentence` using a loop and store the result in `no_spaces`. Don't use `.replace()`.
+
+```{py-exercise}
+#| label: str-loop-spaces
+#| task: Build a new string without spaces using a loop, not replace().
+#| forbidden-keywords: replace
+sentence = "I love Python a lot"
+no_spaces = ""
+
+## TESTS ##
+assert no_spaces == "IlovePythonalot", f"Expected 'IlovePythonalot', got {no_spaces!r}."
+```
+
+::: {.hint}
+Only add a character to `no_spaces` if it is not a space: `if ch != " ":`.
+:::
+
+::: {.solution}
+```python
+no_spaces = ""
+for ch in sentence:
+    if ch != " ":
+        no_spaces += ch
+```
+:::
+
+**Exercise 3:** Reverse `word` **with a loop** (not with `[::-1]`) and store it in `reversed_word`.
+
+```{py-exercise}
+#| label: str-loop-reverse
+#| task: Reverse a string by prepending each character in a loop.
+word = "stressed"
+reversed_word = ""
+
+## TESTS ##
+assert reversed_word == "desserts", f"'stressed' reversed is 'desserts', got {reversed_word!r}."
+```
+
+::: {.hint}
+Instead of adding each character at the **end**, put it at the **front**: `reversed_word = ch + reversed_word`.
+:::
+
+::: {.solution}
+```python
+reversed_word = ""
+for ch in word:
+    reversed_word = ch + reversed_word
+```
+:::

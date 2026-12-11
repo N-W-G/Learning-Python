@@ -60,11 +60,59 @@
   description: "Complete the module “Working with Text”."
   rule: { module: 02-strings }
 
+- id: module-decisions
+  icon: "🔀"
+  title: "Decision Maker"
+  description: "Complete the module “Making Decisions”."
+  rule: { module: 03-decisions }
+
+- id: module-loops
+  icon: "🔁"
+  title: "Loop the Loop"
+  description: "Complete the module “Loops”."
+  rule: { module: 04-loops }
+
+- id: module-lists
+  icon: "📋"
+  title: "List Lover"
+  description: "Complete the module “Lists”."
+  rule: { module: 05-lists }
+
+- id: module-dicts
+  icon: "🗂️"
+  title: "Key Master"
+  description: "Complete the module “Dictionaries & Sets”."
+  rule: { module: 06-dicts }
+
+- id: module-functions
+  icon: "🧩"
+  title: "Function Architect"
+  description: "Complete the module “Functions”."
+  rule: { module: 07-functions }
+
 - id: practice-easy
   icon: "🥉"
   title: "Practice Makes Progress"
   description: "Solve every easy practice exercise."
   rule: { practice: 1-easy }
+
+- id: practice-medium
+  icon: "🥈"
+  title: "Getting Serious"
+  description: "Solve every medium practice exercise."
+  rule: { practice: 2-medium }
+
+- id: practice-hard
+  icon: "🥇"
+  title: "Hard Mode"
+  description: "Solve every hard practice exercise."
+  rule: { practice: 3-hard }
+
+- id: xp-2000
+  icon: "👑"
+  title: "Legend"
+  description: "Earn 2000 XP."
+  rule: { xp: 2000 }
 
 - id: streak-3
   icon: "📅"

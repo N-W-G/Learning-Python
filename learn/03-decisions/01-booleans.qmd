@@ -1,0 +1,105 @@
+---
+title: "True, False and Comparisons"
+description: "Booleans, comparison operators and combining conditions with and, or, not."
+engine: markdown
+---
+
+A **boolean** (`bool`) has only two possible values: `True` or `False`. You get one whenever you **compare** things:
+
+| Operator | Meaning | Example | Result |
+|---|---|---|---|
+| `==` | equal | `3 == 3` | `True` |
+| `!=` | not equal | `3 != 4` | `True` |
+| `<` / `>` | less / greater than | `2 < 1` | `False` |
+| `<=` / `>=` | less / greater or equal | `5 >= 5` | `True` |
+
+::: {.callout-warning}
+`=` **assigns** a value, `==` **compares** two values. Mixing them up is one of the most common beginner mistakes.
+:::
+
+Strings can be compared too: `"cat" == "cat"` is `True`, `"Cat" == "cat"` is `False` (case matters!).
+
+## Combining conditions
+
+| Operator | True when … | Example | Result |
+|---|---|---|---|
+| `and` | **both** sides are true | `5 > 3 and 2 > 1` | `True` |
+| `or` | **at least one** side is true | `5 > 3 or 2 > 9` | `True` |
+| `not` | flips the value | `not True` | `False` |
+
+```python
+age = 25
+has_ticket = True
+can_enter = age >= 18 and has_ticket
+print(can_enter)   # True
+```
+
+Python even lets you chain comparisons like in maths: `0 <= x <= 10` means “x is between 0 and 10”.
+
+## Your turn
+
+**Exercise 1:** Set `is_adult` to `True` if `age` is **18 or more**, otherwise `False`. Use a comparison and don't type `True` or `False` yourself.
+
+```{py-exercise}
+#| label: bool-adult
+#| task: Set is_adult with a comparison age >= 18.
+age = 17
+is_adult = None
+
+## TESTS ##
+assert is_adult is False, f"For age 17, is_adult should be False, but it is {is_adult!r}."
+```
+
+::: {.hint}
+`age >= 18` already *is* `True` or `False`. Store it directly: `is_adult = ...`
+:::
+
+::: {.solution}
+```python
+is_adult = age >= 18
+```
+:::
+
+**Exercise 2:** A password is valid if it has **at least 8 characters** and is **not** equal to `"password"`. Store the result in `is_valid`.
+
+```{py-exercise}
+#| label: bool-password
+#| task: Combine len(pw) >= 8 and pw != "password" with and.
+pw = "secret123"
+is_valid = None
+
+## TESTS ##
+assert is_valid is True, f"'secret123' is valid, so is_valid should be True, but it is {is_valid!r}."
+```
+
+::: {.hint}
+You need two conditions: `len(pw) >= 8` and `pw != "password"`. Join them with `and`.
+:::
+
+::: {.solution}
+```python
+is_valid = len(pw) >= 8 and pw != "password"
+```
+:::
+
+**Exercise 3:** It's the **weekend** if `day` is `"Saturday"` **or** `"Sunday"`. Store the result in `is_weekend`.
+
+```{py-exercise}
+#| label: bool-weekend
+#| task: is_weekend = day == "Saturday" or day == "Sunday".
+day = "Sunday"
+is_weekend = None
+
+## TESTS ##
+assert is_weekend is True, f"Sunday is a weekend day, but is_weekend is {is_weekend!r}."
+```
+
+::: {.hint}
+Careful: `day == "Saturday" or "Sunday"` does **not** work as expected. Write the full comparison on both sides of `or`.
+:::
+
+::: {.solution}
+```python
+is_weekend = day == "Saturday" or day == "Sunday"
+```
+:::

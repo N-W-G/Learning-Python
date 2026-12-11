@@ -1,0 +1,118 @@
+---
+title: "Parameters, Defaults and Multiple Results"
+description: "Several parameters, default values, keyword arguments and returning tuples."
+engine: markdown
+---
+
+A function can take several parameters:
+
+```python
+def rectangle_area(width, height):
+    return width * height
+
+print(rectangle_area(3, 4))   # 12
+```
+
+## Default values
+
+A parameter can have a **default value**. It is used when the caller leaves it out:
+
+```python
+def power(base, exponent=2):
+    return base ** exponent
+
+print(power(5))       # 25  (exponent = 2)
+print(power(2, 10))   # 1024
+```
+
+You can also name the arguments when calling. Then the order doesn't matter: `power(exponent=3, base=2)`.
+
+## Returning several values
+
+`return` can give back several values at once, separated by commas. They arrive as a **tuple**, which you can unpack directly:
+
+```python
+def min_max(numbers):
+    return min(numbers), max(numbers)
+
+low, high = min_max([4, 8, 1, 9])
+print(low, high)    # 1 9
+```
+
+## Your turn
+
+**Exercise 1:** Write `bmi(weight, height)` that returns the body mass index `weight / height²`, **rounded to 1 decimal** with `round(value, 1)`.
+
+```{py-exercise}
+#| label: func-bmi
+#| task: def bmi(weight, height) returning round(weight / height ** 2, 1).
+def bmi(weight, height):
+    pass
+
+## TESTS ##
+assert bmi(70, 1.75) == 22.9, f"bmi(70, 1.75) should be 22.9, got {bmi(70, 1.75)!r}."
+assert bmi(90, 1.80) == 27.8, f"bmi(90, 1.80) should be 27.8, got {bmi(90, 1.80)!r}."
+```
+
+::: {.hint}
+`height ** 2` is height squared. Wrap the whole calculation in `round(..., 1)`.
+:::
+
+::: {.solution}
+```python
+def bmi(weight, height):
+    return round(weight / height ** 2, 1)
+```
+:::
+
+**Exercise 2:** Write `make_tag(text, tag="p")` that wraps `text` in an HTML tag: `make_tag("Hi")` → `"<p>Hi</p>"`, `make_tag("Title", "h1")` → `"<h1>Title</h1>"`.
+
+```{py-exercise}
+#| label: func-make-tag
+#| task: def make_tag(text, tag="p") with a default parameter.
+def make_tag(text, tag="p"):
+    pass
+
+## TESTS ##
+assert make_tag("Hi") == "<p>Hi</p>", f"make_tag('Hi') should be '<p>Hi</p>', got {make_tag('Hi')!r}."
+assert make_tag("Title", "h1") == "<h1>Title</h1>", "make_tag('Title', 'h1') should be '<h1>Title</h1>'."
+assert make_tag(tag="b", text="bold") == "<b>bold</b>", "Keyword arguments should work too."
+```
+
+::: {.hint}
+An f-string makes it easy: `f"<{tag}>{text}</{tag}>"`.
+:::
+
+::: {.solution}
+```python
+def make_tag(text, tag="p"):
+    return f"<{tag}>{text}</{tag}>"
+```
+:::
+
+**Exercise 3:** Write `stats(numbers)` that returns **three** values: the smallest number, the largest number and the average, in this order.
+
+```{py-exercise}
+#| label: func-stats
+#| task: def stats(numbers) returning min, max and average as a tuple.
+def stats(numbers):
+    pass
+
+## TESTS ##
+result = stats([4, 8, 6, 2])
+assert result is not None, "stats(...) returned None. Don't forget the return."
+low, high, avg = result
+assert (low, high) == (2, 8), f"Smallest and largest of [4, 8, 6, 2] are 2 and 8, got {low} and {high}."
+assert avg == 5, f"The average of [4, 8, 6, 2] is 5, got {avg}."
+```
+
+::: {.hint}
+You may use `min()`, `max()`, `sum()` and `len()` here. Return all three with `return a, b, c`.
+:::
+
+::: {.solution}
+```python
+def stats(numbers):
+    return min(numbers), max(numbers), sum(numbers) / len(numbers)
+```
+:::

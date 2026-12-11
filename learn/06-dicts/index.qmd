@@ -1,0 +1,12 @@
+---
+title: "6 · Dictionaries & Sets"
+short-title: "Dictionaries & Sets"
+icon: "🗂️"
+description: "Looking things up by name with dictionaries, counting with them, and removing duplicates with sets."
+toc: false
+---
+
+Lists are great when order matters. But often you want to look something up by a **name**, like a phone number by person or a price by product. That's what **dictionaries** are for. **Sets** are collections without duplicates.
+
+::: {#lp-this-module}
+:::

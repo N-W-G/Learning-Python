@@ -1,0 +1,79 @@
+---
+title: "Dictionaries"
+description: "Key–value pairs: creating, reading, changing."
+engine: markdown
+---
+
+A **dictionary** (`dict`) stores **key–value pairs**. You write it with curly braces:
+
+```python
+ages = {"Ada": 36, "Alan": 41, "Grace": 85}
+```
+
+You look up a value by its **key** (not by a position):
+
+```python
+print(ages["Alan"])     # 41
+ages["Ada"] = 37        # change a value
+ages["Linus"] = 54      # add a new pair
+del ages["Grace"]       # remove a pair
+print(len(ages))        # 3
+```
+
+Asking for a key that doesn't exist causes a `KeyError`. Two safe ways around that:
+
+```python
+print("Bob" in ages)          # False – check first
+print(ages.get("Bob"))        # None – instead of an error
+print(ages.get("Bob", 0))     # 0 – with a default value
+```
+
+Keys must be unique. Values can be anything, even lists or other dictionaries.
+
+## Your turn
+
+**Exercise 1:** Create a dictionary `capitals` with these pairs: `"Germany"` → `"Berlin"`, `"France"` → `"Paris"`, `"Italy"` → `"Rome"`. Then add `"Spain"` → `"Madrid"`.
+
+```{py-exercise}
+#| label: dict-capitals
+#| task: Create a dict with three country/capital pairs and add a fourth.
+# your code
+
+## TESTS ##
+assert "capitals" in globals(), "There's no variable called capitals yet."
+assert capitals == {"Germany": "Berlin", "France": "Paris", "Italy": "Rome", "Spain": "Madrid"}, f"capitals is not quite right: {capitals!r}"
+```
+
+::: {.hint}
+Create it with `{"Germany": "Berlin", ...}`, then add with `capitals["Spain"] = "Madrid"`.
+:::
+
+::: {.solution}
+```python
+capitals = {"Germany": "Berlin", "France": "Paris", "Italy": "Rome"}
+capitals["Spain"] = "Madrid"
+```
+:::
+
+**Exercise 2:** A shop has a price list. A customer orders `item`. Store the price in `price`, or `0` if the shop doesn't sell it. Your code must work for **any** item, so no `if item == "..."`.
+
+```{py-exercise}
+#| label: dict-prices
+#| task: Look up a price with .get(item, 0).
+prices = {"coffee": 2.5, "tea": 2.0, "cake": 3.8}
+item = "lemonade"
+price = None
+
+## TESTS ##
+assert price == 0, f"'lemonade' is not on the list, so price should be 0, but it is {price!r}."
+```
+
+::: {.hint}
+`.get(key, default)` returns the default if the key is missing.
+:::
+
+::: {.solution}
+```python
+price = prices.get(item, 0)
+```
+:::

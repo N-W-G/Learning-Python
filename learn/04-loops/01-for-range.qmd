@@ -1,0 +1,141 @@
+---
+title: "for Loops and range()"
+description: "Repeating code a fixed number of times."
+engine: markdown
+---
+
+A `for` loop runs its indented block once for **each value** in a sequence. `range()` creates a sequence of numbers:
+
+```python
+for i in range(5):
+    print(i)
+```
+
+```
+0
+1
+2
+3
+4
+```
+
+Just like slicing, `range(5)` starts at `0` and **stops before** `5`. You can also give a start, a stop and a step:
+
+| Call | Numbers |
+|---|---|
+| `range(5)` | 0, 1, 2, 3, 4 |
+| `range(1, 6)` | 1, 2, 3, 4, 5 |
+| `range(0, 10, 2)` | 0, 2, 4, 6, 8 |
+| `range(5, 0, -1)` | 5, 4, 3, 2, 1 |
+
+## Adding things up
+
+A very common pattern is the **accumulator**: start with `0` and add something in every round.
+
+```python
+total = 0
+for n in range(1, 4):
+    total = total + n      # or shorter: total += n
+print(total)   # 1 + 2 + 3 = 6
+```
+
+`total += n` is a shortcut for `total = total + n`. The same works with `-=`, `*=` and so on.
+
+## Your turn
+
+**Exercise 1:** Print the numbers **1 to 5**, each on its own line, using a `for` loop.
+
+```{py-exercise}
+#| label: for-one-to-five
+#| task: Print 1..5 with a for loop over range(1, 6).
+# your code
+
+## TESTS ##
+assert _output.split() == ["1", "2", "3", "4", "5"], f"Expected the numbers 1 to 5, one per line, but got: {_output.split()}"
+```
+
+::: {.hint}
+`range(1, 6)` gives 1, 2, 3, 4, 5.
+:::
+
+::: {.solution}
+```python
+for i in range(1, 6):
+    print(i)
+```
+:::
+
+**Exercise 2:** Calculate the sum of all numbers from **1 to 100** and store it in `total`. Use a loop, not the built-in `sum()`.
+
+```{py-exercise}
+#| label: for-sum-100
+#| task: Sum 1..100 with an accumulator loop (no sum()).
+#| forbidden-keywords: sum
+total = 0
+# your loop
+
+## TESTS ##
+assert total == 5050, f"The sum of 1 to 100 is 5050, but total is {total}."
+```
+
+::: {.hint}
+Loop over `range(1, 101)` and add each number to `total`.
+:::
+
+::: {.solution}
+```python
+total = 0
+for n in range(1, 101):
+    total += n
+```
+:::
+
+**Exercise 3:** Print a **countdown** from `10` down to `1`, and then `Liftoff!` on the last line.
+
+```{py-exercise}
+#| label: for-countdown
+#| task: Countdown 10..1 with range(10, 0, -1), then print Liftoff!
+# your code
+
+## TESTS ##
+lines = _output.strip().splitlines()
+assert lines[:10] == [str(i) for i in range(10, 0, -1)], "The first 10 lines should be 10, 9, 8, ..., 1."
+assert len(lines) == 11 and lines[-1] == "Liftoff!", "The last line should be: Liftoff!"
+```
+
+::: {.hint}
+`range(10, 0, -1)` counts backwards. The `print("Liftoff!")` goes **after** the loop, so it must not be indented.
+:::
+
+::: {.solution}
+```python
+for i in range(10, 0, -1):
+    print(i)
+print("Liftoff!")
+```
+:::
+
+**Exercise 4:** Calculate **5 factorial** (`5! = 1 · 2 · 3 · 4 · 5`) for any `n` and store it in `result`.
+
+```{py-exercise}
+#| label: for-factorial
+#| task: Compute n! with a multiplying accumulator starting at 1.
+n = 5
+result = 1
+# your loop
+
+## TESTS ##
+assert result == 120, f"5! is 120, but result is {result}."
+```
+
+::: {.hint}
+When multiplying, the accumulator has to start at `1`, not `0`. Use `result *= i`.
+:::
+
+::: {.solution}
+```python
+result = 1
+for i in range(1, n + 1):
+    result *= i
+```
+:::

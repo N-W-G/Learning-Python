@@ -1,0 +1,87 @@
+---
+title: "List Basics"
+description: "Creating lists, indexing, changing and adding elements."
+engine: markdown
+---
+
+A list is written in **square brackets**, with the elements separated by commas:
+
+```python
+fruits = ["apple", "banana", "cherry"]
+numbers = [3, 1, 4, 1, 5]
+empty = []
+```
+
+Indexing and slicing work exactly like with strings:
+
+```python
+print(fruits[0])     # apple
+print(fruits[-1])    # cherry
+print(fruits[0:2])   # ['apple', 'banana']
+print(len(fruits))   # 3
+```
+
+## Lists can be changed
+
+Unlike strings, lists are **mutable**: you can change them after creating them.
+
+```python
+fruits[1] = "blueberry"         # replace an element
+fruits.append("date")           # add at the end
+fruits.insert(0, "avocado")     # insert at position 0
+fruits.remove("cherry")         # remove by value
+last = fruits.pop()             # remove and return the last element
+print(fruits)   # ['avocado', 'apple', 'blueberry']
+print(last)     # date
+```
+
+## Your turn
+
+**Exercise 1:** Create a list `shopping` with the items `"milk"`, `"bread"` and `"eggs"` (in this order). Then **add** `"butter"` at the end using `.append()`.
+
+```{py-exercise}
+#| label: list-shopping
+#| task: Create a list of three items and append a fourth.
+# your code
+
+## TESTS ##
+assert "shopping" in globals(), "There's no variable called shopping yet."
+assert shopping == ["milk", "bread", "eggs", "butter"], f"Expected ['milk', 'bread', 'eggs', 'butter'], got {shopping!r}."
+```
+
+::: {.hint}
+`shopping = ["milk", "bread", "eggs"]`, then `shopping.append(...)`.
+:::
+
+::: {.solution}
+```python
+shopping = ["milk", "bread", "eggs"]
+shopping.append("butter")
+```
+:::
+
+**Exercise 2:** The second player's score was entered wrong. Change it to `95`. Then store the **first** and **last** score in `first` and `last`.
+
+```{py-exercise}
+#| label: list-scores
+#| task: Change scores[1] to 95 and read the first and last element.
+scores = [70, 58, 82, 91]
+first = None
+last = None
+
+## TESTS ##
+assert scores == [70, 95, 82, 91], f"scores should be [70, 95, 82, 91], got {scores!r}."
+assert first == 70 and last == 91, f"first should be 70 and last 91, got {first!r} and {last!r}."
+```
+
+::: {.hint}
+The **second** element has index `1`. The last one has index `-1`.
+:::
+
+::: {.solution}
+```python
+scores[1] = 95
+first = scores[0]
+last = scores[-1]
+```
+:::

@@ -1,0 +1,111 @@
+---
+title: "Looping and Counting with Dictionaries"
+description: "items(), and the counting pattern."
+engine: markdown
+---
+
+Looping over a dictionary gives you the **keys**. With `.items()` you get key **and** value:
+
+```python
+stock = {"apples": 12, "pears": 0, "plums": 7}
+for fruit, amount in stock.items():
+    print(f"{fruit}: {amount}")
+```
+
+`.keys()` and `.values()` give you only the keys or only the values, e.g. `sum(stock.values())`.
+
+## The counting pattern
+
+Dictionaries are perfect for **counting** how often something appears:
+
+```python
+votes = ["red", "blue", "red", "green", "red"]
+counts = {}
+for v in votes:
+    if v in counts:
+        counts[v] += 1
+    else:
+        counts[v] = 1
+print(counts)   # {'red': 3, 'blue': 1, 'green': 1}
+```
+
+With `.get()` this gets even shorter: `counts[v] = counts.get(v, 0) + 1`.
+
+## Your turn
+
+**Exercise 1:** Count how often each **word** appears in `text` and store the result in the dictionary `counts`. Treat upper and lower case as the same.
+
+```{py-exercise}
+#| label: dict-word-count
+#| task: Word frequency dict with lower(), split() and the counting pattern.
+text = "The cat and the dog and THE bird"
+counts = {}
+
+## TESTS ##
+assert counts == {"the": 3, "cat": 1, "and": 2, "dog": 1, "bird": 1}, f"Not quite: {counts!r}"
+```
+
+::: {.hint}
+First `text.lower().split()`, then use the counting pattern for each word.
+:::
+
+::: {.solution}
+```python
+counts = {}
+for word in text.lower().split():
+    counts[word] = counts.get(word, 0) + 1
+```
+:::
+
+**Exercise 2:** `grades` maps names to points. Store the **name** of the best student in `best`.
+
+```{py-exercise}
+#| label: dict-best
+#| task: Find the key with the highest value by looping over items().
+grades = {"Mia": 78, "Ben": 92, "Lea": 85, "Tom": 64}
+best = None
+
+## TESTS ##
+assert best == "Ben", f"Ben has the most points, but best is {best!r}."
+```
+
+::: {.hint}
+It's the maximum pattern again, but remember the **name** that belongs to the highest points. Loop with `for name, points in grades.items():`.
+:::
+
+::: {.solution}
+```python
+best = None
+best_points = -1
+for name, points in grades.items():
+    if points > best_points:
+        best_points = points
+        best = name
+```
+
+Short version: `best = max(grades, key=grades.get)`.
+:::
+
+**Exercise 3:** Print the shop's stock in the form `apples: 12`, **one line per item**, but **only** for items that are in stock (amount greater than 0).
+
+```{py-exercise}
+#| label: dict-in-stock
+#| task: Loop over items() and print only entries with amount > 0.
+stock = {"apples": 12, "pears": 0, "plums": 7, "kiwis": 0, "figs": 3}
+# your loop
+
+## TESTS ##
+assert _output.strip().splitlines() == ["apples: 12", "plums: 7", "figs: 3"], f"Expected three lines (apples, plums, figs), got: {_output.strip().splitlines()}"
+```
+
+::: {.hint}
+`for fruit, amount in stock.items():` and then `if amount > 0:` before printing with an f-string.
+:::
+
+::: {.solution}
+```python
+for fruit, amount in stock.items():
+    if amount > 0:
+        print(f"{fruit}: {amount}")
+```
+:::

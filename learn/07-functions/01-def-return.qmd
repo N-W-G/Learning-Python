@@ -1,0 +1,145 @@
+---
+title: "Defining Functions"
+description: "def, parameters and return."
+engine: markdown
+---
+
+You create a function with `def`, followed by a name, brackets with **parameters**, and a colon. The indented block is the function's **body**:
+
+```python
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Ada")     # Hello, Ada!
+greet("Alan")    # Hello, Alan!
+```
+
+Defining the function doesn't run it yet. It only runs when you **call** it: `greet("Ada")`.
+
+## return: giving a result back
+
+Most functions **calculate** something and give the result back with `return`:
+
+```python
+def square(x):
+    return x * x
+
+result = square(7)
+print(result)          # 49
+print(square(3) + 1)   # 10
+```
+
+`return` ends the function immediately. A function without `return` gives back `None`.
+
+::: {.callout-important}
+**print vs. return:** `print` only *shows* a value on the screen. `return` hands it back so the rest of the program can keep working with it. In the exercises below, your functions must **return** their result.
+:::
+
+## Your turn
+
+From now on the tests **call your functions** with different values, so make sure they work for any input, not just the example.
+
+**Exercise 1:** Write a function `double(n)` that returns `n` times 2.
+
+```{py-exercise}
+#| label: func-double
+#| task: def double(n) returning n * 2.
+def double(n):
+    pass   # replace pass with your code
+
+## TESTS ##
+assert double(4) == 8, f"double(4) should return 8, got {double(4)!r}."
+assert double(-3) == -6, "double(-3) should return -6."
+assert double(0) == 0, "double(0) should return 0."
+```
+
+::: {.hint}
+`pass` means “do nothing”. Replace it with `return n * 2`.
+:::
+
+::: {.solution}
+```python
+def double(n):
+    return n * 2
+```
+:::
+
+**Exercise 2:** Write a function `greeting(name)` that **returns** (not prints!) the string `"Hello, <name>!"`.
+
+```{py-exercise}
+#| label: func-greeting
+#| task: def greeting(name) returning an f-string, not printing.
+def greeting(name):
+    pass
+
+## TESTS ##
+assert greeting("Ada") is not None, "greeting('Ada') returned None. Did you print instead of return?"
+assert greeting("Ada") == "Hello, Ada!", f"greeting('Ada') should return 'Hello, Ada!', got {greeting('Ada')!r}."
+assert greeting("Bob") == "Hello, Bob!", "greeting('Bob') should return 'Hello, Bob!'."
+```
+
+::: {.hint}
+`return f"Hello, {name}!"`
+:::
+
+::: {.solution}
+```python
+def greeting(name):
+    return f"Hello, {name}!"
+```
+:::
+
+**Exercise 3:** Write a function `is_even(n)` that returns `True` if `n` is even and `False` otherwise.
+
+```{py-exercise}
+#| label: func-is-even
+#| task: def is_even(n) returning a boolean.
+def is_even(n):
+    pass
+
+## TESTS ##
+assert is_even(4) is True, "is_even(4) should return True."
+assert is_even(7) is False, "is_even(7) should return False."
+assert is_even(0) is True, "is_even(0) should return True."
+```
+
+::: {.hint}
+You don't need an `if`: `n % 2 == 0` already is `True` or `False`.
+:::
+
+::: {.solution}
+```python
+def is_even(n):
+    return n % 2 == 0
+```
+:::
+
+**Exercise 4:** Write `count_vowels(text)`, which returns how many vowels (a, e, i, o, u, upper or lower case) are in `text`. You wrote this as a loop in module 4; now it becomes reusable!
+
+```{py-exercise}
+#| label: func-count-vowels
+#| task: def count_vowels(text) with a loop inside the function.
+def count_vowels(text):
+    pass
+
+## TESTS ##
+assert count_vowels("Python") == 1, "count_vowels('Python') should be 1."
+assert count_vowels("AEIOU aeiou") == 10, "Upper-case vowels count too: 'AEIOU aeiou' has 10."
+assert count_vowels("") == 0, "An empty string has 0 vowels."
+assert count_vowels("rhythm") == 0, "'rhythm' has no vowels."
+```
+
+::: {.hint}
+Create a counter **inside** the function, loop over `text.lower()`, and `return` the counter after the loop (not indented under the `for`!).
+:::
+
+::: {.solution}
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text.lower():
+        if ch in "aeiou":
+            count += 1
+    return count
+```
+:::

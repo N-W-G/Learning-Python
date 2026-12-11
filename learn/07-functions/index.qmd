@@ -1,0 +1,12 @@
+---
+title: "7 · Functions"
+short-title: "Functions"
+icon: "🧩"
+description: "Writing your own functions: parameters, return values, default arguments and building programs from small pieces."
+toc: false
+---
+
+You've been *using* functions all along: `print()`, `len()`, `sorted()`. Now you'll **write your own**. Functions let you give a piece of code a name, reuse it as often as you like, and build big programs from small, testable parts.
+
+::: {#lp-this-module}
+:::

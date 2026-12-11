@@ -2,7 +2,7 @@
 title: "Learn Python, one step at a time"
 subtitle: "Short lessons, real exercises that check your code instantly, and progress you can see."
 toc: false
-page-layout: article
+page-layout: full
 ---
 
 ::: {#lp-dashboard}

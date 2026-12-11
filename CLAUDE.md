@@ -31,6 +31,14 @@ das Repo `Husseinabdulameer11/wire`: Lektionen in Modulen (leicht → schwer) pl
   - `py-exercise/py-exercise.js`: Tests sehen die print-Ausgabe als `_output`
   Bei einem Update aus `../_ctm-referenz` diese Stellen erneut anwenden.
 - Ausgeblendet per CSS (`lernpfad.css`): JSON-Download, „Copy answer“.
+- Layout: ab 1200px ersetzt `lernpfad.css` Quartos Raster (`body.docked .page-columns`) – Breite über
+  `--lp-sb`, `--lp-max`, `--lp-toc`; Klapp-Buttons setzen `body.lp-hide-sidebar`/`lp-hide-toc`
+  (Zustand in localStorage `lernpfad:layout`). Übersichtsseiten nutzen `page-layout: full`
+  (Raster in `theme/custom.scss`, Selektor `#quarto-content.page-layout-full`).
+- Theme: Bootswatch **Morph** + `theme/custom.scss` (dunklere Schrift, Farben als `--lp-*`-Variablen).
+- Lektionstexte, die Python-`del` zusammen mit einem Sternchen enthalten, lösen den Schutz-Hook bei
+  Bash-Heredocs aus → solche Dateien mit dem Write-Tool schreiben.
+- Inhalte prüfen: `python tools/check_solutions.py` (läuft auch in der GitHub Action).
 
 ## Befehle
 

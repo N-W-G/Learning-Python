@@ -1,0 +1,68 @@
+---
+title: "Text Analyser"
+description: "A small program built from several functions."
+engine: markdown
+xp: 75
+---
+
+Uses: **Modules 1–7**.
+
+Write a small text analyser made of three functions. The tests call each of them on their own.
+
+1. `clean_words(text)` returns a list of the words in `text`, all in **lower case**, with the punctuation characters `.,!?;:` removed. `clean_words("Hi, you! Hi.")` → `["hi", "you", "hi"]`.
+2. `word_counts(text)` returns a dictionary *word → count*, using `clean_words`.
+3. `top_words(text, n)` returns a list of the `n` most frequent words. If two words are equally frequent, the one that comes first **alphabetically** wins.
+
+```{py-exercise}
+#| label: pr-h-text-analyser
+#| task: clean_words, word_counts and top_words with sorting by (-count, word).
+def clean_words(text):
+    pass
+
+
+def word_counts(text):
+    pass
+
+
+def top_words(text, n):
+    pass
+
+## TESTS ##
+assert clean_words("Hi, you! Hi.") == ["hi", "you", "hi"], f"clean_words('Hi, you! Hi.') should be ['hi', 'you', 'hi'], got {clean_words('Hi, you! Hi.')!r}."
+assert word_counts("A b, a. B? a!") == {"a": 3, "b": 2}, f"word_counts('A b, a. B? a!') should be {{'a': 3, 'b': 2}}, got {word_counts('A b, a. B? a!')!r}."
+text = "the cat sat on the mat. The dog sat too; a cat ran!"
+assert top_words(text, 1) == ["the"], f"The most frequent word is 'the', got {top_words(text, 1)!r}."
+assert top_words(text, 3) == ["the", "cat", "sat"], f"Expected ['the', 'cat', 'sat'] (ties sorted alphabetically), got {top_words(text, 3)!r}."
+```
+
+::: {.hint}
+For `clean_words`: loop over the characters `.,!?;:` and remove each one with `text.replace(ch, "")`. Then `.lower().split()`.
+:::
+
+::: {.hint}
+For `top_words`: get the counts, then sort the **words** with `sorted(counts, key=...)`. A key function can return a tuple: `lambda w: (-counts[w], w)` sorts by count descending, then alphabetically.
+:::
+
+::: {.solution}
+```python
+def clean_words(text):
+    for ch in ".,!?;:":
+        text = text.replace(ch, "")
+    return text.lower().split()
+
+
+def word_counts(text):
+    counts = {}
+    for word in clean_words(text):
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+
+def top_words(text, n):
+    counts = word_counts(text)
+    ranked = sorted(counts, key=lambda w: (-counts[w], w))
+    return ranked[:n]
+```
+
+`lambda w: ...` is a tiny function without a name. You'll see it more often when sorting.
+:::

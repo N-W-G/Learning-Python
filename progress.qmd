@@ -1,6 +1,7 @@
 ---
 title: "Your progress"
 toc: false
+page-layout: full
 ---
 
 ::: {#lp-stats}

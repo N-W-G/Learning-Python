@@ -1,0 +1,113 @@
+---
+title: "Sorting, Searching and Splitting"
+description: "sorted, in, index, split and join."
+engine: markdown
+---
+
+## Sorting
+
+```python
+nums = [5, 2, 9, 1]
+print(sorted(nums))                 # [1, 2, 5, 9] – new list, nums unchanged
+print(sorted(nums, reverse=True))   # [9, 5, 2, 1]
+nums.sort()                         # sorts nums itself
+```
+
+Strings are sorted alphabetically: `sorted(["pear", "apple"])` → `['apple', 'pear']`.
+
+## Searching
+
+```python
+names = ["Ada", "Alan", "Grace"]
+print("Alan" in names)        # True
+print(names.index("Grace"))   # 2
+print(names.count("Ada"))     # 1
+```
+
+## From text to list and back
+
+`.split()` cuts a string into a list of words; `.join()` glues a list of strings together:
+
+```python
+words = "the quick brown fox".split()
+print(words)              # ['the', 'quick', 'brown', 'fox']
+print("-".join(words))    # the-quick-brown-fox
+
+csv = "3,1,2".split(",")  # ['3', '1', '2']  – split at commas
+```
+
+## Your turn
+
+**Exercise 1:** Store the **three highest** scores, from highest to lowest, in `top3`.
+
+```{py-exercise}
+#| label: sort-top3
+#| task: Top 3 scores with sorted(..., reverse=True) and slicing.
+scores = [56, 91, 73, 88, 64, 99, 70]
+top3 = []
+
+## TESTS ##
+assert top3 == [99, 91, 88], f"Expected [99, 91, 88], got {top3!r}."
+```
+
+::: {.hint}
+Sort in reverse order, then take a slice of the first three: `[:3]`.
+:::
+
+::: {.solution}
+```python
+top3 = sorted(scores, reverse=True)[:3]
+```
+:::
+
+**Exercise 2:** `sentence` contains words separated by spaces. Store the **longest word** in `longest`. (If several are equally long, take the first.)
+
+```{py-exercise}
+#| label: sort-longest-word
+#| task: split() a sentence and find the longest word with a loop.
+sentence = "Python makes programming surprisingly enjoyable"
+longest = ""
+
+## TESTS ##
+assert longest == "surprisingly", f"The longest word is 'surprisingly', got {longest!r}."
+```
+
+::: {.hint}
+`sentence.split()` gives you a list of words. Then it's the “maximum” pattern, comparing with `len(word)`.
+:::
+
+::: {.solution}
+```python
+longest = ""
+for word in sentence.split():
+    if len(word) > len(longest):
+        longest = word
+```
+:::
+
+**Exercise 3:** `data` contains numbers separated by commas, as text. Convert them to a list of **integers** in `numbers` and store their sum in `total`.
+
+```{py-exercise}
+#| label: sort-csv-sum
+#| task: split(",") a string, convert to int in a loop, then sum.
+data = "12,5,8,30,45"
+numbers = []
+total = 0
+
+## TESTS ##
+assert numbers == [12, 5, 8, 30, 45], f"numbers should be [12, 5, 8, 30, 45] (integers!), got {numbers!r}."
+assert total == 100, f"The total should be 100, got {total!r}."
+```
+
+::: {.hint}
+`data.split(",")` gives a list of **strings**. Convert each one with `int()` and append it.
+:::
+
+::: {.solution}
+```python
+numbers = []
+for part in data.split(","):
+    numbers.append(int(part))
+total = sum(numbers)
+```
+:::
