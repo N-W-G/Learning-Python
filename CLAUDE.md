@@ -13,7 +13,7 @@ das Repo `Husseinabdulameer11/wire`: Lektionen in Modulen (leicht → schwer) pl
 | `practice/N-stufe/` | Übungs-Pool (easy/medium/hard), mehr XP |
 | `achievements.yml` | Erfolge (Regel-Typen siehe Kopf der Datei) |
 | `scripts/build_course.py` | pre-render: erzeugt `course.json`, prüft Labels + `engine: markdown` |
-| `_extensions/lernpfad/` | **eigene** Extension: Fortschritt, XP, Erfolge, Streak, Hinweise/Lösung, Toasts |
+| `_extensions/lernpfad/` | **eigene** Extension: Fortschritt, XP, Erfolge, Streak, Hinweise/Lösung, Toasts. `lernpfad.js/.lua/.css` sind identisch mit `../latex` – Änderungen in beiden Repos übernehmen (nur `_extension.yml` unterscheidet sich) |
 | `_extensions/ctm-libs/`, `_extensions/py-exercise/` | **lokale Kopien** der Erasmus-CTM-Extensions (AGPL) |
 | `../_ctm-referenz/` | unveränderte Git-Klone der CTM-Repos (nur zum Nachschlagen/Updaten, nicht Teil der Seite) |
 

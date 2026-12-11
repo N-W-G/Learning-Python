@@ -26,6 +26,18 @@ return {
   {
     Meta = function(meta)
       if quarto.doc.is_format("html") then
+        -- Projekt-Einstellungen für lernpfad.js:  lernpfad: { key: ..., ranks: [6 Namen] }
+        local conf = {}
+        local m = meta["lernpfad"]
+        if m then
+          if m.key then conf.key = pandoc.utils.stringify(m.key) end
+          if m.ranks then
+            conf.ranks = {}
+            for _, r in ipairs(m.ranks) do table.insert(conf.ranks, pandoc.utils.stringify(r)) end
+          end
+        end
+        local json = pandoc.json.encode(conf):gsub("&", "&amp;"):gsub("'", "&#39;")
+        quarto.doc.include_text("in-header", "<meta name=\"lernpfad\" content='" .. json .. "'>")
         quarto.doc.add_html_dependency({
           name = "lernpfad",
           version = "0.1.0",

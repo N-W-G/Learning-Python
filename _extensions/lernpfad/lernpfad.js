@@ -3,14 +3,18 @@
  *
  * Datenquellen:
  *   - course.json (vom pre-render-Skript erzeugt): Module, Seiten, Aufgaben-IDs, Erfolge
- *   - Event `ctm:result` der py-exercise-Extension: {component, id, status, score}
+ *   - Event `ctm:result` (py-exercise, latex-exercise, …): {component, id, status, score}
+ *   - <meta name="lernpfad"> aus _quarto.yml (`lernpfad: {key, name, ranks}`), siehe lernpfad.lua
  * Gespeichert wird alles in localStorage unter einem projektweiten Schlüssel,
  * also seitenübergreifend für die ganze Website.
  */
 (function () {
   'use strict';
 
-  const KEY = 'lernpfad:python-path:v1';
+  // Projekt-Einstellungen (von lernpfad.lua als <meta name="lernpfad"> eingebettet)
+  let CONF = {};
+  try { CONF = JSON.parse((document.querySelector('meta[name="lernpfad"]') || {}).content || '{}'); } catch (e) { /* Standardwerte */ }
+  const KEY = `lernpfad:${CONF.key || 'python-path'}:v1`;
   const SOLUTION_AFTER = 3;      // Lösung wird nach so vielen Fehlversuchen freigeschaltet
   const NO_HELP_BONUS = 1.5;     // XP-Faktor, wenn ohne Hinweis/Lösung gelöst
 
@@ -63,6 +67,7 @@
     },
   };
   const T = TEXTS[lang] || TEXTS.en;
+  if (Array.isArray(CONF.ranks) && CONF.ranks.length === 6) T.ranks = CONF.ranks;
   const RANK_XP = [0, 100, 300, 700, 1200, 2000];
 
   // ---------------------------------------------------------------- Speicher
@@ -175,7 +180,7 @@
   // ---------------------------------------------------------------- Ergebnis-Events
   document.addEventListener('ctm:result', (event) => {
     const d = event.detail || {};
-    if (d.component !== 'py-exercise' || !d.id || d.status === 'invalid') return;
+    if (!d.id || d.status === 'invalid') return;
     const r = rec(d.id);
     if (r.solved) { refreshAll(); return; }   // schon gelöst: nichts mehr zu vergeben
     r.attempts++;
@@ -205,8 +210,9 @@
   const cells = [];
   function setupExercises() {
     let current = null;
-    for (const el of document.querySelectorAll('.py-exercise-cell, .lp-help')) {
-      if (el.classList.contains('py-exercise-cell')) {
+    // Aufgaben-Container: py-exercise (.py-exercise-cell) oder eigene Komponenten (.lp-exercise), jeweils mit data-ctm-id
+    for (const el of document.querySelectorAll('.py-exercise-cell, .lp-exercise, .lp-help')) {
+      if (!el.classList.contains('lp-help')) {
         current = { id: el.dataset.ctmId, el, hints: [], solution: null };
         cells.push(current);
       } else if (current) {
@@ -483,7 +489,7 @@
         const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `python-path-progress-${today()}.json`;
+        a.download = `${CONF.key || 'python-path'}-progress-${today()}.json`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       };
