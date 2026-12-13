@@ -1,0 +1,139 @@
+---
+title: "collections and statistics"
+description: "Counter, defaultdict and quick statistics, instead of writing it all yourself."
+engine: markdown
+xp: 15
+---
+
+In module 6 you counted things with a dictionary by hand. The `collections` module has tools made exactly for that.
+
+## `Counter`
+
+```python
+from collections import Counter
+
+votes = ["red", "blue", "red", "green", "red", "blue"]
+counts = Counter(votes)
+print(counts)                  # Counter({'red': 3, 'blue': 2, 'green': 1})
+print(counts["red"])           # 3
+print(counts["purple"])        # 0  – no KeyError for missing items
+print(counts.most_common(2))   # [('red', 3), ('blue', 2)]
+```
+
+A `Counter` behaves like a dictionary, but missing keys count as 0, and `most_common(n)` gives the `n` most frequent items as `(item, count)` pairs.
+
+## `defaultdict`
+
+A `defaultdict` creates a starting value automatically the first time you use a key:
+
+```python
+from collections import defaultdict
+
+by_letter = defaultdict(list)          # new keys start as an empty list
+for name in ["Ada", "Alan", "Grace"]:
+    by_letter[name[0]].append(name)
+
+print(dict(by_letter))   # {'A': ['Ada', 'Alan'], 'G': ['Grace']}
+```
+
+No more `if key not in d: d[key] = []`.
+
+## `statistics`
+
+```python
+import statistics
+
+marks = [2, 3, 3, 1, 5]
+print(statistics.mean(marks))     # 2.8
+print(statistics.median(marks))   # 3
+print(statistics.mode(marks))     # 3  (most common value)
+```
+
+## Your turn
+
+**Exercise 1:** Write `top_words(text, n)` that returns the `n` most common words of a text as a list of `(word, count)` pairs. Ignore upper/lower case.
+
+```{py-exercise}
+#| label: mod-counter
+#| task: def top_words(text, n) with Counter(text.lower().split()).most_common(n).
+def top_words(text, n):
+    pass
+
+## TESTS ##
+text = "the cat and the dog and THE bird"
+assert top_words(text, 2) == [("the", 3), ("and", 2)], f"top_words(text, 2) should be [('the', 3), ('and', 2)], got {top_words(text, 2)!r}."
+assert top_words("a b c", 1)[0][1] == 1, "Every word in 'a b c' appears once."
+```
+
+::: {.hint}
+`text.lower().split()` gives the list of words. Put it into `Counter(...)` and call `.most_common(n)`.
+:::
+
+::: {.solution}
+```python
+from collections import Counter
+
+def top_words(text, n):
+    return Counter(text.lower().split()).most_common(n)
+```
+:::
+
+**Exercise 2:** Write `group_by_length(words)` that returns a dictionary mapping each word length to the list of words with that length, in their original order. Use a `defaultdict` and return a normal `dict` at the end.
+
+```{py-exercise}
+#| label: mod-defaultdict
+#| task: def group_by_length(words) with defaultdict(list), returning dict(...).
+def group_by_length(words):
+    pass
+
+## TESTS ##
+result = group_by_length(["hi", "sun", "yo", "moon", "sky"])
+assert result == {2: ["hi", "yo"], 3: ["sun", "sky"], 4: ["moon"]}, f"Expected {{2: ['hi', 'yo'], 3: ['sun', 'sky'], 4: ['moon']}}, got {result!r}."
+assert type(result) is dict, "Return a normal dict: dict(groups)."
+```
+
+::: {.hint}
+`groups = defaultdict(list)`, then in the loop `groups[len(word)].append(word)`. Finally `return dict(groups)`.
+:::
+
+::: {.solution}
+```python
+from collections import defaultdict
+
+def group_by_length(words):
+    groups = defaultdict(list)
+    for word in words:
+        groups[len(word)].append(word)
+    return dict(groups)
+```
+:::
+
+**Exercise 3:** Write `summary(marks)` that returns a dictionary with the keys `"mean"` (rounded to 2 decimals), `"median"` and `"best"` (the smallest mark, since 1 is the best grade). Use the `statistics` module.
+
+```{py-exercise}
+#| label: mod-statistics
+#| task: def summary(marks) returning mean (rounded), median and min using statistics.
+def summary(marks):
+    pass
+
+## TESTS ##
+result = summary([2, 3, 3, 1, 5, 2])
+assert result == {"mean": 2.67, "median": 2.5, "best": 1}, f"Expected {{'mean': 2.67, 'median': 2.5, 'best': 1}}, got {result!r}."
+```
+
+::: {.hint}
+`statistics.mean(marks)`, `statistics.median(marks)` and `min(marks)`. Build the dictionary with these three values.
+:::
+
+::: {.solution}
+```python
+import statistics
+
+def summary(marks):
+    return {
+        "mean": round(statistics.mean(marks), 2),
+        "median": statistics.median(marks),
+        "best": min(marks),
+    }
+```
+:::

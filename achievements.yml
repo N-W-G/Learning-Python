@@ -108,6 +108,12 @@
   description: "Complete the module “Handling Errors”."
   rule: { module: 10-exceptions }
 
+- id: module-modules
+  icon: "📚"
+  title: "Batteries Included"
+  description: "Complete the module “Modules & the Standard Library”."
+  rule: { module: 11-modules }
+
 - id: practice-easy
   icon: "🥉"
   title: "Practice Makes Progress"

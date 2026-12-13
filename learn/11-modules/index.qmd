@@ -1,0 +1,12 @@
+---
+title: "11 · Modules & the Standard Library"
+short-title: "Modules"
+icon: "📚"
+description: "Importing modules and using Python's built-in toolbox: math, random, datetime and collections."
+toc: false
+---
+
+Python comes with "batteries included": hundreds of ready-made **modules** for maths, dates, random numbers, counting and much more. Knowing the most useful ones saves you from writing a lot of code yourself, and is a big part of what makes an experienced Python programmer fast.
+
+::: {#lp-this-module}
+:::

@@ -1,0 +1,135 @@
+---
+title: "random and datetime"
+description: "Random numbers and choices, and calculating with dates."
+engine: markdown
+xp: 15
+---
+
+## `random`
+
+```python
+import random
+
+print(random.randint(1, 6))           # a whole number from 1 to 6 (both included)
+print(random.choice(["rock", "paper", "scissors"]))
+cards = [1, 2, 3, 4, 5]
+random.shuffle(cards)                 # mixes the list in place
+print(random.sample(range(1, 50), 6)) # 6 different numbers
+```
+
+Randomness makes testing hard. `random.seed(42)` makes the "random" numbers repeat exactly the same way every run, which is great for testing and reproducible experiments.
+
+## `datetime`
+
+The `datetime` module knows about calendars, leap years and weekdays:
+
+```python
+from datetime import date, timedelta
+
+today = date(2026, 12, 13)
+print(today.year, today.month, today.day)   # 2026 12 13
+print(today.weekday())                      # 6  (Monday = 0, ..., Sunday = 6)
+
+christmas = date(2026, 12, 24)
+difference = christmas - today              # a timedelta
+print(difference.days)                      # 11
+
+print(today + timedelta(days=30))           # 2027-01-12
+print(today.strftime("%d.%m.%Y"))           # 13.12.2026
+```
+
+Subtracting two dates gives a `timedelta`; adding a `timedelta` to a date gives a new date. `strftime` formats a date as text: `%d` day, `%m` month, `%Y` year, `%A` weekday name.
+
+## Your turn
+
+**Exercise 1:** Write `roll_dice(n)` that returns a list of `n` random dice rolls (whole numbers from 1 to 6).
+
+```{py-exercise}
+#| label: mod-dice
+#| task: import random; def roll_dice(n) returning [random.randint(1, 6) for ...].
+def roll_dice(n):
+    pass
+
+## TESTS ##
+rolls = roll_dice(200)
+assert rolls is not None and len(rolls) == 200, "roll_dice(200) should return a list of 200 rolls."
+assert all(1 <= r <= 6 for r in rolls), "Every roll must be between 1 and 6."
+assert len(set(rolls)) == 6, "In 200 rolls, all six numbers should appear. Are the rolls really random?"
+assert roll_dice(0) == [], "roll_dice(0) should be an empty list."
+```
+
+::: {.hint}
+`random.randint(1, 6)` gives one roll. A list comprehension with `range(n)` gives `n` of them: `[random.randint(1, 6) for _ in range(n)]`. The `_` is a common name for a loop variable you don't need.
+:::
+
+::: {.solution}
+```python
+import random
+
+def roll_dice(n):
+    return [random.randint(1, 6) for _ in range(n)]
+```
+:::
+
+**Exercise 2:** Write `days_until(today, event)` that returns the number of days from `today` until `event` (both are `date` objects).
+
+```{py-exercise}
+#| label: mod-days-until
+#| task: def days_until(today, event) returning (event - today).days.
+from datetime import date
+
+def days_until(today, event):
+    pass
+
+## TESTS ##
+assert days_until(date(2026, 12, 13), date(2026, 12, 24)) == 11, "From 13 to 24 December are 11 days."
+assert days_until(date(2027, 2, 1), date(2027, 3, 1)) == 28, "February 2027 has 28 days."
+assert days_until(date(2028, 2, 1), date(2028, 3, 1)) == 29, "2028 is a leap year: 29 days."
+```
+
+::: {.hint}
+`event - today` is a `timedelta`. Its `.days` attribute is the number you need.
+:::
+
+::: {.solution}
+```python
+from datetime import date
+
+def days_until(today, event):
+    return (event - today).days
+```
+:::
+
+**Exercise 3:** Write `weekday_name(day)` that returns the English name of the weekday of a `date`, like `"Monday"`. Use a list of the seven names and `.weekday()`.
+
+```{py-exercise}
+#| label: mod-weekday
+#| task: def weekday_name(day) using a list of names indexed by day.weekday().
+from datetime import date
+
+def weekday_name(day):
+    pass
+
+## TESTS ##
+assert weekday_name(date(2026, 12, 13)) == "Sunday", f"13 December 2026 is a Sunday, got {weekday_name(date(2026, 12, 13))!r}."
+assert weekday_name(date(2000, 1, 1)) == "Saturday", "1 January 2000 was a Saturday."
+assert weekday_name(date(2026, 12, 14)) == "Monday", "14 December 2026 is a Monday."
+```
+
+::: {.hint}
+`names = ["Monday", "Tuesday", ..., "Sunday"]`. `day.weekday()` gives 0 for Monday, so `names[day.weekday()]` is the answer.
+:::
+
+::: {.hint}
+Alternative: `day.strftime("%A")` also gives the weekday name.
+:::
+
+::: {.solution}
+```python
+from datetime import date
+
+def weekday_name(day):
+    names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    return names[day.weekday()]
+```
+:::
