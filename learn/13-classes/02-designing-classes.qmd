@@ -1,0 +1,194 @@
+---
+title: "Designing Useful Classes"
+description: "__str__, objects that hold lists, and methods that protect their data."
+engine: markdown
+xp: 20
+---
+
+## A readable text: `__str__`
+
+Printing an object normally shows something unhelpful like `<__main__.Point object at 0x...>`. Define `__str__` to say what `print()` and `str()` should show:
+
+```python
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+p = Point(2, 5)
+print(p)          # (2, 5)
+```
+
+Methods with two underscores on each side ("dunder methods") are hooks that Python calls in special situations. `__init__` and `__str__` are the most common ones.
+
+## Objects that hold collections
+
+An attribute can be a list or dictionary. Create it **inside** `__init__`, so every object gets its own:
+
+```python
+class Playlist:
+    def __init__(self, name):
+        self.name = name
+        self.songs = []
+
+    def add(self, song):
+        self.songs.append(song)
+
+    def __len__(self):            # makes len(playlist) work
+        return len(self.songs)
+```
+
+## Methods that protect the data
+
+A class is a good place for rules: the methods make sure the object never gets into an invalid state. That's where the `raise` from module 10 comes in:
+
+```python
+class Thermostat:
+    def __init__(self):
+        self.target = 20
+
+    def set_target(self, degrees):
+        if not 5 <= degrees <= 30:
+            raise ValueError(f"target must be between 5 and 30, got {degrees}")
+        self.target = degrees
+```
+
+Code that uses the class calls `set_target()` instead of changing `target` directly, and the rule can't be bypassed by accident.
+
+## Your turn
+
+**Exercise 1:** Create a class `Book` with `title`, `author` and `pages`. `str(book)` should give `Title by Author (123 pages)`.
+
+```{py-exercise}
+#| label: class-book-str
+#| task: class Book(title, author, pages) with __str__ returning "Title by Author (N pages)".
+class Book:
+    pass
+
+## TESTS ##
+b = Book("Dune", "Frank Herbert", 412)
+assert str(b) == "Dune by Frank Herbert (412 pages)", f"str(book) should be 'Dune by Frank Herbert (412 pages)', got {str(b)!r}."
+```
+
+::: {.hint}
+Define `def __str__(self):` and return an f-string built from `self.title`, `self.author` and `self.pages`.
+:::
+
+::: {.solution}
+```python
+class Book:
+    def __init__(self, title, author, pages):
+        self.title = title
+        self.author = author
+        self.pages = pages
+
+    def __str__(self):
+        return f"{self.title} by {self.author} ({self.pages} pages)"
+```
+:::
+
+**Exercise 2:** Create a class `ShoppingCart`. `add(item, price, quantity=1)` adds an article; adding the same item again increases its quantity. `total()` returns the total price, rounded to 2 decimals. `count()` returns how many articles are in the cart in total.
+
+```{py-exercise}
+#| label: class-cart
+#| task: class ShoppingCart with a dict of items, add(item, price, quantity=1), total() and count().
+class ShoppingCart:
+    pass
+
+## TESTS ##
+cart = ShoppingCart()
+cart.add("apple", 0.5, 4)
+cart.add("bread", 2.2)
+cart.add("apple", 0.5)
+assert cart.count() == 6, f"5 apples and 1 bread are 6 articles, got {cart.count()!r}."
+assert cart.total() == 4.7, f"5 × 0.50 + 2.20 = 4.70, got {cart.total()!r}."
+assert ShoppingCart().total() == 0, "A new cart is empty: total 0."
+```
+
+::: {.hint}
+Keep a dictionary in `__init__`: `self.items = {}` that maps each item to `[price, quantity]`.
+:::
+
+::: {.hint}
+In `add`: if the item is already there, increase its quantity; otherwise store `[price, quantity]`. `total()` sums `price * quantity` over all values.
+:::
+
+::: {.solution}
+```python
+class ShoppingCart:
+    def __init__(self):
+        self.items = {}
+
+    def add(self, item, price, quantity=1):
+        if item in self.items:
+            self.items[item][1] += quantity
+        else:
+            self.items[item] = [price, quantity]
+
+    def total(self):
+        return round(sum(price * quantity for price, quantity in self.items.values()), 2)
+
+    def count(self):
+        return sum(quantity for price, quantity in self.items.values())
+```
+:::
+
+**Exercise 3:** Create a class `BankAccount` with an `owner` and a `balance` that starts at 0. `deposit(amount)` and `withdraw(amount)` change the balance. Both raise a `ValueError` for amounts that aren't positive, and `withdraw` also raises one if there isn't enough money. A method `history()` returns the list of all successful transactions as numbers: deposits positive, withdrawals negative.
+
+```{py-exercise}
+#| label: class-bank-account
+#| task: class BankAccount(owner) with validated deposit/withdraw raising ValueError and a history list.
+class BankAccount:
+    pass
+
+## TESTS ##
+acc = BankAccount("Ada")
+assert acc.owner == "Ada" and acc.balance == 0, "A new account has the owner and balance 0."
+acc.deposit(100)
+acc.withdraw(30)
+assert acc.balance == 70, f"After +100 and -30, the balance should be 70, got {acc.balance!r}."
+def raises(action, amount):
+    try:
+        action(amount)
+    except ValueError:
+        return True
+    return False
+assert raises(acc.deposit, -5), "deposit(-5) should raise a ValueError."
+assert raises(acc.withdraw, 500), "Withdrawing more than the balance should raise a ValueError."
+assert acc.balance == 70, "Failed transactions must not change the balance."
+assert acc.history() == [100, -30], f"history() should be [100, -30], got {acc.history()!r}."
+```
+
+::: {.hint}
+In `__init__` create `self.balance = 0` and `self.transactions = []`. Check the rules at the **start** of each method and `raise` before changing anything.
+:::
+
+::: {.solution}
+```python
+class BankAccount:
+    def __init__(self, owner):
+        self.owner = owner
+        self.balance = 0
+        self.transactions = []
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("Deposits must be positive.")
+        self.balance += amount
+        self.transactions.append(amount)
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            raise ValueError("Withdrawals must be positive.")
+        if amount > self.balance:
+            raise ValueError("Insufficient funds.")
+        self.balance -= amount
+        self.transactions.append(-amount)
+
+    def history(self):
+        return list(self.transactions)
+```
+:::

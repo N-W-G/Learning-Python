@@ -1,0 +1,12 @@
+---
+title: "13 · Classes & Objects"
+short-title: "Classes"
+icon: "🏗️"
+description: "Bundling data and the functions that work on it into your own types, and building on them with inheritance."
+toc: false
+---
+
+Strings, lists and dictionaries are **objects**: they hold data *and* bring their own methods, like `text.upper()` or `items.append(x)`. With **classes** you can create your own kinds of objects: a bank account that knows its balance, a shopping cart that can compute its total. This is called *object-oriented programming*, and it's how most larger Python programs are organised.
+
+::: {#lp-this-module}
+:::

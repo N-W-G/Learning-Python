@@ -1,0 +1,158 @@
+---
+title: "Your First Class"
+description: "class, __init__, attributes, methods and self."
+engine: markdown
+xp: 20
+---
+
+A **class** is a blueprint. From it you create **objects** (also called *instances*), each with its own data:
+
+```python
+class Dog:
+    def __init__(self, name, age):
+        self.name = name      # attributes: data stored in the object
+        self.age = age
+
+    def bark(self):           # a method: a function that belongs to the class
+        return f"{self.name} says woof!"
+
+rex = Dog("Rex", 3)           # create an object
+bella = Dog("Bella", 5)
+
+print(rex.name)               # Rex
+print(bella.bark())           # Bella says woof!
+```
+
+Step by step:
+
+- `class Dog:` starts the blueprint. Class names are written in `CapitalCase`.
+- `__init__` (two underscores on each side) runs automatically when you create an object with `Dog(...)`. It sets up the object's starting data.
+- `self` is the object itself. `self.name = name` stores the value **inside this particular dog**. Every method gets `self` as its first parameter, but you don't pass it when calling: `rex.bark()`, not `rex.bark(rex)`.
+- `rex.name` reads an attribute, `rex.bark()` calls a method.
+
+## Methods that change the object
+
+Methods can update attributes. The change stays in the object:
+
+```python
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def increment(self, step=1):
+        self.value += step
+
+c = Counter()
+c.increment()
+c.increment(5)
+print(c.value)   # 6
+```
+
+## Your turn
+
+**Exercise 1:** Create a class `Rectangle` whose `__init__` takes `width` and `height` and stores them. Add the methods `area()` and `perimeter()`.
+
+```{py-exercise}
+#| label: class-rectangle
+#| task: class Rectangle with __init__(width, height), area() and perimeter().
+class Rectangle:
+    pass
+
+## TESTS ##
+r = Rectangle(3, 4)
+assert r.width == 3 and r.height == 4, "Store the values as self.width and self.height."
+assert r.area() == 12, f"Rectangle(3, 4).area() should be 12, got {r.area()!r}."
+assert r.perimeter() == 14, f"Rectangle(3, 4).perimeter() should be 14, got {r.perimeter()!r}."
+assert Rectangle(5, 1).area() == 5, "Each rectangle uses its own width and height."
+```
+
+::: {.hint}
+Replace `pass` with `def __init__(self, width, height):` that sets `self.width = width` and `self.height = height`. Then `def area(self): return self.width * self.height`.
+:::
+
+::: {.solution}
+```python
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+```
+:::
+
+**Exercise 2:** Create a class `Player` with a `name` and a `score` that starts at 0. Add a method `add_points(points)` that increases the score, and a method `reset()` that sets it back to 0.
+
+```{py-exercise}
+#| label: class-player
+#| task: class Player(name) with score = 0, add_points(points) and reset().
+class Player:
+    pass
+
+## TESTS ##
+p = Player("Ada")
+assert p.name == "Ada" and p.score == 0, "A new player has the given name and score 0."
+p.add_points(10)
+p.add_points(5)
+assert p.score == 15, f"After adding 10 and 5 points, the score should be 15, got {p.score!r}."
+other = Player("Alan")
+assert other.score == 0, "Every player has their own score."
+p.reset()
+assert p.score == 0, "reset() should set the score back to 0."
+```
+
+::: {.hint}
+In `__init__(self, name)` set `self.name = name` and `self.score = 0`. In `add_points(self, points)` write `self.score += points`.
+:::
+
+::: {.solution}
+```python
+class Player:
+    def __init__(self, name):
+        self.name = name
+        self.score = 0
+
+    def add_points(self, points):
+        self.score += points
+
+    def reset(self):
+        self.score = 0
+```
+:::
+
+**Exercise 3:** Create a class `Temperature` that stores a value in degrees Celsius (`celsius`). Add the methods `to_fahrenheit()` (`c * 9 / 5 + 32`) and `is_freezing()` (true at 0 °C and below).
+
+```{py-exercise}
+#| label: class-temperature
+#| task: class Temperature(celsius) with to_fahrenheit() and is_freezing().
+class Temperature:
+    pass
+
+## TESTS ##
+assert Temperature(100).to_fahrenheit() == 212, "100 °C is 212 °F."
+assert Temperature(-40).to_fahrenheit() == -40, "-40 °C is -40 °F."
+assert Temperature(0).is_freezing() is True, "0 °C counts as freezing."
+assert Temperature(21.5).is_freezing() is False, "21.5 °C is not freezing."
+```
+
+::: {.hint}
+`is_freezing` can return the comparison directly: `return self.celsius <= 0`.
+:::
+
+::: {.solution}
+```python
+class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    def to_fahrenheit(self):
+        return self.celsius * 9 / 5 + 32
+
+    def is_freezing(self):
+        return self.celsius <= 0
+```
+:::

@@ -1,0 +1,232 @@
+---
+title: "Inheritance"
+description: "Building a new class on top of an existing one, and overriding methods."
+engine: markdown
+xp: 20
+---
+
+Often several classes have a lot in common. **Inheritance** lets a new class take over everything from an existing one and only add or change what is different:
+
+```python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+    def introduce(self):
+        return f"I am {self.name} and I say {self.speak()}"
+
+
+class Cat(Animal):            # Cat inherits from Animal
+    def speak(self):          # overrides Animal.speak
+        return "meow"
+
+
+class Dog(Animal):
+    def speak(self):
+        return "woof"
+
+
+print(Cat("Tom").introduce())   # I am Tom and I say meow
+print(Dog("Rex").introduce())   # I am Rex and I say woof
+```
+
+- `class Cat(Animal):` makes `Cat` a **subclass** of `Animal`. It gets `__init__` and `introduce` for free.
+- Defining `speak` again in `Cat` **overrides** the inherited version.
+- `introduce` is written only once in `Animal`, but calls the right `speak` for each object.
+
+## Extending `__init__` with `super()`
+
+If a subclass needs extra data, it writes its own `__init__` and calls the parent's one with `super()`:
+
+```python
+class Student(Person):
+    def __init__(self, name, school):
+        super().__init__(name)       # let Person set up the name
+        self.school = school         # then add what's new
+```
+
+`super().method()` also works in other methods, when the subclass wants to **extend** the parent's behaviour rather than replace it.
+
+`isinstance(obj, Animal)` is `True` for an `Animal` and for objects of every subclass.
+
+## Your turn
+
+**Exercise 1:** Complete the subclasses `Square` and `Circle` of `Shape` so that each returns its own `area()`. A circle's area is `math.pi * radius ** 2`, rounded to 2 decimals.
+
+```{py-exercise}
+#| label: class-shapes
+#| task: subclasses Square(side) and Circle(radius) of Shape overriding area().
+import math
+
+class Shape:
+    def area(self):
+        return 0
+
+    def describe(self):
+        return f"{type(self).__name__} with area {self.area()}"
+
+
+class Square(Shape):
+    pass
+
+
+class Circle(Shape):
+    pass
+
+## TESTS ##
+assert Square(3).area() == 9, f"Square(3).area() should be 9, got {Square(3).area()!r}."
+assert Circle(1).area() == 3.14, f"Circle(1).area() should be 3.14, got {Circle(1).area()!r}."
+assert Square(2).describe() == "Square with area 4", "describe() is inherited and uses the overridden area()."
+assert isinstance(Circle(2), Shape), "Circle must be a subclass of Shape."
+```
+
+::: {.hint}
+Each subclass needs an `__init__` that stores its size (`self.side` or `self.radius`) and an `area` method that uses it.
+:::
+
+::: {.solution}
+```python
+import math
+
+class Shape:
+    def area(self):
+        return 0
+
+    def describe(self):
+        return f"{type(self).__name__} with area {self.area()}"
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side ** 2
+
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return round(math.pi * self.radius ** 2, 2)
+```
+:::
+
+**Exercise 2:** `Employee` has a `name` and a `salary`. Write a subclass `Manager` whose `__init__` additionally takes a `bonus`, using `super().__init__`. Override `yearly_pay()` so that it adds the bonus to the employee's yearly pay, using `super().yearly_pay()`.
+
+```{py-exercise}
+#| label: class-manager
+#| task: class Manager(Employee) with super().__init__ and super().yearly_pay() plus bonus.
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def yearly_pay(self):
+        return self.salary * 12
+
+
+class Manager(Employee):
+    pass
+
+## TESTS ##
+m = Manager("Grace", 5000, 8000)
+assert m.name == "Grace" and m.salary == 5000, "super().__init__ should set name and salary."
+assert m.bonus == 8000, "Store the bonus as self.bonus."
+assert m.yearly_pay() == 68000, f"12 × 5000 + 8000 = 68000, got {m.yearly_pay()!r}."
+assert Employee("Alan", 4000).yearly_pay() == 48000, "Employee itself must not change."
+```
+
+::: {.hint}
+`def __init__(self, name, salary, bonus):` → first `super().__init__(name, salary)`, then `self.bonus = bonus`.
+:::
+
+::: {.hint}
+`def yearly_pay(self): return super().yearly_pay() + self.bonus`
+:::
+
+::: {.solution}
+```python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def yearly_pay(self):
+        return self.salary * 12
+
+
+class Manager(Employee):
+    def __init__(self, name, salary, bonus):
+        super().__init__(name, salary)
+        self.bonus = bonus
+
+    def yearly_pay(self):
+        return super().yearly_pay() + self.bonus
+```
+:::
+
+**Exercise 3:** Write a function `total_payroll(staff)` that takes a **list** of `Employee` and `Manager` objects (the classes from Exercise 2 are given again) and returns the sum of their yearly pay. It should not need to check which kind of object it has: each object knows its own `yearly_pay()`.
+
+```{py-exercise}
+#| label: class-payroll
+#| task: def total_payroll(staff) summing obj.yearly_pay() for mixed Employee/Manager objects.
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def yearly_pay(self):
+        return self.salary * 12
+
+
+class Manager(Employee):
+    def __init__(self, name, salary, bonus):
+        super().__init__(name, salary)
+        self.bonus = bonus
+
+    def yearly_pay(self):
+        return super().yearly_pay() + self.bonus
+
+
+def total_payroll(staff):
+    pass
+
+## TESTS ##
+team = [Employee("Alan", 4000), Manager("Grace", 5000, 8000), Employee("Ada", 4500)]
+assert total_payroll(team) == 48000 + 68000 + 54000, f"The payroll should be 170000, got {total_payroll(team)!r}."
+assert total_payroll([]) == 0, "An empty team costs nothing."
+```
+
+::: {.hint}
+A generator expression inside `sum()` does it in one line: `sum(person.yearly_pay() for person in staff)`.
+:::
+
+::: {.solution}
+```python
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def yearly_pay(self):
+        return self.salary * 12
+
+
+class Manager(Employee):
+    def __init__(self, name, salary, bonus):
+        super().__init__(name, salary)
+        self.bonus = bonus
+
+    def yearly_pay(self):
+        return super().yearly_pay() + self.bonus
+
+
+def total_payroll(staff):
+    return sum(person.yearly_pay() for person in staff)
+```
+:::

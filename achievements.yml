@@ -120,6 +120,12 @@
   description: "Complete the module “Working with Files”."
   rule: { module: 12-files }
 
+- id: module-classes
+  icon: "🏗️"
+  title: "Architect of Objects"
+  description: "Complete the module “Classes & Objects”."
+  rule: { module: 13-classes }
+
 - id: practice-easy
   icon: "🥉"
   title: "Practice Makes Progress"
