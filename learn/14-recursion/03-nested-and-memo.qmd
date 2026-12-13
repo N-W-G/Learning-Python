@@ -1,0 +1,157 @@
+---
+title: "Nested Structures and Memoization"
+description: "Where recursion shines: data inside data. And making slow recursion fast."
+engine: markdown
+xp: 20
+---
+
+## Data inside data
+
+A list can contain lists, which contain lists... You can't know in advance how deep it goes, so a fixed number of nested loops can't handle it. Recursion can:
+
+```python
+def count_items(data):
+    count = 0
+    for item in data:
+        if isinstance(item, list):
+            count += count_items(item)   # a list: let the function handle it
+        else:
+            count += 1                   # a normal item
+    return count
+
+print(count_items([1, [2, 3], [[4], 5]]))   # 5
+```
+
+Note the mix: a **loop** walks along one level, **recursion** goes down into the nested levels. `isinstance(item, list)` checks whether something is a list. The same pattern works for folders on disk, comment threads, family trees, or JSON data.
+
+## Slow recursion and memoization
+
+The Fibonacci numbers are 0, 1, 1, 2, 3, 5, 8, 13, ...: each is the sum of the two before. The direct recursive version is short but **very** slow:
+
+```python
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+```
+
+`fib(30)` already makes over a million calls, because the same values are computed again and again. The fix is to **remember** results that were already computed (*memoization*):
+
+```python
+memo = {}
+
+def fib(n):
+    if n < 2:
+        return n
+    if n in memo:
+        return memo[n]          # already known: no work
+    memo[n] = fib(n - 1) + fib(n - 2)
+    return memo[n]
+
+print(fib(80))   # 23416728348467685, instantly
+```
+
+Python can also do this for you: put `@functools.cache` (after `import functools`) on the line above `def`.
+
+## Your turn
+
+**Exercise 1:** Write `flatten(data)` that turns a list with any depth of nesting into one flat list, keeping the order.
+
+```{py-exercise}
+#| label: rec-flatten
+#| task: def flatten(data) recursively flattening arbitrarily nested lists using isinstance.
+def flatten(data):
+    pass
+
+## TESTS ##
+assert flatten([1, [2, 3], [[4], 5]]) == [1, 2, 3, 4, 5], f"Expected [1, 2, 3, 4, 5], got {flatten([1, [2, 3], [[4], 5]])!r}."
+assert flatten([[[["deep"]]]]) == ["deep"], "Any depth should work."
+assert flatten([]) == [], "An empty list stays empty."
+```
+
+::: {.hint}
+Start with `result = []`. For each item: if it is a list, extend the result with `flatten(item)`; otherwise append the item.
+:::
+
+::: {.solution}
+```python
+def flatten(data):
+    result = []
+    for item in data:
+        if isinstance(item, list):
+            result.extend(flatten(item))
+        else:
+            result.append(item)
+    return result
+```
+:::
+
+**Exercise 2:** Write `depth(data)` that returns how deeply a list is nested: a list without inner lists has depth 1, `[1, [2]]` has depth 2, `[[[3]]]` has depth 3. Something that isn't a list has depth 0.
+
+```{py-exercise}
+#| label: rec-depth
+#| task: def depth(data) returning 0 for non-lists, else 1 + max depth of the items.
+def depth(data):
+    pass
+
+## TESTS ##
+assert depth(5) == 0, "A number has depth 0."
+assert depth([1, 2]) == 1, "A flat list has depth 1."
+assert depth([1, [2, [3]], [4]]) == 3, f"depth([1, [2, [3]], [4]]) should be 3, got {depth([1, [2, [3]], [4]])!r}."
+assert depth([]) == 1, "An empty list still has depth 1."
+```
+
+::: {.hint}
+If `data` isn't a list, return 0. Otherwise compute the depth of every item, take the largest one (start at 0 for an empty list), and add 1.
+:::
+
+::: {.solution}
+```python
+def depth(data):
+    if not isinstance(data, list):
+        return 0
+    deepest = 0
+    for item in data:
+        deepest = max(deepest, depth(item))
+    return 1 + deepest
+```
+:::
+
+**Exercise 3:** In how many ways can you climb a staircase of `n` steps if you can take **1 or 2 steps** at a time? Write `ways(n)` with memoization so that `ways(80)` is fast. (Think: the last move was either a 1-step from step `n - 1`, or a 2-step from step `n - 2`.)
+
+```{py-exercise}
+#| label: rec-stairs-memo
+#| task: def ways(n) recursive staircase count with a memo dictionary.
+memo = {}
+
+def ways(n):
+    pass
+
+## TESTS ##
+assert ways(1) == 1, "1 step: only one way."
+assert ways(2) == 2, "2 steps: 1+1 or 2."
+assert ways(4) == 5, f"4 steps can be climbed in 5 ways, got {ways(4)!r}."
+assert ways(80) == 37889062373143906, "ways(80) should be 37889062373143906 (and fast, thanks to memoization)."
+```
+
+::: {.hint}
+Base cases: `ways(1) == 1` and `ways(2) == 2`. Otherwise `ways(n) == ways(n - 1) + ways(n - 2)`.
+:::
+
+::: {.hint}
+Before computing, check `if n in memo: return memo[n]`. After computing, store the result in `memo[n]`.
+:::
+
+::: {.solution}
+```python
+memo = {}
+
+def ways(n):
+    if n <= 2:
+        return n
+    if n in memo:
+        return memo[n]
+    memo[n] = ways(n - 1) + ways(n - 2)
+    return memo[n]
+```
+:::

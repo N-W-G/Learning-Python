@@ -1,0 +1,12 @@
+---
+title: "14 · Recursion"
+short-title: "Recursion"
+icon: "🌀"
+description: "Functions that call themselves: solving a problem by solving a smaller version of it."
+toc: false
+---
+
+Some problems contain smaller copies of themselves: a folder holds folders, a list holds lists, 5! is 5 · 4!. A **recursive** function solves such a problem by calling itself on the smaller part. It feels strange at first, but once it clicks, some problems that are awkward with loops become short and elegant.
+
+::: {#lp-this-module}
+:::

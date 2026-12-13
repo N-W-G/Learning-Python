@@ -1,0 +1,131 @@
+---
+title: "Thinking Recursively"
+description: "Base case and recursive case, step by step."
+engine: markdown
+xp: 20
+---
+
+The factorial `n!` is the product `1 · 2 · ... · n`. Notice that `5! = 5 · 4!`, and `4! = 4 · 3!`, and so on, down to `1! = 1`. That description translates directly into code:
+
+```python
+def factorial(n):
+    if n <= 1:                       # base case: small enough to answer directly
+        return 1
+    return n * factorial(n - 1)      # recursive case: use the answer for a smaller n
+
+print(factorial(5))   # 120
+```
+
+Every recursive function has two parts:
+
+1. A **base case** that is answered directly, without calling the function again.
+2. A **recursive case** that calls the function on a **smaller** problem and builds the answer from it.
+
+## What happens when it runs
+
+```
+factorial(4)
+= 4 * factorial(3)
+= 4 * (3 * factorial(2))
+= 4 * (3 * (2 * factorial(1)))
+= 4 * (3 * (2 * 1))          ← base case reached
+= 24
+```
+
+Each call waits until the smaller call returns. You don't have to follow all the calls in your head: **trust that the smaller call returns the right answer**, and only ask "how do I build my answer from it?".
+
+## When it goes wrong
+
+If the base case is missing or never reached, the function calls itself forever, until Python stops it with a `RecursionError: maximum recursion depth exceeded`. When you see that, check:
+
+- Is there a base case?
+- Does every call really make the problem **smaller**, so it eventually reaches the base case?
+
+## Your turn
+
+Solve these exercises **without loops**. The recursive call does the repeating.
+
+**Exercise 1:** Write `sum_to(n)` that returns `1 + 2 + ... + n` recursively. For `n = 0` the sum is 0.
+
+```{py-exercise}
+#| label: rec-sum-to
+#| task: def sum_to(n) recursively with base case n == 0, no loops.
+#| forbidden-keywords: for, while, sum
+def sum_to(n):
+    pass
+
+## TESTS ##
+assert sum_to(0) == 0, "sum_to(0) should be 0."
+assert sum_to(4) == 10, f"sum_to(4) = 1 + 2 + 3 + 4 = 10, got {sum_to(4)!r}."
+assert sum_to(100) == 5050, "sum_to(100) should be 5050."
+```
+
+::: {.hint}
+Base case: `if n == 0: return 0`. Recursive case: the sum up to `n` is `n` plus the sum up to `n - 1`.
+:::
+
+::: {.solution}
+```python
+def sum_to(n):
+    if n == 0:
+        return 0
+    return n + sum_to(n - 1)
+```
+:::
+
+**Exercise 2:** Write `power(base, exponent)` that computes `base ** exponent` for whole exponents ≥ 0, recursively and without `**` or `pow`.
+
+```{py-exercise}
+#| label: rec-power
+#| task: def power(base, exponent) recursively with base case exponent == 0.
+#| forbidden-keywords: for, while, pow
+def power(base, exponent):
+    pass
+
+## TESTS ##
+assert power(2, 0) == 1, "Anything to the power of 0 is 1."
+assert power(2, 10) == 1024, f"power(2, 10) should be 1024, got {power(2, 10)!r}."
+assert power(5, 3) == 125, "power(5, 3) should be 125."
+```
+
+::: {.hint}
+`base ** exponent` equals `base * base ** (exponent - 1)`. The base case is `exponent == 0`.
+:::
+
+::: {.solution}
+```python
+def power(base, exponent):
+    if exponent == 0:
+        return 1
+    return base * power(base, exponent - 1)
+```
+:::
+
+**Exercise 3:** Write `count_digits(n)` that returns how many digits a whole number `n ≥ 0` has. Use integer division `// 10` to remove the last digit, and no strings.
+
+```{py-exercise}
+#| label: rec-digits
+#| task: def count_digits(n) recursively using n // 10, without str() or loops.
+#| forbidden-keywords: for, while, str, len
+def count_digits(n):
+    pass
+
+## TESTS ##
+assert count_digits(7) == 1, "7 has 1 digit."
+assert count_digits(0) == 1, "0 has 1 digit."
+assert count_digits(12345) == 5, f"12345 has 5 digits, got {count_digits(12345)!r}."
+assert count_digits(1000000) == 7, "1000000 has 7 digits."
+```
+
+::: {.hint}
+Base case: a number below 10 has exactly 1 digit. Otherwise it has one digit more than `n // 10`.
+:::
+
+::: {.solution}
+```python
+def count_digits(n):
+    if n < 10:
+        return 1
+    return 1 + count_digits(n // 10)
+```
+:::

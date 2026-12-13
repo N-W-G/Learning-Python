@@ -1,0 +1,132 @@
+---
+title: "Recursion on Lists and Strings"
+description: "First item plus the rest: the recursive way to walk through a sequence."
+engine: markdown
+xp: 20
+---
+
+A list is either **empty**, or it's a **first item followed by the rest** (which is a shorter list). Recursive functions on sequences follow exactly that shape:
+
+```python
+def total(numbers):
+    if not numbers:                          # base case: empty list
+        return 0
+    return numbers[0] + total(numbers[1:])   # first item + total of the rest
+
+print(total([3, 1, 4]))   # 8
+```
+
+The same works for strings, since `text[0]` is the first character and `text[1:]` is the rest:
+
+```python
+def count_vowels(text):
+    if text == "":
+        return 0
+    first = 1 if text[0] in "aeiou" else 0
+    return first + count_vowels(text[1:])
+```
+
+## Working from both ends
+
+Some problems look at the first **and** the last item, and recurse on the middle part `text[1:-1]`:
+
+```python
+def same_ends(text):
+    return len(text) >= 2 and text[0] == text[-1]
+```
+
+## A word of honesty
+
+For simple sums and counts, a loop or a built-in like `sum()` is the better tool in Python. Python also limits how deep recursion can go (around 1000 calls). These exercises use small examples to practise the **way of thinking**, which you'll need for the nested structures in the next lesson, where recursion really shines.
+
+## Your turn
+
+Solve these without loops.
+
+**Exercise 1:** Write `reverse(text)` that returns the text backwards, recursively and without slicing with a step (`[::-1]`).
+
+```{py-exercise}
+#| label: rec-reverse
+#| task: def reverse(text) recursively as reverse(text[1:]) + text[0].
+#| forbidden-keywords: for, while, reversed
+def reverse(text):
+    pass
+
+## TESTS ##
+assert reverse("") == "", "The reverse of '' is ''."
+assert reverse("abc") == "cba", f"reverse('abc') should be 'cba', got {reverse('abc')!r}."
+assert reverse("recursion") == "noisrucer", "reverse('recursion') should be 'noisrucer'."
+```
+
+::: {.hint}
+The reverse of `"abc"` is the reverse of `"bc"` followed by `"a"`.
+:::
+
+::: {.solution}
+```python
+def reverse(text):
+    if text == "":
+        return ""
+    return reverse(text[1:]) + text[0]
+```
+:::
+
+**Exercise 2:** Write `is_palindrome(text)` that checks recursively whether a word reads the same forwards and backwards. Compare the first and last character and recurse on the middle.
+
+```{py-exercise}
+#| label: rec-palindrome
+#| task: def is_palindrome(text) comparing text[0] and text[-1], recursing on text[1:-1].
+#| forbidden-keywords: for, while, reversed
+def is_palindrome(text):
+    pass
+
+## TESTS ##
+assert is_palindrome("level") is True, "'level' is a palindrome."
+assert is_palindrome("abba") is True, "'abba' is a palindrome."
+assert is_palindrome("python") is False, "'python' is not a palindrome."
+assert is_palindrome("") is True and is_palindrome("x") is True, "Empty and one-letter strings count as palindromes."
+```
+
+::: {.hint}
+Base case: a text with fewer than 2 characters is a palindrome. If first and last differ, return `False`. Otherwise the answer is `is_palindrome(text[1:-1])`.
+:::
+
+::: {.solution}
+```python
+def is_palindrome(text):
+    if len(text) < 2:
+        return True
+    if text[0] != text[-1]:
+        return False
+    return is_palindrome(text[1:-1])
+```
+:::
+
+**Exercise 3:** Write `largest(numbers)` that returns the largest number of a non-empty list, recursively and without `max()`.
+
+```{py-exercise}
+#| label: rec-largest
+#| task: def largest(numbers) recursively comparing numbers[0] with largest(numbers[1:]).
+#| forbidden-keywords: for, while, max, sorted, sort
+def largest(numbers):
+    pass
+
+## TESTS ##
+assert largest([7]) == 7, "With one number, it is the largest."
+assert largest([3, 9, 2, 5]) == 9, f"largest([3, 9, 2, 5]) should be 9, got {largest([3, 9, 2, 5])!r}."
+assert largest([-4, -1, -8]) == -1, "largest([-4, -1, -8]) should be -1."
+```
+
+::: {.hint}
+Base case: a list with one item. Otherwise compute `rest = largest(numbers[1:])` and return whichever is bigger, `numbers[0]` or `rest`.
+:::
+
+::: {.solution}
+```python
+def largest(numbers):
+    if len(numbers) == 1:
+        return numbers[0]
+    rest = largest(numbers[1:])
+    return numbers[0] if numbers[0] > rest else rest
+```
+:::

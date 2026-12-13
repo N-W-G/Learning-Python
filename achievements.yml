@@ -126,6 +126,12 @@
   description: "Complete the module “Classes & Objects”."
   rule: { module: 13-classes }
 
+- id: module-recursion
+  icon: "🌀"
+  title: "Down the Rabbit Hole"
+  description: "Complete the module “Recursion”."
+  rule: { module: 14-recursion }
+
 - id: practice-easy
   icon: "🥉"
   title: "Practice Makes Progress"
