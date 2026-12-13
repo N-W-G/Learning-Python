@@ -1,0 +1,144 @@
+---
+title: "Generators with yield"
+description: "Writing your own generators: functions that produce a sequence of values step by step."
+engine: markdown
+xp: 20
+---
+
+A generator expression is a one-line generator. For more complex sequences, you write a **generator function**: a normal function that uses `yield` instead of `return`.
+
+```python
+def countdown(start):
+    while start > 0:
+        yield start          # hand out one value, then pause here
+        start -= 1
+
+for number in countdown(3):
+    print(number)
+# 3
+# 2
+# 1
+```
+
+What happens:
+
+1. Calling `countdown(3)` doesn't run the body yet. It returns a **generator object**.
+2. Each time the `for` loop asks for the next value, the function runs until the next `yield`, hands out that value, and **pauses**, keeping all its variables.
+3. When the function ends, the loop ends.
+
+`list(countdown(3))` collects all values into a list: `[3, 2, 1]`.
+
+## Why generators?
+
+- **Memory:** values are produced only when needed. A generator can even be **infinite**: the code that uses it decides when to stop.
+- **Clarity:** the logic for producing a sequence sits in one function, separate from the code that uses it.
+
+```python
+def even_numbers():
+    n = 0
+    while True:              # infinite, and that's fine
+        yield n
+        n += 2
+
+for n in even_numbers():
+    if n > 10:
+        break
+    print(n)                 # 0 2 4 6 8 10
+```
+
+`next(generator)` fetches a single value by hand. The `itertools` module has many ready-made tools for generators, for example `itertools.islice(gen, 5)` for "the first 5 values".
+
+## Your turn
+
+**Exercise 1:** Write a generator `squares_up_to(limit)` that yields the square numbers 1, 4, 9, ... as long as they are **not larger** than `limit`.
+
+```{py-exercise}
+#| label: gen-squares
+#| task: generator squares_up_to(limit) yielding n * n while n * n <= limit.
+def squares_up_to(limit):
+    pass
+
+## TESTS ##
+import types as _types
+assert isinstance(squares_up_to(10), _types.GeneratorType), "squares_up_to must be a generator: use yield."
+assert list(squares_up_to(30)) == [1, 4, 9, 16, 25], f"Expected [1, 4, 9, 16, 25], got {list(squares_up_to(30))!r}."
+assert list(squares_up_to(0)) == [], "No squares up to 0."
+```
+
+::: {.hint}
+Start with `n = 1`. Loop `while n * n <= limit:`, `yield n * n` and increase `n`.
+:::
+
+::: {.solution}
+```python
+def squares_up_to(limit):
+    n = 1
+    while n * n <= limit:
+        yield n * n
+        n += 1
+```
+:::
+
+**Exercise 2:** Write an **infinite** generator `fibonacci()` that yields 0, 1, 1, 2, 3, 5, ... and a function `first(n, generator)` that returns the first `n` values of any generator as a list, using `next()`.
+
+```{py-exercise}
+#| label: gen-fibonacci
+#| task: infinite generator fibonacci() and def first(n, generator) collecting n values with next().
+def fibonacci():
+    pass
+
+def first(n, generator):
+    pass
+
+## TESTS ##
+assert first(8, fibonacci()) == [0, 1, 1, 2, 3, 5, 8, 13], f"Expected [0, 1, 1, 2, 3, 5, 8, 13], got {first(8, fibonacci())!r}."
+assert first(0, fibonacci()) == [], "first(0, ...) should be an empty list."
+assert first(3, iter("abcdef")) == ["a", "b", "c"], "first() should work with any iterator."
+```
+
+::: {.hint}
+`fibonacci`: keep two variables `a, b = 0, 1`. In a `while True:` loop, `yield a`, then `a, b = b, a + b` (the swap trick from module 8).
+:::
+
+::: {.hint}
+`first`: `[next(generator) for _ in range(n)]`.
+:::
+
+::: {.solution}
+```python
+def fibonacci():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+def first(n, generator):
+    return [next(generator) for _ in range(n)]
+```
+:::
+
+**Exercise 3:** Write a generator `chunks(items, size)` that yields the list in pieces of `size` items; the last piece may be shorter. Example: `list(chunks([1, 2, 3, 4, 5], 2))` → `[[1, 2], [3, 4], [5]]`.
+
+```{py-exercise}
+#| label: gen-chunks
+#| task: generator chunks(items, size) yielding items[i:i + size] for i in range(0, len(items), size).
+def chunks(items, size):
+    pass
+
+## TESTS ##
+assert list(chunks([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]], f"Expected [[1, 2], [3, 4], [5]], got {list(chunks([1, 2, 3, 4, 5], 2))!r}."
+assert list(chunks(list("abcdef"), 3)) == [["a", "b", "c"], ["d", "e", "f"]], "Two full chunks of 3."
+assert list(chunks([], 4)) == [], "An empty list gives no chunks."
+```
+
+::: {.hint}
+`range(0, len(items), size)` gives the start positions 0, size, 2·size, ... For each start, `yield items[start:start + size]`.
+:::
+
+::: {.solution}
+```python
+def chunks(items, size):
+    for start in range(0, len(items), size):
+        yield items[start:start + size]
+```
+:::

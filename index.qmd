@@ -14,3 +14,4 @@ page-layout: full
 2. **Solve the exercises.** Write your code in the editor and press **Check**. Your code runs right in your browser, so you don't need to install anything.
 3. **Stuck?** Open a **💡 hint**. If you still can't solve it, the **🔑 solution** unlocks after a few attempts.
 4. **Collect XP and achievements** and keep your streak going. Your progress is saved in this browser.
+5. **Ask the AI (optional).** Press **Feedback** under an exercise to get tips: where your bug is if the code fails, and how to write it more elegantly once it works. With **New exercise: Easier / Similar / Harder** the AI creates an extra exercise on the same topic; it is checked automatically before you see it, but doesn't count for XP. For both, enter your own API key in the ⚙ settings once (by default for Claude by Anthropic; other providers work too). The key stays in your browser.

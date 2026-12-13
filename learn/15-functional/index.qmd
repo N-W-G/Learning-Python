@@ -1,0 +1,12 @@
+---
+title: "15 · Functions as Tools"
+short-title: "Functions as Tools"
+icon: "🔮"
+description: "lambda and sort keys, any/all and generator expressions, and generators with yield."
+toc: false
+---
+
+In Python, functions are values: you can pass them to other functions, just like numbers or strings. This final module shows the tools built on that idea, like sorting by any rule you like, and **generators** that produce values one at a time instead of building huge lists. After this, you know the core of the language: what's left is practice, and learning the libraries for whatever you want to build.
+
+::: {#lp-this-module}
+:::

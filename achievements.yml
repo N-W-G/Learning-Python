@@ -132,6 +132,12 @@
   description: "Complete the module “Recursion”."
   rule: { module: 14-recursion }
 
+- id: module-functional
+  icon: "🔮"
+  title: "Generator Wizard"
+  description: "Complete the module “Functions as Tools”."
+  rule: { module: 15-functional }
+
 - id: practice-easy
   icon: "🥉"
   title: "Practice Makes Progress"

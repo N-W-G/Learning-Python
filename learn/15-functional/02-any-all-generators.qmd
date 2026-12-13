@@ -1,0 +1,128 @@
+---
+title: "any, all and Generator Expressions"
+description: "Asking yes/no questions about a whole collection, without building lists."
+engine: markdown
+xp: 20
+---
+
+## `any()` and `all()`
+
+- `any(values)` is `True` if **at least one** value is true.
+- `all(values)` is `True` if **every** value is true.
+
+```python
+print(any([False, True, False]))   # True
+print(all([True, True, False]))    # False
+```
+
+They're most useful together with a comprehension-like expression:
+
+```python
+numbers = [4, 8, 15, 16]
+print(all(n > 0 for n in numbers))        # True: all positive?
+print(any(n % 2 == 1 for n in numbers))   # True: any odd one?
+```
+
+## Generator expressions
+
+Notice that there are **no square brackets** in `all(n > 0 for n in numbers)`. That's a **generator expression**: like a list comprehension, but it doesn't build a list. It hands out one value at a time, when the function asks for the next one.
+
+That has two advantages:
+
+- It needs no memory for a list: `sum(n * n for n in range(10_000_000))` works without creating ten million list items.
+- `any` and `all` can **stop early**: `any` stops at the first true value, `all` at the first false one.
+
+Generator expressions work with every function that walks through values: `sum`, `min`, `max`, `any`, `all`, `sorted`, `"".join(...)`, `set(...)`, ...
+
+```python
+words = ["Python", "is", "fun"]
+print(sum(len(w) for w in words))           # 11
+print(", ".join(w.upper() for w in words))  # PYTHON, IS, FUN
+```
+
+## Your turn
+
+**Exercise 1:** Write `valid_password(pw)` that returns `True` if the password has at least 8 characters, **at least one** digit and **at least one** upper-case letter. Use `any` with generator expressions and the string methods `isdigit()` and `isupper()`.
+
+```{py-exercise}
+#| label: func-any-password
+#| task: def valid_password(pw) using len, any(c.isdigit() ...) and any(c.isupper() ...).
+def valid_password(pw):
+    pass
+
+## TESTS ##
+assert valid_password("Secret123") is True, "'Secret123' is valid."
+assert valid_password("secret123") is False, "'secret123' has no upper-case letter."
+assert valid_password("SecretPass") is False, "'SecretPass' has no digit."
+assert valid_password("S3cret") is False, "'S3cret' is too short."
+```
+
+::: {.hint}
+Combine three conditions with `and`: `len(pw) >= 8`, `any(c.isdigit() for c in pw)` and `any(c.isupper() for c in pw)`.
+:::
+
+::: {.solution}
+```python
+def valid_password(pw):
+    return len(pw) >= 8 and any(c.isdigit() for c in pw) and any(c.isupper() for c in pw)
+```
+:::
+
+**Exercise 2:** Write `all_passed(results, limit)` that checks whether **every** score in `results` (a dictionary `name → score`) is at least `limit`. Then write `failed(results, limit)` that returns the **set** of names below the limit.
+
+```{py-exercise}
+#| label: func-all-passed
+#| task: def all_passed with all(...) over results.values() and def failed returning a set of names.
+def all_passed(results, limit):
+    pass
+
+def failed(results, limit):
+    pass
+
+## TESTS ##
+results = {"Ada": 92, "Alan": 48, "Grace": 77, "Linus": 39}
+assert all_passed(results, 30) is True, "Everyone has at least 30."
+assert all_passed(results, 50) is False, "Alan and Linus are below 50."
+assert failed(results, 50) == {"Alan", "Linus"}, f"failed(results, 50) should be {{'Alan', 'Linus'}}, got {failed(results, 50)!r}."
+assert failed(results, 10) == set(), "Nobody failed with limit 10: an empty set."
+```
+
+::: {.hint}
+`all(score >= limit for score in results.values())`. For `failed`, a set comprehension over `results.items()` with an `if`.
+:::
+
+::: {.solution}
+```python
+def all_passed(results, limit):
+    return all(score >= limit for score in results.values())
+
+def failed(results, limit):
+    return {name for name, score in results.items() if score < limit}
+```
+:::
+
+**Exercise 3:** Write `sum_of_squares(n)` that returns `1² + 2² + ... + n²`, using `sum` with a generator expression (no list). It should work for large `n` like ten million without problems.
+
+```{py-exercise}
+#| label: func-sum-squares
+#| task: def sum_of_squares(n) with sum(i * i for i in range(1, n + 1)).
+#| forbidden-keywords: for, while
+def sum_of_squares(n):
+    pass
+
+## TESTS ##
+assert sum_of_squares(3) == 14, f"1 + 4 + 9 = 14, got {sum_of_squares(3)!r}."
+assert sum_of_squares(100) == 338350, "sum_of_squares(100) should be 338350."
+assert sum_of_squares(0) == 0, "sum_of_squares(0) should be 0."
+```
+
+::: {.hint}
+The `for` *statement* is forbidden here, but the `for` inside a generator expression is fine: `sum(i * i for i in range(1, n + 1))`.
+:::
+
+::: {.solution}
+```python
+def sum_of_squares(n):
+    return sum(i * i for i in range(1, n + 1))
+```
+:::
