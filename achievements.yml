@@ -102,6 +102,12 @@
   description: "Complete the module “Comprehensions”."
   rule: { module: 09-comprehensions }
 
+- id: module-exceptions
+  icon: "🛡️"
+  title: "Safety Net"
+  description: "Complete the module “Handling Errors”."
+  rule: { module: 10-exceptions }
+
 - id: practice-easy
   icon: "🥉"
   title: "Practice Makes Progress"

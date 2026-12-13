@@ -1,0 +1,148 @@
+---
+title: "try and except"
+description: "Catching an error instead of crashing."
+engine: markdown
+xp: 15
+---
+
+When Python runs into a problem, it **raises an exception**, and your program stops with an error message:
+
+```python
+number = int("abc")   # ValueError: invalid literal for int() with base 10: 'abc'
+print("never reached")
+```
+
+With `try` and `except` you can **catch** the exception and decide what happens instead:
+
+```python
+try:
+    number = int("abc")
+    print("conversion worked")
+except ValueError:
+    print("That was not a number.")
+print("the program keeps running")
+```
+
+How it works:
+
+1. Python runs the `try` block.
+2. If a line in it raises a `ValueError`, Python jumps **immediately** to the `except ValueError:` block. The rest of the `try` block is skipped.
+3. If no error happens, the `except` block is skipped.
+
+## Catch only what you expect
+
+Always name the error type you expect. Common ones:
+
+| Exception | Typical cause |
+|---|---|
+| `ValueError` | right type, wrong value: `int("abc")` |
+| `ZeroDivisionError` | `10 / 0` |
+| `KeyError` | a missing dictionary key: `ages["Bob"]` |
+| `IndexError` | a list position that doesn't exist: `[1, 2][5]` |
+| `TypeError` | wrong type: `"3" + 4` |
+
+A bare `except:` without a type would also hide typos and real bugs in your own code. That makes problems much harder to find.
+
+## Catching errors in a function
+
+A typical use: a function that returns a fallback value when something goes wrong.
+
+```python
+def safe_float(text):
+    try:
+        return float(text)
+    except ValueError:
+        return 0.0
+
+print(safe_float("2.5"))   # 2.5
+print(safe_float("oops"))  # 0.0
+```
+
+## Your turn
+
+**Exercise 1:** Write `safe_int(text)` that converts `text` to an `int`. If that's not possible, it returns `None`.
+
+```{py-exercise}
+#| label: exc-safe-int
+#| task: def safe_int(text) with try/except ValueError returning None on failure.
+def safe_int(text):
+    pass
+
+## TESTS ##
+assert safe_int("42") == 42, f"safe_int('42') should be 42, got {safe_int('42')!r}."
+assert safe_int("-7") == -7, "safe_int('-7') should be -7."
+assert safe_int("4.5") is None, "'4.5' is not a whole number: int() raises ValueError, so return None."
+assert safe_int("hello") is None, "safe_int('hello') should be None."
+```
+
+::: {.hint}
+Put `return int(text)` into the `try` block and `return None` into `except ValueError:`.
+:::
+
+::: {.solution}
+```python
+def safe_int(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+```
+:::
+
+**Exercise 2:** Write `safe_divide(a, b)` that returns `a / b`, or the string `"undefined"` if `b` is zero. Use `try`/`except`, not an `if`.
+
+```{py-exercise}
+#| label: exc-safe-divide
+#| task: def safe_divide(a, b) catching ZeroDivisionError.
+def safe_divide(a, b):
+    pass
+
+## TESTS ##
+assert safe_divide(10, 4) == 2.5, f"safe_divide(10, 4) should be 2.5, got {safe_divide(10, 4)!r}."
+assert safe_divide(1, 0) == "undefined", "safe_divide(1, 0) should return 'undefined'."
+```
+
+::: {.hint}
+Dividing by zero raises `ZeroDivisionError`. Catch exactly that one.
+:::
+
+::: {.solution}
+```python
+def safe_divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "undefined"
+```
+:::
+
+**Exercise 3:** Write `sum_numbers(texts)` that adds up all entries of a list of strings that are valid whole numbers and **skips** all others. Example: `sum_numbers(["3", "x", "10", ""])` → `13`.
+
+```{py-exercise}
+#| label: exc-sum-numbers
+#| task: def sum_numbers(texts) summing the parseable ints, skipping the rest with try/except inside the loop.
+def sum_numbers(texts):
+    pass
+
+## TESTS ##
+assert sum_numbers(["3", "x", "10", ""]) == 13, f"sum_numbers(['3', 'x', '10', '']) should be 13, got {sum_numbers(['3', 'x', '10', ''])!r}."
+assert sum_numbers(["a", "b"]) == 0, "No valid numbers: the sum is 0."
+assert sum_numbers(["-5", "5", "1"]) == 1, "sum_numbers(['-5', '5', '1']) should be 1."
+```
+
+::: {.hint}
+Put the `try` **inside** the loop, so one bad entry doesn't stop the whole loop. In the `except` block, `continue` (or `pass`) skips that entry.
+:::
+
+::: {.solution}
+```python
+def sum_numbers(texts):
+    total = 0
+    for text in texts:
+        try:
+            total += int(text)
+        except ValueError:
+            continue
+    return total
+```
+:::

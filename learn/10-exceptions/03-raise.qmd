@@ -1,0 +1,155 @@
+---
+title: "Raising Your Own Errors"
+description: "Stopping with a clear message when a function gets bad input."
+engine: markdown
+xp: 15
+---
+
+So far you have *caught* errors. Your own functions can also **raise** them. That's the right reaction when a function receives input it can't work with:
+
+```python
+def set_age(age):
+    if age < 0:
+        raise ValueError(f"age can't be negative, got {age}")
+    return age
+```
+
+`raise` stops the function immediately, just like a built-in error would. Whoever calls the function sees a clear message, or can catch it:
+
+```python
+try:
+    set_age(-3)
+except ValueError as error:
+    print("Invalid input:", error)
+# Invalid input: age can't be negative, got -3
+```
+
+## Why not just return `None` or print something?
+
+- A `print` inside the function is easy to overlook, and the program carries on with a wrong value.
+- A special return value like `None` or `-1` must be checked by every caller, and is easily forgotten.
+- An exception **can't be ignored by accident**: either someone handles it, or the program stops with your message pointing at the real problem.
+
+## Which error to raise?
+
+Pick the built-in type that describes the problem best:
+
+- `ValueError`: the type is fine, but the value isn't (a negative age, an empty name).
+- `TypeError`: the type is wrong (a string where a number is needed).
+
+Always add a message that explains **what** was wrong and, if helpful, the bad value itself.
+
+## Your turn
+
+**Exercise 1:** Write `check_password(password)`. Raise a `ValueError` if the password is shorter than 8 characters, otherwise return `True`.
+
+```{py-exercise}
+#| label: exc-raise-password
+#| task: def check_password(password) raising ValueError for fewer than 8 characters.
+def check_password(password):
+    pass
+
+## TESTS ##
+assert check_password("correcthorse") is True, "A long password should return True."
+try:
+    check_password("short")
+except ValueError:
+    pass
+else:
+    assert False, "check_password('short') should raise a ValueError."
+```
+
+::: {.hint}
+`if len(password) < 8:` then `raise ValueError("...")`. After the `if`, `return True`.
+:::
+
+::: {.solution}
+```python
+def check_password(password):
+    if len(password) < 8:
+        raise ValueError("The password needs at least 8 characters.")
+    return True
+```
+:::
+
+**Exercise 2:** Write `withdraw(balance, amount)` that returns the new balance. Raise a `ValueError` if `amount` is not positive, and also if it is larger than `balance`. The two messages should be different and should contain the word `positive` and the word `funds` respectively.
+
+```{py-exercise}
+#| label: exc-raise-withdraw
+#| task: def withdraw(balance, amount) raising ValueError with messages mentioning 'positive' or 'funds'.
+def withdraw(balance, amount):
+    pass
+
+## TESTS ##
+assert withdraw(100, 30) == 70, f"withdraw(100, 30) should be 70, got {withdraw(100, 30)!r}."
+def message_of(balance, amount):
+    try:
+        withdraw(balance, amount)
+    except ValueError as error:
+        return str(error)
+    return None
+assert message_of(100, 0) is not None, "withdraw(100, 0) should raise a ValueError."
+assert "positive" in str(message_of(100, -5)), "For a negative amount, raise a ValueError whose message mentions 'positive'."
+assert "funds" in str(message_of(50, 80)), "When the amount is larger than the balance, raise a ValueError whose message mentions 'funds'."
+```
+
+::: {.hint}
+Check the amount first: `if amount <= 0: raise ValueError("The amount must be positive.")`. Then `if amount > balance: raise ValueError("Insufficient funds.")`.
+:::
+
+::: {.solution}
+```python
+def withdraw(balance, amount):
+    if amount <= 0:
+        raise ValueError(f"The amount must be positive, got {amount}.")
+    if amount > balance:
+        raise ValueError(f"Insufficient funds: balance {balance}, requested {amount}.")
+    return balance - amount
+```
+:::
+
+**Exercise 3:** Write `average(numbers)` that raises a `ValueError` for an empty list and otherwise returns the average. Then write `safe_average(numbers)` that **calls** `average` and returns `0` if it raised.
+
+```{py-exercise}
+#| label: exc-raise-average
+#| task: def average raising ValueError on empty input and def safe_average catching it.
+def average(numbers):
+    pass
+
+def safe_average(numbers):
+    pass
+
+## TESTS ##
+assert average([2, 4, 9]) == 5, f"average([2, 4, 9]) should be 5, got {average([2, 4, 9])!r}."
+try:
+    average([])
+except ValueError:
+    pass
+else:
+    assert False, "average([]) should raise a ValueError."
+assert safe_average([]) == 0, "safe_average([]) should return 0."
+assert safe_average([1, 2]) == 1.5, "safe_average([1, 2]) should be 1.5."
+```
+
+::: {.hint}
+`average`: `if not numbers: raise ValueError(...)`, then `return sum(numbers) / len(numbers)`.
+:::
+
+::: {.hint}
+`safe_average`: `try: return average(numbers)` and `except ValueError: return 0`.
+:::
+
+::: {.solution}
+```python
+def average(numbers):
+    if not numbers:
+        raise ValueError("Can't compute the average of an empty list.")
+    return sum(numbers) / len(numbers)
+
+def safe_average(numbers):
+    try:
+        return average(numbers)
+    except ValueError:
+        return 0
+```
+:::

@@ -1,0 +1,162 @@
+---
+title: "Several Errors, else and finally"
+description: "Handling different errors differently, looking at the error message, and code that always runs."
+engine: markdown
+xp: 15
+---
+
+## Several `except` blocks
+
+One `try` can have several `except` blocks, one per error type. Python uses the first one that fits:
+
+```python
+def describe(items, position):
+    try:
+        return f"Item: {items[position]}"
+    except IndexError:
+        return "No item at that position."
+    except TypeError:
+        return "The position must be a whole number."
+
+print(describe(["a", "b"], 5))     # No item at that position.
+print(describe(["a", "b"], "x"))   # The position must be a whole number.
+```
+
+If several errors should be handled the same way, list them in a tuple: `except (KeyError, IndexError):`.
+
+## Looking at the error with `as`
+
+`except ... as error:` gives you the exception object. Converting it to a string gives the error message:
+
+```python
+try:
+    int("abc")
+except ValueError as error:
+    print("Problem:", error)
+# Problem: invalid literal for int() with base 10: 'abc'
+```
+
+## `else` and `finally`
+
+Two more optional blocks complete the picture:
+
+```python
+try:
+    value = int("42")
+except ValueError:
+    print("not a number")
+else:
+    print("converted:", value)     # only if NO error happened
+finally:
+    print("done")                  # ALWAYS, error or not
+```
+
+- `else` holds code that should run only when the `try` block succeeded. Keeping it out of `try` means you don't accidentally catch errors from that code too.
+- `finally` is for clean-up that must happen in every case, like closing a file or a connection. It even runs when the `try` block does a `return`.
+
+## Your turn
+
+**Exercise 1:** Write `lookup(data, key, position)`. It returns `data[key][position]` from a dictionary of lists. If the key is missing, return `"unknown key"`. If the position doesn't exist, return `"unknown position"`.
+
+```{py-exercise}
+#| label: exc-lookup
+#| task: def lookup(data, key, position) with separate except KeyError and except IndexError.
+def lookup(data, key, position):
+    pass
+
+## TESTS ##
+data = {"fruits": ["apple", "pear"], "veg": ["leek"]}
+assert lookup(data, "fruits", 1) == "pear", f"lookup(data, 'fruits', 1) should be 'pear', got {lookup(data, 'fruits', 1)!r}."
+assert lookup(data, "nuts", 0) == "unknown key", "A missing key should give 'unknown key'."
+assert lookup(data, "veg", 3) == "unknown position", "A missing position should give 'unknown position'."
+```
+
+::: {.hint}
+`try: return data[key][position]` followed by `except KeyError:` and `except IndexError:`, each with its own `return`.
+:::
+
+::: {.solution}
+```python
+def lookup(data, key, position):
+    try:
+        return data[key][position]
+    except KeyError:
+        return "unknown key"
+    except IndexError:
+        return "unknown position"
+```
+:::
+
+**Exercise 2:** Write `parse_all(texts)` that converts every string to a `float`. It returns a tuple `(numbers, errors)`: the list of converted numbers and the list of the **error messages** for every entry that failed. Use `except ValueError as error` and `str(error)`.
+
+```{py-exercise}
+#| label: exc-parse-all
+#| task: def parse_all(texts) returning (numbers, error_messages) using except ValueError as error.
+def parse_all(texts):
+    pass
+
+## TESTS ##
+result = parse_all(["1.5", "two", "3"])
+assert result is not None, "parse_all(...) returned None. Return a tuple (numbers, errors)."
+numbers, errors = result
+assert numbers == [1.5, 3.0], f"The numbers of ['1.5', 'two', '3'] are [1.5, 3.0], got {numbers!r}."
+assert len(errors) == 1 and "two" in errors[0], f"There should be one error message that mentions 'two', got {errors!r}."
+assert parse_all([]) == ([], []), "An empty list gives ([], [])."
+```
+
+::: {.hint}
+Create two empty lists. In the loop: `try:` append `float(text)` to the numbers; `except ValueError as error:` append `str(error)` to the errors. Return both at the end.
+:::
+
+::: {.solution}
+```python
+def parse_all(texts):
+    numbers = []
+    errors = []
+    for text in texts:
+        try:
+            numbers.append(float(text))
+        except ValueError as error:
+            errors.append(str(error))
+    return numbers, errors
+```
+:::
+
+**Exercise 3:** The function `process(log, value)` should append three entries to the list `log`: first `"start"`, then either `"ok"` (if `100 / value` worked) or `"error"` (on `ZeroDivisionError`), and **always** `"end"` at the very end. It returns the result of `100 / value`, or `None` on an error. Use `try`, `except`, `else` and `finally`.
+
+```{py-exercise}
+#| label: exc-finally
+#| task: def process(log, value) using try/except/else/finally to log start, ok or error, and end.
+def process(log, value):
+    log.append("start")
+    pass
+
+## TESTS ##
+log = []
+assert process(log, 4) == 25, "process(log, 4) should return 25.0."
+assert log == ["start", "ok", "end"], f"After process(log, 4) the log should be ['start', 'ok', 'end'], got {log!r}."
+log = []
+assert process(log, 0) is None, "process(log, 0) should return None."
+assert log == ["start", "error", "end"], f"After process(log, 0) the log should be ['start', 'error', 'end'], got {log!r}."
+```
+
+::: {.hint}
+Compute `result = 100 / value` in `try`. In `except ZeroDivisionError:` log `"error"` and set `result = None`. In `else:` log `"ok"`. In `finally:` log `"end"`. Return `result` after the whole block.
+:::
+
+::: {.solution}
+```python
+def process(log, value):
+    log.append("start")
+    try:
+        result = 100 / value
+    except ZeroDivisionError:
+        log.append("error")
+        result = None
+    else:
+        log.append("ok")
+    finally:
+        log.append("end")
+    return result
+```
+:::

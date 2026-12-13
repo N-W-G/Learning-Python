@@ -1,0 +1,12 @@
+---
+title: "10 · Handling Errors"
+short-title: "Handling Errors"
+icon: "🛡️"
+description: "Catching errors with try/except, cleaning up with finally, and raising your own errors."
+toc: false
+---
+
+In module 1 you learned to **read** error messages. Real programs also have to **survive** them: a user types `"abc"` where a number is expected, a file is missing, a list is empty. In this module your code learns to catch such errors, react sensibly, and report problems clearly with errors of its own.
+
+::: {#lp-this-module}
+:::
