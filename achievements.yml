@@ -90,6 +90,12 @@
   description: "Complete the module “Functions”."
   rule: { module: 07-functions }
 
+- id: module-tuples
+  icon: "📦"
+  title: "Unpacker"
+  description: "Complete the module “Tuples & Unpacking”."
+  rule: { module: 08-tuples }
+
 - id: practice-easy
   icon: "🥉"
   title: "Practice Makes Progress"

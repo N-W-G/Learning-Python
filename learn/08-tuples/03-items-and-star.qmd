@@ -1,0 +1,132 @@
+---
+title: "Pairs Everywhere: items() and *rest"
+description: "Looping over dictionaries with items(), sorting pairs, and catching the rest with *."
+engine: markdown
+xp: 15
+---
+
+## `dict.items()` gives pairs
+
+`items()` returns the key–value pairs of a dictionary as tuples, so you can unpack them in the loop:
+
+```python
+ages = {"Ada": 36, "Alan": 41}
+
+for name, age in ages.items():
+    print(f"{name} is {age}")
+```
+
+That's clearer than looping over the keys and looking up `ages[name]` each time.
+
+## Sorting pairs
+
+Python compares tuples **item by item**: first the first items, and only if they are equal, the second ones. So a list of pairs sorts by the first value:
+
+```python
+pairs = [(3, "c"), (1, "z"), (2, "b"), (1, "a")]
+print(sorted(pairs))
+# [(1, 'a'), (1, 'z'), (2, 'b'), (3, 'c')]
+```
+
+To sort names by score, put the score **first** in each pair: `(score, name)`.
+
+## Catching the rest with `*`
+
+A starred variable collects "everything else" into a list:
+
+```python
+first, *rest = [10, 20, 30, 40]
+print(first)   # 10
+print(rest)    # [20, 30, 40]
+
+*start, last = "python"
+print(last)    # n
+```
+
+## Your turn
+
+**Exercise 1:** Print every item of the `stock` dictionary in the format `apples: 12`, using `items()`. Keep the dictionary's order.
+
+```{py-exercise}
+#| label: items-report
+#| task: Loop with for key, value in stock.items() and print "key: value".
+stock = {"apples": 12, "pears": 0, "plums": 7}
+# your loop here
+
+## TESTS ##
+assert _output.strip() != "", "Nothing printed yet."
+assert _output.strip().splitlines() == ["apples: 12", "pears: 0", "plums: 7"], "Expected 'apples: 12', 'pears: 0', 'plums: 7', one per line."
+```
+
+::: {.hint}
+`for fruit, amount in stock.items():` then `print(f"{fruit}: {amount}")`.
+:::
+
+::: {.solution}
+```python
+stock = {"apples": 12, "pears": 0, "plums": 7}
+for fruit, amount in stock.items():
+    print(f"{fruit}: {amount}")
+```
+:::
+
+**Exercise 2:** Write `ranking(scores)` that takes a dictionary `name → score` and returns the **names** sorted from the highest to the lowest score. If two scores are equal, the names should be in alphabetical order. (Build `(score, name)` pairs, but think about how to get "high to low" *and* "A to Z".)
+
+```{py-exercise}
+#| label: items-ranking
+#| task: def ranking(scores) returning names sorted by score descending, ties alphabetical.
+def ranking(scores):
+    pass
+
+## TESTS ##
+assert ranking({"Ada": 92, "Alan": 75, "Grace": 98}) == ["Grace", "Ada", "Alan"], "Highest first: Grace (98), Ada (92), Alan (75)."
+assert ranking({"Bob": 50, "Amy": 50, "Cy": 70}) == ["Cy", "Amy", "Bob"], "Cy first; Amy and Bob both have 50, so alphabetical: Amy, Bob."
+assert ranking({}) == [], "No scores, no names."
+```
+
+::: {.hint}
+Sorting `(score, name)` with `reverse=True` would also reverse the names. A trick: use the **negative** score, `(-score, name)`, and sort normally.
+:::
+
+::: {.hint}
+Build the pairs in a loop over `scores.items()`, sort them, then collect only the names: `for minus_score, name in sorted(pairs):`.
+:::
+
+::: {.solution}
+```python
+def ranking(scores):
+    pairs = []
+    for name, score in scores.items():
+        pairs.append((-score, name))
+    result = []
+    for minus_score, name in sorted(pairs):
+        result.append(name)
+    return result
+```
+:::
+
+**Exercise 3:** Write `head_and_tail(items)` that uses `*` to split a list into its first item and the rest, and returns them as a tuple. Example: `head_and_tail([1, 2, 3])` → `(1, [2, 3])`.
+
+```{py-exercise}
+#| label: items-head-tail
+#| task: def head_and_tail(items) using first, *rest = items and returning (first, rest).
+def head_and_tail(items):
+    pass
+
+## TESTS ##
+assert head_and_tail([1, 2, 3]) == (1, [2, 3]), f"head_and_tail([1, 2, 3]) should be (1, [2, 3]), got {head_and_tail([1, 2, 3])!r}."
+assert head_and_tail(["x"]) == ("x", []), "With one item, the rest is an empty list."
+assert head_and_tail(list("abc")) == ("a", ["b", "c"]), "head_and_tail(['a','b','c']) should be ('a', ['b', 'c'])."
+```
+
+::: {.hint}
+One line does the split: `first, *rest = items`. Then `return first, rest`.
+:::
+
+::: {.solution}
+```python
+def head_and_tail(items):
+    first, *rest = items
+    return first, rest
+```
+:::

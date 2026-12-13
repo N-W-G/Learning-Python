@@ -1,0 +1,12 @@
+---
+title: "8 · Tuples & Unpacking"
+short-title: "Tuples"
+icon: "📦"
+description: "Fixed groups of values, unpacking them into variables, and looping with enumerate() and zip()."
+toc: false
+---
+
+A **tuple** is a small, fixed group of values, like a point `(x, y)` or a pair `("Ada", 92)`. Python lets you **unpack** such groups straight into variables. This module shows how that makes loops over pairs, indices and dictionaries much shorter and clearer.
+
+::: {#lp-this-module}
+:::

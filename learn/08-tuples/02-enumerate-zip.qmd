@@ -1,0 +1,135 @@
+---
+title: "enumerate() and zip()"
+description: "Looping with an index, and walking through two lists side by side."
+engine: markdown
+xp: 15
+---
+
+## Unpacking in a `for` loop
+
+When a list contains tuples, you can unpack each one right in the loop header:
+
+```python
+points = [(1, 2), (3, 4), (5, 6)]
+for x, y in points:
+    print(x + y)
+```
+
+Two built-in functions produce exactly such pairs, and they make many loops simpler.
+
+## `enumerate()`: position and item together
+
+Instead of counting with `range(len(...))`, let `enumerate()` hand you both the position and the item:
+
+```python
+fruits = ["apple", "banana", "cherry"]
+
+for i, fruit in enumerate(fruits):
+    print(i, fruit)
+# 0 apple
+# 1 banana
+# 2 cherry
+```
+
+Want to start counting at 1? Use `enumerate(fruits, start=1)`.
+
+## `zip()`: two lists side by side
+
+`zip()` pairs up the items of two (or more) lists, position by position:
+
+```python
+names = ["Ada", "Grace", "Alan"]
+scores = [92, 88, 75]
+
+for name, score in zip(names, scores):
+    print(f"{name}: {score}")
+```
+
+It stops at the end of the **shorter** list. `dict(zip(keys, values))` builds a dictionary from two lists in one step.
+
+## Your turn
+
+**Exercise 1:** Print the shopping list as a numbered list, starting at 1, in the format `1. milk`. Use `enumerate()`.
+
+```{py-exercise}
+#| label: zip-numbered-list
+#| task: Print a numbered list "1. milk" etc. using enumerate(items, start=1).
+items = ["milk", "bread", "eggs", "coffee"]
+# your loop here
+
+## TESTS ##
+assert _output.strip() != "", "Nothing printed yet."
+assert _output.strip().splitlines() == ["1. milk", "2. bread", "3. eggs", "4. coffee"], "Expected the lines '1. milk', '2. bread', '3. eggs', '4. coffee'."
+```
+
+::: {.hint}
+`for number, item in enumerate(items, start=1):` and inside `print(f"{number}. {item}")`.
+:::
+
+::: {.solution}
+```python
+items = ["milk", "bread", "eggs", "coffee"]
+for number, item in enumerate(items, start=1):
+    print(f"{number}. {item}")
+```
+:::
+
+**Exercise 2:** Write `best_student(names, scores)` that returns the **name** with the highest score. Walk through both lists with `zip()`.
+
+```{py-exercise}
+#| label: zip-best-student
+#| task: def best_student(names, scores) returning the name with the highest score, using zip.
+def best_student(names, scores):
+    pass
+
+## TESTS ##
+assert best_student(["Ada", "Grace", "Alan"], [92, 98, 75]) == "Grace", "Grace has the highest score (98)."
+assert best_student(["Tom"], [10]) == "Tom", "With one student, that student is the best."
+assert best_student(["A", "B", "C"], [5, 3, 9]) == "C", "best_student(['A','B','C'], [5,3,9]) should be 'C'."
+```
+
+::: {.hint}
+Remember the best name and the best score so far. Start with `best_name = None` and `best_score = None`, then compare in a `for name, score in zip(names, scores):` loop.
+:::
+
+::: {.solution}
+```python
+def best_student(names, scores):
+    best_name = None
+    best_score = None
+    for name, score in zip(names, scores):
+        if best_score is None or score > best_score:
+            best_name = name
+            best_score = score
+    return best_name
+```
+:::
+
+**Exercise 3:** Write `positions(text, letter)` that returns a **list of all positions** where `letter` appears in `text`. Example: `positions("banana", "a")` → `[1, 3, 5]`.
+
+```{py-exercise}
+#| label: zip-positions
+#| task: def positions(text, letter) returning the indices of a letter, using enumerate.
+def positions(text, letter):
+    pass
+
+## TESTS ##
+assert positions("banana", "a") == [1, 3, 5], f"positions('banana', 'a') should be [1, 3, 5], got {positions('banana', 'a')!r}."
+assert positions("hello", "z") == [], "If the letter doesn't appear, return an empty list."
+assert positions("aaa", "a") == [0, 1, 2], "positions('aaa', 'a') should be [0, 1, 2]."
+```
+
+::: {.hint}
+`for i, ch in enumerate(text):` gives each position and character. Append `i` to a result list whenever `ch == letter`.
+:::
+
+::: {.solution}
+```python
+def positions(text, letter):
+    result = []
+    for i, ch in enumerate(text):
+        if ch == letter:
+            result.append(i)
+    return result
+```
+:::

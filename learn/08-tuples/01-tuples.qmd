@@ -1,0 +1,137 @@
+---
+title: "Tuples"
+description: "Creating tuples, why they can't change, and unpacking them into variables."
+engine: markdown
+xp: 15
+---
+
+A **tuple** looks like a list, but with round brackets:
+
+```python
+point = (3, 4)
+person = ("Ada", 36, "London")
+
+print(point[0])      # 3
+print(len(person))   # 3
+```
+
+Indexing, slicing, `len()`, `in` and `for` loops work exactly like with lists.
+
+## Tuples can't change
+
+The big difference: a tuple is **immutable**. Once created, you can't change, add or remove items:
+
+```python
+point = (3, 4)
+point[0] = 10    # TypeError: 'tuple' object does not support item assignment
+```
+
+That sounds like a disadvantage, but it's a promise: a tuple that describes a point, a date or a colour can't change by accident. Use a **list** for a collection that grows and shrinks, and a **tuple** for a fixed group of values that belong together.
+
+## Unpacking
+
+You can take a tuple apart into separate variables in one line. The number of variables must match the number of items:
+
+```python
+point = (3, 4)
+x, y = point
+print(x)   # 3
+print(y)   # 4
+
+name, age, city = ("Ada", 36, "London")
+```
+
+You've seen this before: a function that does `return low, high` returns a tuple, and `low, high = min_max(...)` unpacks it.
+
+## The swap trick
+
+Unpacking makes swapping two variables a one-liner. Python first builds the tuple `(b, a)` on the right, then unpacks it:
+
+```python
+a = 1
+b = 2
+a, b = b, a
+print(a, b)   # 2 1
+```
+
+## Your turn
+
+**Exercise 1:** Swap the values of `left` and `right` **in one line**, using unpacking. Don't type the numbers yourself.
+
+```{py-exercise}
+#| label: tuple-swap
+#| task: Swap two variables in one line with a, b = b, a.
+left = "apple"
+right = "banana"
+# swap them in one line below
+
+## TESTS ##
+assert left == "banana" and right == "apple", f"After swapping, left should be 'banana' and right 'apple', got {left!r} and {right!r}."
+```
+
+::: {.hint}
+Put the variables in the new order on the right side: `left, right = ..., ...`.
+:::
+
+::: {.solution}
+```python
+left = "apple"
+right = "banana"
+left, right = right, left
+```
+:::
+
+**Exercise 2:** Write `distance(p, q)` that takes two points as tuples `(x, y)` and returns the distance between them: √((x2 − x1)² + (y2 − y1)²). Unpack both tuples first. (`** 0.5` takes a square root.)
+
+```{py-exercise}
+#| label: tuple-distance
+#| task: def distance(p, q) that unpacks two (x, y) tuples and returns the Euclidean distance.
+def distance(p, q):
+    pass
+
+## TESTS ##
+assert distance((0, 0), (3, 4)) == 5, f"distance((0, 0), (3, 4)) should be 5, got {distance((0, 0), (3, 4))!r}."
+assert distance((1, 1), (1, 1)) == 0, "The distance of a point to itself is 0."
+assert abs(distance((-1, 2), (2, -2)) - 5) < 1e-9, "distance((-1, 2), (2, -2)) should be 5."
+```
+
+::: {.hint}
+Start with `x1, y1 = p` and `x2, y2 = q`. Then compute `((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5`.
+:::
+
+::: {.solution}
+```python
+def distance(p, q):
+    x1, y1 = p
+    x2, y2 = q
+    return ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+```
+:::
+
+**Exercise 3:** Write `first_and_last(items)` that returns a **tuple** with the first and the last item of a list. For an empty list, return `(None, None)`.
+
+```{py-exercise}
+#| label: tuple-first-last
+#| task: def first_and_last(items) returning (first, last), or (None, None) for an empty list.
+def first_and_last(items):
+    pass
+
+## TESTS ##
+assert first_and_last([4, 8, 15, 16]) == (4, 16), f"first_and_last([4, 8, 15, 16]) should be (4, 16), got {first_and_last([4, 8, 15, 16])!r}."
+assert first_and_last(["solo"]) == ("solo", "solo"), "With one item, it is both the first and the last."
+assert first_and_last([]) == (None, None), "An empty list should give (None, None)."
+assert isinstance(first_and_last([1, 2]), tuple), "Return a tuple, e.g. return a, b."
+```
+
+::: {.hint}
+Check `if not items:` (or `len(items) == 0`) first. Otherwise `items[0]` and `items[-1]` are the first and last item.
+:::
+
+::: {.solution}
+```python
+def first_and_last(items):
+    if not items:
+        return None, None
+    return items[0], items[-1]
+```
+:::
