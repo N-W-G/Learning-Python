@@ -30,7 +30,11 @@ das Repo `Husseinabdulameer11/wire`: Lektionen in Modulen (leicht → schwer) pl
 - Filter in `_quarto.yml`: `[lernpfad, ctm-assessment]` – lernpfad **muss zuerst** laufen.
 - Lokaler Patch am Paket, markiert mit `LOKAL ANGEPASST`:
   - `py-exercise/py-exercise.js`: Tests sehen die print-Ausgabe als `_output`
-  Nach jedem Paket-Update (`quarto add …zip`) erneut einsetzen (eine Zeile nach `results["stdout"] = buffer.getvalue()`).
+  - `py-exercise/py-exercise.js` (Ende): `globalThis.PyExerciseLocal = {ready, setup, run}` für „Neue Aufgabe“
+  Nach jedem Paket-Update (`quarto add …zip`) beide erneut einsetzen.
+- „Neue Aufgabe: Leichter/Ähnlich/Schwerer“ (`lernpfad.js`, Abschnitt *Ähnliche Aufgabe*): KI erzeugt Aufgabe +
+  Tests + Musterlösung, die Seite prüft per `PyExerciseLocal.run`, dass die Lösung besteht und der Startcode nicht
+  (sonst ein Korrekturversuch). Erzeugte Aufgaben haben IDs `gen:…` und zählen nicht für XP/Fortschritt.
 - KI-Feedback (`ai-feedback:` in `_quarto.yml`): Modus `api`, vorausgefüllt Anthropic + `claude-haiku-5-5`;
   Lernende tragen den Schlüssel im Zahnrad ein (liegt nur in ihrem Browser). Nie einen Schlüssel ins Projekt.
 - Ausgeblendet per CSS (`lernpfad.css`): JSON-Download, „Copy answer“.

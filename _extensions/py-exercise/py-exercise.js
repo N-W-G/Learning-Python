@@ -1063,4 +1063,17 @@
   });
   globalThis.MathExerciseRuntime.trackInitialUI(initialUI);
 
+  // LOKAL ANGEPASST (lernpfad): von der KI erzeugte Aufgaben ("Similar task") nutzen denselben
+  // Aufgabenblock; run() prüft vorher unsichtbar, ob die erzeugte Musterlösung die Tests besteht.
+  globalThis.PyExerciseLocal = {
+    ready: initialUI,
+    setup: setupExercise,
+    run: function (code, tests) {
+      return pythonTransaction(async function (py) {
+        await py.loadPackagesFromImports(code);
+        return pythonCall(py, 'run', [code, tests, messages()]);
+      });
+    }
+  };
+
 })();
