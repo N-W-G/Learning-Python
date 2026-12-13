@@ -1,0 +1,171 @@
+---
+title: "CSV and JSON"
+description: "The csv and json modules: the two most common ways to store data."
+engine: markdown
+xp: 20
+---
+
+Splitting lines yourself works for simple files, but real data has tricky cases: a comma *inside* a field, quotes, nested data. Python's standard library has modules that handle all that.
+
+## CSV: tables
+
+A **CSV** file ("comma-separated values") is a table as text. Spreadsheet programs can open and save it:
+
+```
+name,city,age
+Ada,London,36
+"Smith, John",Boston,41
+```
+
+`csv.DictReader` reads each row as a dictionary, using the header line as keys:
+
+```python
+import csv
+
+with open("people.csv", newline="") as file:
+    for row in csv.DictReader(file):
+        print(row["name"], int(row["age"]))
+```
+
+It understands the quotes, so `"Smith, John"` stays one field. Writing works with `csv.writer`:
+
+```python
+with open("out.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["name", "age"])
+    writer.writerow(["Ada", 36])
+```
+
+Pass `newline=""` when opening CSV files. The `csv` module handles line endings itself.
+
+## JSON: nested data
+
+**JSON** stores lists, dictionaries, strings, numbers, `True`/`False` and `None`, even nested inside each other. It's the standard format for settings files and web APIs:
+
+```python
+import json
+
+game = {"player": "Ada", "level": 3, "items": ["sword", "map"]}
+
+with open("save.json", "w") as file:
+    json.dump(game, file)          # Python -> file
+
+with open("save.json") as file:
+    loaded = json.load(file)       # file -> Python
+
+print(loaded["items"])             # ['sword', 'map']
+```
+
+`json.dumps(data)` and `json.loads(text)` (with an **s** for "string") do the same with strings instead of files.
+
+## Your turn
+
+**Exercise 1:** Write `average_age(filename)` that reads a CSV file with the columns `name,age` using `csv.DictReader` and returns the average age, rounded to 1 decimal.
+
+```{py-exercise}
+#| label: file-csv-average
+#| task: def average_age(filename) with csv.DictReader and int(row["age"]).
+def average_age(filename):
+    pass
+
+## TESTS ##
+with open("people.csv", "w", newline="") as f:
+    f.write('name,age\nAda,36\n"Smith, John",41\nGrace,30\n')
+assert average_age("people.csv") == 35.7, f"The average age should be 35.7, got {average_age('people.csv')!r}."
+```
+
+::: {.hint}
+`import csv`. Collect `int(row["age"])` for every `row in csv.DictReader(file)` into a list, then compute `sum(...) / len(...)`.
+:::
+
+::: {.solution}
+```python
+import csv
+
+def average_age(filename):
+    with open(filename, newline="") as file:
+        ages = [int(row["age"]) for row in csv.DictReader(file)]
+    return round(sum(ages) / len(ages), 1)
+```
+:::
+
+**Exercise 2:** Write `save_game(filename, data)` and `load_game(filename)` using `json`. `load_game` returns the saved data, or the dictionary `{"level": 1}` if the file doesn't exist yet.
+
+```{py-exercise}
+#| label: file-json-save
+#| task: def save_game with json.dump and def load_game with json.load, default {"level": 1}.
+def save_game(filename, data):
+    pass
+
+def load_game(filename):
+    pass
+
+## TESTS ##
+assert load_game("new-player.json") == {"level": 1}, "Without a save file, load_game should return {'level': 1}."
+state = {"player": "Ada", "level": 3, "items": ["sword", "map"], "hard_mode": True}
+save_game("ada.json", state)
+assert load_game("ada.json") == state, f"Loading should give back exactly what was saved, got {load_game('ada.json')!r}."
+```
+
+::: {.hint}
+`save_game`: `with open(filename, "w") as file: json.dump(data, file)`.
+:::
+
+::: {.hint}
+`load_game`: the same with `json.load(file)` inside `try`, and `except FileNotFoundError: return {"level": 1}`.
+:::
+
+::: {.solution}
+```python
+import json
+
+def save_game(filename, data):
+    with open(filename, "w") as file:
+        json.dump(data, file)
+
+def load_game(filename):
+    try:
+        with open(filename) as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return {"level": 1}
+```
+:::
+
+**Exercise 3:** Write `csv_to_json(csv_file, json_file)` that converts a CSV file with the columns `product,price` into a JSON file containing a **list of dictionaries**, with the price as a `float`. Example: `[{"product": "pen", "price": 1.5}, ...]`.
+
+```{py-exercise}
+#| label: file-csv-to-json
+#| task: def csv_to_json(csv_file, json_file) converting rows to dicts with float prices and dumping them.
+def csv_to_json(csv_file, json_file):
+    pass
+
+## TESTS ##
+import json as _json
+with open("products.csv", "w", newline="") as f:
+    f.write("product,price\npen,1.5\nnotebook,3.25\n")
+import os as _os
+if _os.path.exists("products.json"):
+    _os.remove("products.json")
+csv_to_json("products.csv", "products.json")
+with open("products.json") as f:
+    data = _json.load(f)
+assert data == [{"product": "pen", "price": 1.5}, {"product": "notebook", "price": 3.25}], f"Got {data!r}."
+```
+
+::: {.hint}
+Read with `csv.DictReader`. For each row build `{"product": row["product"], "price": float(row["price"])}` and collect these in a list. Then `json.dump` the list.
+:::
+
+::: {.solution}
+```python
+import csv
+import json
+
+def csv_to_json(csv_file, json_file):
+    with open(csv_file, newline="") as file:
+        rows = [{"product": row["product"], "price": float(row["price"])} for row in csv.DictReader(file)]
+    with open(json_file, "w") as file:
+        json.dump(rows, file)
+```
+:::

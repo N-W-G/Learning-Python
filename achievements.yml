@@ -114,6 +114,12 @@
   description: "Complete the module “Modules & the Standard Library”."
   rule: { module: 11-modules }
 
+- id: module-files
+  icon: "📄"
+  title: "File Keeper"
+  description: "Complete the module “Working with Files”."
+  rule: { module: 12-files }
+
 - id: practice-easy
   icon: "🥉"
   title: "Practice Makes Progress"

@@ -3,6 +3,9 @@
 Aufruf:  python tools/check_solutions.py
 Findet Fehler in Aufgaben, bevor Lernende darüber stolpern (falsche erwartete Werte usw.).
 
+Außerdem: Der Startcode allein darf die Tests nicht schon bestehen.
+Alles läuft in einem temporären Ordner (Aufgaben zu Dateien schreiben dort ihre Testdateien hin).
+
 Ist die Lösung nur ein Ausschnitt (z. B. `first = name[0]`), wird sie an den Startcode angehängt.
 `_output` enthält – wie im Browser – alles, was der Code ausgegeben hat.
 """
@@ -11,7 +14,9 @@ from __future__ import annotations
 import contextlib
 import io
 import re
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,6 +63,8 @@ def main() -> int:
             if problem:  # Ausschnitt? Dann an den Startcode anhängen
                 problem2 = ausfuehren(starter + "\n" + loesung, tests)
                 problem = problem2 and f"{problem} | mit Startcode: {problem2}"
+            if not problem and ausfuehren(starter, tests) is None:
+                problem = "Der Startcode besteht die Tests schon ohne Änderung."
             if problem:
                 fehler += 1
                 print(f"  ✗  {label} ({datei.relative_to(ROOT)}): {problem}")
@@ -69,4 +76,11 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    sys.exit(main())
+    start = os.getcwd()
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as ordner:
+        os.chdir(ordner)
+        try:
+            ergebnis = main()
+        finally:
+            os.chdir(start)   # sonst kann Windows den Ordner nicht löschen
+    sys.exit(ergebnis)

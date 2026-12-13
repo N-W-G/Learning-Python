@@ -1,0 +1,161 @@
+---
+title: "Processing Text Files"
+description: "Reading structured lines, splitting them into fields, and writing results."
+engine: markdown
+xp: 20
+---
+
+Many files are **structured**: every line holds a record, with fields separated by a character like a comma or a semicolon.
+
+```
+Ada;92
+Grace;98
+Alan;75
+```
+
+The recipe for reading such a file is always the same:
+
+```python
+scores = {}
+with open("scores.txt") as file:
+    for line in file:
+        line = line.strip()
+        if not line:
+            continue                     # skip empty lines
+        name, score = line.split(";")    # split into fields, unpack
+        scores[name] = int(score)        # convert numbers!
+
+print(scores)   # {'Ada': 92, 'Grace': 98, 'Alan': 75}
+```
+
+Remember: everything read from a file is **text**. Numbers must be converted with `int()` or `float()`.
+
+## Skipping a header line
+
+Files often start with a header line that names the columns. `next(file)` reads one line and moves on, so the loop starts at the data:
+
+```python
+with open("data.txt") as file:
+    header = next(file)
+    for line in file:
+        ...
+```
+
+## Reading one file, writing another
+
+Two `open` calls can share one `with`:
+
+```python
+with open("in.txt") as source, open("out.txt", "w") as target:
+    for line in source:
+        target.write(line.upper())
+```
+
+## Your turn
+
+**Exercise 1:** The file `expenses.txt` has lines like `food;12.50`. Write `total_expenses(filename)` that returns the sum of all amounts, rounded to 2 decimals.
+
+```{py-exercise}
+#| label: file-total
+#| task: def total_expenses(filename) splitting "category;amount" lines and summing floats.
+def total_expenses(filename):
+    pass
+
+## TESTS ##
+with open("expenses.txt", "w") as f:
+    f.write("food;12.50\nbus;2.80\n\nbooks;23.99\n")
+assert total_expenses("expenses.txt") == 39.29, f"The total should be 39.29, got {total_expenses('expenses.txt')!r}."
+```
+
+::: {.hint}
+For each non-empty line: `category, amount = line.strip().split(";")`, then add `float(amount)` to a running total.
+:::
+
+::: {.solution}
+```python
+def total_expenses(filename):
+    total = 0
+    with open(filename) as file:
+        for line in file:
+            line = line.strip()
+            if not line:
+                continue
+            category, amount = line.split(";")
+            total += float(amount)
+    return round(total, 2)
+```
+:::
+
+**Exercise 2:** Write `per_category(filename)` for the same kind of file. It returns a dictionary with the total per category, each rounded to 2 decimals. The file starts with a **header line** `category;amount` that must be skipped.
+
+```{py-exercise}
+#| label: file-per-category
+#| task: def per_category(filename) skipping the header and summing amounts per category.
+def per_category(filename):
+    pass
+
+## TESTS ##
+with open("month.txt", "w") as f:
+    f.write("category;amount\nfood;12.50\nbus;2.80\nfood;7.25\nbus;2.80\n")
+result = per_category("month.txt")
+assert result == {"food": 19.75, "bus": 5.6}, f"Expected {{'food': 19.75, 'bus': 5.6}}, got {result!r}."
+```
+
+::: {.hint}
+Use `next(file)` once before the loop to skip the header. Then add each amount with `totals[category] = totals.get(category, 0) + float(amount)`.
+:::
+
+::: {.hint}
+Round at the end: `{c: round(t, 2) for c, t in totals.items()}`.
+:::
+
+::: {.solution}
+```python
+def per_category(filename):
+    totals = {}
+    with open(filename) as file:
+        next(file)
+        for line in file:
+            line = line.strip()
+            if not line:
+                continue
+            category, amount = line.split(";")
+            totals[category] = totals.get(category, 0) + float(amount)
+    return {category: round(total, 2) for category, total in totals.items()}
+```
+:::
+
+**Exercise 3:** Write `censor(source, target, bad_words)` that copies the text file `source` to `target`, replacing every word from `bad_words` with `***` (exact, lower-case matches are enough). Keep the lines as they are otherwise.
+
+```{py-exercise}
+#| label: file-censor
+#| task: def censor(source, target, bad_words) reading one file and writing a modified copy.
+def censor(source, target, bad_words):
+    pass
+
+## TESTS ##
+with open("letter.txt", "w") as f:
+    f.write("this is darn good\nno bad words here\ndarn it\n")
+import os as _os
+if _os.path.exists("clean.txt"):
+    _os.remove("clean.txt")
+censor("letter.txt", "clean.txt", ["darn"])
+with open("clean.txt") as f:
+    content = f.read()
+assert content == "this is *** good\nno bad words here\n*** it\n", f"Got {content!r}."
+```
+
+::: {.hint}
+Open both files in one `with`. For each line: split it into words, replace the bad ones (a comprehension with `"***" if w in bad_words else w` works well), join them with spaces and write the line plus `"\n"`.
+:::
+
+::: {.solution}
+```python
+def censor(source, target, bad_words):
+    with open(source) as src, open(target, "w") as dst:
+        for line in src:
+            words = line.split()
+            cleaned = ["***" if word in bad_words else word for word in words]
+            dst.write(" ".join(cleaned) + "\n")
+```
+:::

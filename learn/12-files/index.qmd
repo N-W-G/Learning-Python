@@ -1,0 +1,16 @@
+---
+title: "12 · Working with Files"
+short-title: "Files"
+icon: "📄"
+description: "Reading and writing text files, processing them line by line, and saving data as CSV and JSON."
+toc: false
+---
+
+Until now, everything your programs knew was gone when they ended. **Files** let a program keep data: notes, settings, scores, measurements. You'll learn to write and read text files, work through them line by line, and use the two most common data formats, **CSV** and **JSON**.
+
+::: {.callout-note}
+The exercises run in your browser, so the files live in a small **virtual file system** inside the page, not on your computer. The code is exactly the same as for real files on your own machine.
+:::
+
+::: {#lp-this-module}
+:::

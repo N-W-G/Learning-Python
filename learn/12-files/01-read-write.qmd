@@ -1,0 +1,151 @@
+---
+title: "Writing and Reading Files"
+description: "open(), the with statement, and the modes r, w and a."
+engine: markdown
+xp: 20
+---
+
+## Writing a file
+
+```python
+with open("notes.txt", "w") as file:
+    file.write("First line\n")
+    file.write("Second line\n")
+```
+
+- `open(name, "w")` opens a file for **writing**. If it exists, its old content is **deleted**; if not, it is created.
+- `write()` writes text exactly as given. It does **not** add a line break, so you add `\n` yourself.
+- The `with` block closes the file automatically at its end, even if an error happens. Always use `with` for files.
+
+## Reading a file
+
+```python
+with open("notes.txt") as file:      # "r" (read) is the default mode
+    content = file.read()            # the whole file as one string
+
+print(content)
+```
+
+To work line by line, loop over the file directly:
+
+```python
+with open("notes.txt") as file:
+    for line in file:
+        print(line.strip())          # strip() removes the "\n" at the end
+```
+
+`file.readlines()` gives a list of all lines (each still ending with `\n`).
+
+## Appending
+
+Mode `"a"` (append) adds to the end of a file instead of overwriting it:
+
+```python
+with open("notes.txt", "a") as file:
+    file.write("Third line\n")
+```
+
+Reading a file that doesn't exist raises a `FileNotFoundError`. You know how to catch that from the last module.
+
+## Your turn
+
+**Exercise 1:** Write `save_lines(filename, lines)` that writes every string of the list `lines` into the file, **one per line**.
+
+```{py-exercise}
+#| label: file-save-lines
+#| task: def save_lines(filename, lines) writing each line plus "\n" in mode "w".
+def save_lines(filename, lines):
+    pass
+
+## TESTS ##
+save_lines("shopping.txt", ["milk", "bread", "eggs"])
+with open("shopping.txt") as f:
+    content = f.read()
+assert content == "milk\nbread\neggs\n", f"The file should contain 'milk\\nbread\\neggs\\n', got {content!r}."
+save_lines("shopping.txt", ["tea"])
+with open("shopping.txt") as f:
+    assert f.read() == "tea\n", "Writing again should replace the old content (mode 'w')."
+```
+
+::: {.hint}
+`with open(filename, "w") as file:` and inside a loop: `file.write(line + "\n")`.
+:::
+
+::: {.solution}
+```python
+def save_lines(filename, lines):
+    with open(filename, "w") as file:
+        for line in lines:
+            file.write(line + "\n")
+```
+:::
+
+**Exercise 2:** Write `load_lines(filename)` that returns the lines of a file as a list **without** the line breaks, skipping empty lines. If the file doesn't exist, return an empty list.
+
+```{py-exercise}
+#| label: file-load-lines
+#| task: def load_lines(filename) returning stripped non-empty lines, [] on FileNotFoundError.
+def load_lines(filename):
+    pass
+
+## TESTS ##
+with open("todo.txt", "w") as f:
+    f.write("wash car\n\nbuy milk\n  \ncall mum\n")
+assert load_lines("todo.txt") == ["wash car", "buy milk", "call mum"], f"Expected ['wash car', 'buy milk', 'call mum'], got {load_lines('todo.txt')!r}."
+assert load_lines("does-not-exist.txt") == [], "A missing file should give an empty list."
+```
+
+::: {.hint}
+Loop over the file, `line = line.strip()`, and only append it `if line:`. Wrap everything in `try` / `except FileNotFoundError: return []`.
+:::
+
+::: {.solution}
+```python
+def load_lines(filename):
+    try:
+        with open(filename) as file:
+            return [line.strip() for line in file if line.strip()]
+    except FileNotFoundError:
+        return []
+```
+:::
+
+**Exercise 3:** Write `log(filename, message)` that **appends** one line to a log file, numbered by how many lines the file already has: the first call writes `1: message`, the second `2: message`, and so on.
+
+```{py-exercise}
+#| label: file-append-log
+#| task: def log(filename, message) counting existing lines and appending "n: message".
+def log(filename, message):
+    pass
+
+## TESTS ##
+with open("app.log", "w") as f:
+    pass
+log("app.log", "started")
+log("app.log", "loaded data")
+log("app.log", "done")
+with open("app.log") as f:
+    content = f.read()
+assert content == "1: started\n2: loaded data\n3: done\n", f"Expected three numbered lines, got {content!r}."
+```
+
+::: {.hint}
+First count the lines: read the file and use `len(file.readlines())`. Then open it again with mode `"a"` and write `f"{count + 1}: {message}\n"`.
+:::
+
+::: {.hint}
+If the log file might not exist yet, catch `FileNotFoundError` while counting and start with 0.
+:::
+
+::: {.solution}
+```python
+def log(filename, message):
+    try:
+        with open(filename) as file:
+            count = len(file.readlines())
+    except FileNotFoundError:
+        count = 0
+    with open(filename, "a") as file:
+        file.write(f"{count + 1}: {message}\n")
+```
+:::
