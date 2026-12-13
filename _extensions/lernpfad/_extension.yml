@@ -4,7 +4,6 @@ version: 0.1.0
 quarto-required: ">=1.8.27"
 contributes:
   filters:
-    - lernpfad.lua   # zuerst: .hint/.solution umbenennen, bevor ctm-libs sie als eigene Reveal-Bloecke behandelt
-    - ../ctm-libs/ctm-libs.lua
-    - ../py-exercise/py-exercise.lua
-    - ../ctm-libs/ctm-libs-end.lua
+    # Muss in _quarto.yml VOR ctm-assessment stehen (filters: [lernpfad, ctm-assessment]):
+    # .hint/.solution umbenennen, bevor ctm-libs sie als eigene Reveal-Bloecke behandelt.
+    - lernpfad.lua

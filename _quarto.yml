@@ -61,8 +61,20 @@ format:
     lang: en
 
 filters:
-  - lernpfad
+  - lernpfad        # zuerst (siehe _extensions/lernpfad/_extension.yml)
+  - ctm-assessment
 
-# Einstellungen der lokal kopierten CTM-Extensions
+# Einstellungen des CTM-Assessment-Pakets (quarto add https://erasmus-ctm.github.io/ctm-assessment/ctm-assessment.zip)
 py-exercise:
   show-test-hints: true
+  feedback: true
+
+# KI-Feedback: Lernende tragen im Zahnrad ihren eigenen API-Schlüssel ein
+# (nie einen Schlüssel hier eintragen, das Rendern bricht dann ab).
+ai-feedback:
+  mode: api
+  storage: local
+  base-url: https://api.anthropic.com/v1   # vorausgefüllt, im Zahnrad änderbar (OpenAI-kompatible Anbieter gehen auch)
+  model: claude-haiku-5-5
+  policy-files: feedback.yml
+  policy: python-path

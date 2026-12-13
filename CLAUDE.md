@@ -14,7 +14,8 @@ das Repo `Husseinabdulameer11/wire`: Lektionen in Modulen (leicht → schwer) pl
 | `achievements.yml` | Erfolge (Regel-Typen siehe Kopf der Datei) |
 | `scripts/build_course.py` | pre-render: erzeugt `course.json`, prüft Labels + `engine: markdown` |
 | `_extensions/lernpfad/` | **eigene** Extension: Fortschritt, XP, Erfolge, Streak, Hinweise/Lösung, Toasts. `lernpfad.js/.lua/.css` sind identisch mit `../latex` – Änderungen in beiden Repos übernehmen (nur `_extension.yml` unterscheidet sich) |
-| `_extensions/ctm-libs/`, `_extensions/py-exercise/` | **lokale Kopien** der Erasmus-CTM-Extensions (AGPL) |
+| `_extensions/ctm-assessment/`, `ctm-libs/`, `py-exercise/`, … | **CTM-Assessment-Paket** (AGPL), unverändert installiert per `quarto add https://erasmus-ctm.github.io/ctm-assessment/ctm-assessment.zip` (Version in `ctm-assessment/resolved-repos.json`), bis auf den Patch unten |
+| `feedback.yml` | KI-Feedback-Policy `python-path` (Fehler: erst Fragen/Tipps; gelöst: Tipps für eleganteren Code) |
 | `../_ctm-referenz/` | unveränderte Git-Klone der CTM-Repos (nur zum Nachschlagen/Updaten, nicht Teil der Seite) |
 
 ## Wichtige Fakten
@@ -26,10 +27,12 @@ das Repo `Husseinabdulameer11/wire`: Lektionen in Modulen (leicht → schwer) pl
   `ctm:result` ({component, id, status, score}) aus `ctm-libs/ui/ctm-store.js`.
 - `.solution` wird von Quarto vorab zum *Proof*-Knoten → `lernpfad.lua` fängt `Proof` ab.
   `lernpfad.lua` muss **vor** `ctm-libs` laufen (sonst macht ctm-libs eigene Reveal-Blöcke daraus).
-- Lokale Patches an CTM-Code sind mit `LOKAL ANGEPASST` markiert:
-  - `py-exercise/ctm-bootstrap.lua`: läuft ohne CTM-Assessment-Paket
+- Filter in `_quarto.yml`: `[lernpfad, ctm-assessment]` – lernpfad **muss zuerst** laufen.
+- Lokaler Patch am Paket, markiert mit `LOKAL ANGEPASST`:
   - `py-exercise/py-exercise.js`: Tests sehen die print-Ausgabe als `_output`
-  Bei einem Update aus `../_ctm-referenz` diese Stellen erneut anwenden.
+  Nach jedem Paket-Update (`quarto add …zip`) erneut einsetzen (eine Zeile nach `results["stdout"] = buffer.getvalue()`).
+- KI-Feedback (`ai-feedback:` in `_quarto.yml`): Modus `api`, vorausgefüllt Anthropic + `claude-haiku-5-5`;
+  Lernende tragen den Schlüssel im Zahnrad ein (liegt nur in ihrem Browser). Nie einen Schlüssel ins Projekt.
 - Ausgeblendet per CSS (`lernpfad.css`): JSON-Download, „Copy answer“.
 - Layout: ab 1200px ersetzt `lernpfad.css` Quartos Raster (`body.docked .page-columns`) – Breite über
   `--lp-sb`, `--lp-max`, `--lp-toc`; Klapp-Buttons setzen `body.lp-hide-sidebar`/`lp-hide-toc`

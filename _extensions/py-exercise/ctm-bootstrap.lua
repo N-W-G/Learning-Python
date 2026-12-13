@@ -38,8 +38,7 @@ end
 return function(component, opts)
   opts = opts or {}
   local package = find("ctm-assessment", "_extension.yml")
-  -- LOKAL ANGEPASST (lernpfad): läuft ohne das CTM-Assessment-Paket, ctm-libs liegt lokal in _extensions/.
-  if false then
+  if not package and not opts.standalone and os.getenv("CTM_COMPONENT_DEV") ~= "1" then
     assert(false, component .. " is part of CTM Assessment, which is not installed in this project. Install CTM Assessment: " .. INSTALL)
   end
   local again = opts.standalone and not package and (" Install " .. component .. " again: " .. opts.standalone)
