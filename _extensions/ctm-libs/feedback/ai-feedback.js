@@ -374,17 +374,44 @@
         }
       };
     }
-    async function run() {
+    // LOKAL ANGEPASST (lernpfad): Antworten bleiben als Tabs erhalten ("Hint 1", "Hint 2", "Hint 2 (2)" …);
+    // ↻ erzeugt auf der Stufe des offenen Tabs eine neue Version, ohne die Stufe weiterzuzählen.
+    // Während des Ladens steht der Status-Text vor "Cancel".
+    let history = [];
+    const REGEN = {de: 'Neue Version dieses Hinweises erzeugen', en: 'Create a new version of this hint'};
+    const regenText = REGEN[String(options.uiLanguage || 'en').split('-')[0]] || REGEN.en;
+    function renderHistory(active, extra) {
+      const bar = node('div', undefined, 'ai-feedback-tabs'); bar.setAttribute('role', 'tablist');
+      const seen = {};
+      history.forEach((entry, i) => {
+        seen[entry.level] = (seen[entry.level] || 0) + 1;
+        const tab = button(L.hint + ' ' + entry.level + (seen[entry.level] > 1 ? ' (' + seen[entry.level] + ')' : ''));
+        tab.classList.add('ai-feedback-tab'); tab.setAttribute('role', 'tab'); tab.setAttribute('aria-selected', String(i === active));
+        tab.onclick = () => { if (!controller) renderHistory(i); };
+        bar.append(tab);
+      });
+      const again = button('↻'); again.classList.add('ai-feedback-regenerate'); again.title = regenText; again.setAttribute('aria-label', regenText);
+      again.onclick = () => run(history[active].level);
+      bar.append(again);
+      output.replaceChildren(bar, history[active].body);
+      if (extra) output.append(extra);
+      return bar;
+    }
+    async function run(forcedLevel) {
       if (controller || disposed) return;
+      if (typeof forcedLevel !== 'number') forcedLevel = 0;
       const original = trigger.textContent;
       trigger.disabled = true; trigger.textContent = L.busy;
       output.replaceChildren(); output.setAttribute('aria-busy', 'true');
       quietCancellation = false;
       controller = new AbortController();
-      const cancel = button(L.cancel); cancel.onclick = () => controller?.abort(); output.append(cancel);
+      const cancel = button(L.cancel); cancel.onclick = () => controller?.abort();
+      const busy = node('p', L.busy, 'ai-feedback-busy');
+      if (history.length) { const bar = renderHistory(history.length - 1); bar.querySelectorAll('button').forEach(b => { b.disabled = true; }); }
+      output.append(busy, cancel);
       try {
         syncPolicy();
-        const hintLevel = count + 1;
+        const hintLevel = forcedLevel || count + 1;
         const request = await collect(hintLevel);
         if (controller.signal.aborted || disposed) throw new F.FeedbackError('ABORTED', L.cancelled);
         const snapshot = signature(request);
@@ -423,8 +450,11 @@
         }
         if (controller.signal.aborted || disposed) throw new F.FeedbackError('ABORTED', L.cancelled);
         if (request.feedback?.mode === 'hints') {
-          count = Math.min(count + 1, request.feedback.steps.length); try { if (counterKey) store('session')?.setItem(counterKey, String(count)); } catch {}
-          output.prepend(node('p', L.hint + ' ' + Math.min(count, request.feedback.steps.length), 'ai-feedback-hint'));
+          if (!forcedLevel) { count = Math.min(count + 1, request.feedback.steps.length); try { if (counterKey) store('session')?.setItem(counterKey, String(count)); } catch {} }
+          const shown = Math.min(hintLevel, request.feedback.steps.length);
+          const body = reply.format === 'prompt' ? null : output.querySelector('.ai-feedback-body');
+          if (body) { history.push({level: shown, body}); renderHistory(history.length - 1); }
+          else output.prepend(node('p', L.hint + ' ' + shown, 'ai-feedback-hint'));
         }
         if (client && options.corrections && request.attachments?.some(a => a.role === 'response')) {
           lastFeedback = {signature: snapshot, level: hintLevel, previousLevel: request.feedback?.level || 1,
@@ -435,19 +465,21 @@
 
       } catch (e) {
         if (controller.signal.aborted && quietCancellation) { output.replaceChildren(); return; }
-        output.textContent = errorText(e, L);
+        if (history.length) renderHistory(history.length - 1, node('p', errorText(e, L), 'ai-feedback-error'));
+        else output.textContent = errorText(e, L);
         if (e.code === 'CONFIGURATION') { const configure = button(L.settings); configure.onclick = openSettings; output.append(configure); }
       } finally { controller = null; trigger.disabled = false; trigger.textContent = original; output.setAttribute('aria-busy', 'false'); }
     }
-    trigger.addEventListener('click', run);
+    const runNext = () => run();
+    trigger.addEventListener('click', runNext);
     return { request: run, reset(reason = 'reset') {
-      clearCorrection();
+      clearCorrection(); history = [];
       quietCancellation = true; controller?.abort(); output.replaceChildren();
       options.onReset?.();
       if (reason !== 'run' || !options.integration || F.resolvePolicy(options.integration, options.uiLanguage, options.policyDefaults, undefined, options.policySelection)['reset-on-run']) {
         count = 0; try { if (counterKey) store('session')?.removeItem(counterKey); } catch {}
       }
-    }, cancel({clearOutput = false} = {}) { quietCancellation ||= clearOutput; controller?.abort(); if (clearOutput) output.replaceChildren(); }, dispose() { disposed = true; controller?.abort(); trigger.removeEventListener('click', run); } };
+    }, cancel({clearOutput = false} = {}) { quietCancellation ||= clearOutput; controller?.abort(); if (clearOutput) output.replaceChildren(); }, dispose() { disposed = true; controller?.abort(); trigger.removeEventListener('click', runNext); } };
   }
   function readFile(file) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error('Could not read image.')); reader.readAsDataURL(file); }); }
   function initActivity(el) {

@@ -45,7 +45,7 @@
       ranks: ['Newcomer', 'Explorer', 'Scripter', 'Coder', 'Pythonista', 'Guru'],
       similar: 'New exercise:', similarDir: { easier: 'Easier', same: 'Similar', harder: 'Harder' },
       similarTitle: { easier: 'Let the AI create an easier exercise like this one', same: 'Let the AI create a similar exercise', harder: 'Let the AI create a harder exercise' },
-      genWorking: 'Creating and checking a new exercise…', genCancel: 'Cancel', genRemove: 'Remove', genTag: 'Generated',
+      genAsking: 'The AI is writing a new exercise…', genChecking: 'Checking the AI’s solution against its tests…', genFixing: 'The solution failed its tests – the AI is fixing it…', genShowing: 'Preparing the editor…', genVerifyTimeout: 'Checking the generated solution took too long.', genCancel: 'Cancel', genRemove: 'Remove', genTag: 'Generated',
       fbNeedsCode: 'Write some code of your own first – then the AI can give you feedback on it.',
       genSettings: 'AI settings', genNeedsApi: 'Choose "Direct API" in the AI settings and enter your API key.',
       genUnavailable: 'AI exercises are not available on this page.', genFailed: 'The AI could not create a working exercise. Please try again.',
@@ -71,7 +71,7 @@
       ranks: ['Neuling', 'Entdecker', 'Skripter', 'Coder', 'Pythonista', 'Guru'],
       similar: 'Neue Aufgabe:', similarDir: { easier: 'Leichter', same: 'Ähnlich', harder: 'Schwerer' },
       similarTitle: { easier: 'Die KI erstellt eine leichtere Aufgabe dieser Art', same: 'Die KI erstellt eine ähnliche Aufgabe', harder: 'Die KI erstellt eine schwerere Aufgabe' },
-      genWorking: 'Neue Aufgabe wird erstellt und geprüft …', genCancel: 'Abbrechen', genRemove: 'Entfernen', genTag: 'Erzeugt',
+      genAsking: 'Die KI schreibt eine neue Aufgabe …', genChecking: 'Die Lösung der KI wird gegen ihre Tests geprüft …', genFixing: 'Die Lösung bestand ihre Tests nicht – die KI bessert nach …', genShowing: 'Editor wird vorbereitet …', genVerifyTimeout: 'Die Prüfung der erzeugten Lösung hat zu lange gedauert.', genCancel: 'Abbrechen', genRemove: 'Entfernen', genTag: 'Erzeugt',
       fbNeedsCode: 'Schreib zuerst eigenen Code – dann kann die KI dir Feedback dazu geben.',
       genSettings: 'KI-Einstellungen', genNeedsApi: 'Wähle in den KI-Einstellungen „Direct API“ und trage deinen API-Schlüssel ein.',
       genUnavailable: 'KI-Aufgaben sind auf dieser Seite nicht verfügbar.', genFailed: 'Die KI konnte keine funktionierende Aufgabe erstellen. Bitte noch einmal versuchen.',
@@ -323,14 +323,17 @@
       return o;
     } catch (e) { return null; }
   }
+  function withTimeout(promise, ms) {
+    return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error(T.genVerifyTimeout), { code: 'VERIFY_TIMEOUT' })), ms))]);
+  }
   async function verifyGen(o) {
     const PX = window.PyExerciseLocal;
-    const sol = await PX.run(o.solution, o.tests);
+    const sol = await withTimeout(PX.run(o.solution, o.tests), 30000);
     const failed = (sol.tests || []).filter(t => !t.passed);
     if (sol.student_error) return `The reference solution raised an error:\n${String(sol.student_error).slice(-800)}`;
     if (!(sol.tests || []).length) return 'The tests contain no assert statements.';
     if (failed.length) return `The reference solution fails ${failed.length} test(s): ${failed.map(t => t.message).join(' | ').slice(0, 800)}`;
-    const st = await PX.run(o.starter, o.tests);
+    const st = await withTimeout(PX.run(o.starter, o.tests), 30000);
     if (!st.student_error && (st.tests || []).length && (st.tests || []).every(t => t.passed)) return 'The starter code already passes all tests; it must not solve the task.';
     return '';
   }
@@ -356,11 +359,20 @@
     };
     if (!AI || !AI.getClient || !PX) { fail(T.genUnavailable); return; }
     const controller = new AbortController();
-    status(`<span class="lp-gen-spinner"></span><span>${T.genWorking}</span>`);
-    const cancel = document.createElement('button');
-    cancel.type = 'button'; cancel.className = 'lp-help-btn'; cancel.textContent = T.genCancel;
-    cancel.onclick = () => controller.abort();
-    card.querySelector('.lp-gen-status').appendChild(cancel);
+    let userCancelled = false;
+    const started = Date.now();
+    const step = (text) => {
+      status(`<span class="lp-gen-spinner"></span><span>${esc(text)}</span><span class="lp-gen-time"></span>`);
+      const cancel = document.createElement('button');
+      cancel.type = 'button'; cancel.className = 'lp-help-btn'; cancel.textContent = T.genCancel;
+      cancel.onclick = () => { userCancelled = true; controller.abort(); };
+      card.querySelector('.lp-gen-status').appendChild(cancel);
+    };
+    const clock = setInterval(() => {
+      const t = card.querySelector('.lp-gen-time');
+      if (t) t.textContent = `${Math.round((Date.now() - started) / 1000)} s`;
+    }, 1000);
+    step(T.genAsking);
     c.genBtns.forEach(b => { b.disabled = true; });
     try {
       let client;
@@ -382,9 +394,12 @@
       const validate = (text) => parseGen(text) ? '' : 'Reply with exactly one valid JSON object with the keys title, task, starter, solution, tests, hint (all strings).';
       let gen = null, problem = '';
       for (let attempt = 0; attempt < 2 && !gen; attempt++) {
+        if (attempt) step(T.genFixing);
         const reply = await client.complete(messages, { validate, signal: controller.signal, timeoutMs: 120000 });
         const o = parseGen(reply.text);
+        if (o) step(T.genChecking);
         problem = o ? await verifyGen(o) : 'Invalid JSON.';
+        if (problem) console.warn('[lernpfad] generated exercise rejected:', problem, o);
         if (o && !problem) gen = o;
         else {
           messages.push({ role: 'assistant', content: reply.text });
@@ -393,12 +408,15 @@
       }
       if (!gen) throw Object.assign(new Error(T.genFailed), { code: 'VERIFY' });
       c.lastGen = gen;
-      renderGen(c, card, gen, dir);
+      step(T.genShowing);
+      await renderGen(c, card, gen, dir);
     } catch (e) {
-      if (e.code === 'ABORTED') { card.remove(); return; }
+      if (userCancelled) { card.remove(); return; }
+      console.error('[lernpfad] creating a new exercise failed:', e);
       const cfgErr = e.code === 'CONFIGURATION' || /api key|base url|model/i.test(e.message || '');
-      fail(e.code === 'VERIFY' ? T.genFailed : (e.message || String(e)), cfgErr);
+      fail(e.code === 'VERIFY' ? T.genFailed : `${e.message || String(e)}${e.code ? ` (${e.code})` : ''}`, cfgErr);
     } finally {
+      clearInterval(clock);
       c.genBtns.forEach(b => { b.disabled = false; });
     }
   }

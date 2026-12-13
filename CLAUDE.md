@@ -31,7 +31,10 @@ das Repo `Husseinabdulameer11/wire`: Lektionen in Modulen (leicht → schwer) pl
 - Lokaler Patch am Paket, markiert mit `LOKAL ANGEPASST`:
   - `py-exercise/py-exercise.js`: Tests sehen die print-Ausgabe als `_output`
   - `py-exercise/py-exercise.js` (Ende): `globalThis.PyExerciseLocal = {ready, setup, run}` für „Neue Aufgabe“
-  Nach jedem Paket-Update (`quarto add …zip`) beide erneut einsetzen.
+  - `ctm-libs/feedback/ai-feedback.js` (`attach` → `run`): Antworten als Tabs „Hint n“, ↻ erzeugt neue Version
+    auf derselben Stufe (`run(level)` zählt nicht weiter), Ladetext vor „Cancel“. CSS dazu in `lernpfad.css`.
+  Nach jedem Paket-Update (`quarto add …zip`) alle drei erneut einsetzen.
+- Feedback-Knopf ist gesperrt, solange nur Startcode im Editor steht (`lernpfad.js`, Capture-Listener).
 - „Neue Aufgabe: Leichter/Ähnlich/Schwerer“ (`lernpfad.js`, Abschnitt *Ähnliche Aufgabe*): KI erzeugt Aufgabe +
   Tests + Musterlösung, die Seite prüft per `PyExerciseLocal.run`, dass die Lösung besteht und der Startcode nicht
   (sonst ein Korrekturversuch). Erzeugte Aufgaben haben IDs `gen:…` und zählen nicht für XP/Fortschritt.
