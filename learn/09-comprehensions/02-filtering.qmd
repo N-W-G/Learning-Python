@@ -1,0 +1,141 @@
+---
+title: "Filtering and Choosing"
+description: "Keeping only some items with if, and choosing values with a conditional expression."
+engine: markdown
+xp: 15
+---
+
+## Keeping only some items
+
+Add an `if` at the end, and only items that pass the test end up in the new list:
+
+```python
+numbers = [4, 7, 10, 13, 16]
+evens = [n for n in numbers if n % 2 == 0]
+print(evens)   # [4, 10, 16]
+```
+
+This replaces the loop-with-`if`-and-`append` pattern:
+
+```python
+evens = []
+for n in numbers:
+    if n % 2 == 0:
+        evens.append(n)
+```
+
+You can filter and transform at the same time:
+
+```python
+words = ["sun", "planet", "moon", "galaxy"]
+long_upper = [w.upper() for w in words if len(w) > 4]
+print(long_upper)   # ['PLANET', 'GALAXY']
+```
+
+## Choosing between two values
+
+Sometimes you don't want to drop items, but pick one of two values for each. For that, Python has the **conditional expression**:
+
+```python
+age = 20
+status = "adult" if age >= 18 else "minor"
+```
+
+Read it as: "`adult` if the condition holds, otherwise `minor`." It fits nicely into the front of a comprehension:
+
+```python
+scores = [45, 80, 62]
+labels = ["pass" if s >= 50 else "fail" for s in scores]
+print(labels)   # ['fail', 'pass', 'pass']
+```
+
+Note the difference: an `if` at the **end** filters (fewer items), an `if ... else` at the **front** chooses (same number of items).
+
+## Your turn
+
+**Exercise 1:** Write `only_positive(numbers)` that returns a new list with only the numbers greater than 0.
+
+```{py-exercise}
+#| label: comp-positive
+#| task: def only_positive(numbers) with [n for n in numbers if n > 0].
+def only_positive(numbers):
+    pass
+
+## TESTS ##
+assert only_positive([3, -1, 0, 8, -5]) == [3, 8], f"only_positive([3, -1, 0, 8, -5]) should be [3, 8], got {only_positive([3, -1, 0, 8, -5])!r}."
+assert only_positive([-2, -3]) == [], "No positive numbers gives an empty list."
+```
+
+::: {.hint}
+Put the condition at the end: `[n for n in numbers if n > 0]`.
+:::
+
+::: {.solution}
+```python
+def only_positive(numbers):
+    return [n for n in numbers if n > 0]
+```
+:::
+
+**Exercise 2:** Write `shout_long(words)` that returns the words **longer than 3 letters**, in capital letters.
+
+```{py-exercise}
+#| label: comp-shout-long
+#| task: def shout_long(words) filtering len > 3 and converting to upper case.
+def shout_long(words):
+    pass
+
+## TESTS ##
+assert shout_long(["a", "tree", "is", "green"]) == ["TREE", "GREEN"], f"shout_long(['a', 'tree', 'is', 'green']) should be ['TREE', 'GREEN'], got {shout_long(['a', 'tree', 'is', 'green'])!r}."
+assert shout_long(["cat", "dog"]) == [], "Three letters is not longer than 3."
+```
+
+::: {.hint}
+Transform at the front, filter at the end: `[w.upper() for w in words if ...]`.
+:::
+
+::: {.solution}
+```python
+def shout_long(words):
+    return [w.upper() for w in words if len(w) > 3]
+```
+:::
+
+**Exercise 3:** Write `fizzbuzz(n)` that returns a list for the numbers 1 to `n`: `"FizzBuzz"` for multiples of 15, `"Fizz"` for multiples of 3, `"Buzz"` for multiples of 5, and otherwise the number itself **as a string**. Try a comprehension with chained conditional expressions, or write a helper function first and use it in the comprehension.
+
+```{py-exercise}
+#| label: comp-fizzbuzz
+#| task: def fizzbuzz(n) returning the FizzBuzz list as strings, ideally with a comprehension.
+def fizzbuzz(n):
+    pass
+
+## TESTS ##
+result = fizzbuzz(15)
+assert result is not None, "fizzbuzz(...) returned None. Don't forget the return."
+assert result[:5] == ["1", "2", "Fizz", "4", "Buzz"], f"The first five items should be ['1', '2', 'Fizz', '4', 'Buzz'], got {result[:5]!r}."
+assert result[14] == "FizzBuzz", "15 is a multiple of 3 and 5: 'FizzBuzz'."
+assert len(result) == 15, "fizzbuzz(15) should have 15 items."
+```
+
+::: {.hint}
+A helper keeps the comprehension readable: write `def word(i):` with `if`/`elif` (check 15 first!) and then `return [word(i) for i in range(1, n + 1)]`.
+:::
+
+::: {.hint}
+As one expression: `"FizzBuzz" if i % 15 == 0 else "Fizz" if i % 3 == 0 else "Buzz" if i % 5 == 0 else str(i)`. It works, but the helper version is easier to read.
+:::
+
+::: {.solution}
+```python
+def fizzbuzz(n):
+    def word(i):
+        if i % 15 == 0:
+            return "FizzBuzz"
+        if i % 3 == 0:
+            return "Fizz"
+        if i % 5 == 0:
+            return "Buzz"
+        return str(i)
+    return [word(i) for i in range(1, n + 1)]
+```
+:::

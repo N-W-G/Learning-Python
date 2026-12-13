@@ -1,0 +1,147 @@
+---
+title: "Dictionary, Set and Nested Comprehensions"
+description: "The same idea with curly brackets, and comprehensions with two loops."
+engine: markdown
+xp: 15
+---
+
+## Dictionary comprehensions
+
+With curly brackets and a `key: value` pair in front, you build a dictionary:
+
+```python
+words = ["sun", "planet", "moon"]
+word_lengths = {w: len(w) for w in words}
+print(word_lengths)   # {'sun': 3, 'planet': 6, 'moon': 4}
+```
+
+Together with `items()` you can transform or filter an existing dictionary:
+
+```python
+prices = {"apple": 0.5, "melon": 2.0, "kiwi": 0.3}
+cheap = {fruit: p for fruit, p in prices.items() if p < 1}
+print(cheap)   # {'apple': 0.5, 'kiwi': 0.3}
+```
+
+## Set comprehensions
+
+Curly brackets with **only** an expression in front build a set, which drops duplicates automatically:
+
+```python
+names = ["Ada", "Alan", "Grace", "Guido"]
+initials = {name[0] for name in names}
+print(initials)   # {'A', 'G'}  (order may vary)
+```
+
+## Two loops in one comprehension
+
+A comprehension can contain several `for` parts. They run in the same order as nested loops would:
+
+```python
+grid = [[1, 2], [3, 4], [5, 6]]
+flat = [x for row in grid for x in row]
+print(flat)   # [1, 2, 3, 4, 5, 6]
+```
+
+That's the same as:
+
+```python
+flat = []
+for row in grid:
+    for x in row:
+        flat.append(x)
+```
+
+A comprehension can also contain **another comprehension** as its expression. This builds a table:
+
+```python
+table = [[r * c for c in range(1, 4)] for r in range(1, 4)]
+# [[1, 2, 3], [2, 4, 6], [3, 6, 9]]
+```
+
+More than two levels quickly get hard to read. Then a normal loop is the better choice.
+
+## Your turn
+
+**Exercise 1:** Write `prices_with_tax(prices)` that returns a **new dictionary** with the same keys and every price multiplied by 1.19, rounded to 2 decimals.
+
+```{py-exercise}
+#| label: comp-tax
+#| task: def prices_with_tax(prices) using a dict comprehension over prices.items().
+def prices_with_tax(prices):
+    pass
+
+## TESTS ##
+assert prices_with_tax({"book": 10, "pen": 2.4}) == {"book": 11.9, "pen": 2.86}, f"Expected {{'book': 11.9, 'pen': 2.86}}, got {prices_with_tax({'book': 10, 'pen': 2.4})!r}."
+assert prices_with_tax({}) == {}, "An empty dictionary stays empty."
+```
+
+::: {.hint}
+`{item: round(price * 1.19, 2) for item, price in prices.items()}`
+:::
+
+::: {.solution}
+```python
+def prices_with_tax(prices):
+    return {item: round(price * 1.19, 2) for item, price in prices.items()}
+```
+:::
+
+**Exercise 2:** Write `unique_lengths(words)` that returns the **set** of all different word lengths.
+
+```{py-exercise}
+#| label: comp-unique-lengths
+#| task: def unique_lengths(words) returning {len(w) for w in words}.
+def unique_lengths(words):
+    pass
+
+## TESTS ##
+assert unique_lengths(["hi", "yo", "hey", "hello"]) == {2, 3, 5}, f"Expected {{2, 3, 5}}, got {unique_lengths(['hi', 'yo', 'hey', 'hello'])!r}."
+assert isinstance(unique_lengths(["a"]), set), "Return a set (curly brackets without a colon)."
+```
+
+::: {.hint}
+Like a list comprehension, but with `{ }`: `{len(w) for w in words}`.
+:::
+
+::: {.solution}
+```python
+def unique_lengths(words):
+    return {len(w) for w in words}
+```
+:::
+
+**Exercise 3:** Write `flatten(grid)` that turns a list of lists into one flat list, and `transpose(grid)` that swaps rows and columns: `transpose([[1, 2, 3], [4, 5, 6]])` → `[[1, 4], [2, 5], [3, 6]]`. You may assume all rows have the same length.
+
+```{py-exercise}
+#| label: comp-grid
+#| task: def flatten(grid) with two for parts and def transpose(grid) with a nested comprehension.
+def flatten(grid):
+    pass
+
+def transpose(grid):
+    pass
+
+## TESTS ##
+assert flatten([[1, 2], [3], [4, 5]]) == [1, 2, 3, 4, 5], f"flatten([[1, 2], [3], [4, 5]]) should be [1, 2, 3, 4, 5], got {flatten([[1, 2], [3], [4, 5]])!r}."
+assert transpose([[1, 2, 3], [4, 5, 6]]) == [[1, 4], [2, 5], [3, 6]], f"transpose should give [[1, 4], [2, 5], [3, 6]], got {transpose([[1, 2, 3], [4, 5, 6]])!r}."
+assert transpose([[7]]) == [[7]], "A 1×1 grid stays the same."
+```
+
+::: {.hint}
+`flatten`: `[x for row in grid for x in row]`.
+:::
+
+::: {.hint}
+`transpose`: column `c` of the result is `[row[c] for row in grid]`. Do that for every column index `c` in `range(len(grid[0]))`.
+:::
+
+::: {.solution}
+```python
+def flatten(grid):
+    return [x for row in grid for x in row]
+
+def transpose(grid):
+    return [[row[c] for row in grid] for c in range(len(grid[0]))]
+```
+:::

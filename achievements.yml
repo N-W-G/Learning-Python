@@ -96,6 +96,12 @@
   description: "Complete the module “Tuples & Unpacking”."
   rule: { module: 08-tuples }
 
+- id: module-comprehensions
+  icon: "⚡"
+  title: "One-Liner"
+  description: "Complete the module “Comprehensions”."
+  rule: { module: 09-comprehensions }
+
 - id: practice-easy
   icon: "🥉"
   title: "Practice Makes Progress"

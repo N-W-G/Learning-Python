@@ -1,0 +1,12 @@
+---
+title: "9 · Comprehensions"
+short-title: "Comprehensions"
+icon: "⚡"
+description: "Building lists, dictionaries and sets in a single, readable line."
+toc: false
+---
+
+You've written many loops that start with an empty list and `append` to it. Python has a shorter way to say "make a new list from this one": the **comprehension**. Used well, it's not just shorter, it's also easier to read. This is one of the features that makes code look really *pythonic*.
+
+::: {#lp-this-module}
+:::

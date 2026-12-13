@@ -1,0 +1,115 @@
+---
+title: "List Comprehensions"
+description: "Turning an append loop into one line."
+engine: markdown
+xp: 15
+---
+
+Here's a pattern you know well:
+
+```python
+numbers = [1, 2, 3, 4]
+squares = []
+for n in numbers:
+    squares.append(n * n)
+```
+
+A **list comprehension** says the same in one line:
+
+```python
+squares = [n * n for n in numbers]
+print(squares)   # [1, 4, 9, 16]
+```
+
+Read it from the middle: "for each `n` in `numbers`, take `n * n`, and collect the results in a list."
+
+## The shape
+
+```
+[ expression  for  variable  in  iterable ]
+```
+
+- The **expression** says what goes into the new list.
+- The `for ... in ...` part is exactly the loop header you'd write anyway.
+
+It works with any iterable: lists, strings, `range()`:
+
+```python
+letters = [ch.upper() for ch in "abc"]   # ['A', 'B', 'C']
+evens = [2 * i for i in range(5)]       # [0, 2, 4, 6, 8]
+```
+
+## When to use it
+
+Use a comprehension when you **build a new list from an existing one**. If the loop does more than that, for example printing or changing several variables, a normal `for` loop is clearer.
+
+## Your turn
+
+**Exercise 1:** Create the list `squares` with the squares of the numbers 1 to 10, using a list comprehension and `range()`.
+
+```{py-exercise}
+#| label: comp-squares
+#| task: squares = [n * n for n in range(1, 11)].
+squares = []
+
+## TESTS ##
+assert squares == [1, 4, 9, 16, 25, 36, 49, 64, 81, 100], f"squares should be [1, 4, ..., 100], got {squares!r}."
+```
+
+::: {.hint}
+`range(1, 11)` gives 1 to 10. The expression in front is `n * n` (or `n ** 2`).
+:::
+
+::: {.solution}
+```python
+squares = [n * n for n in range(1, 11)]
+```
+:::
+
+**Exercise 2:** Write `lengths(words)` that returns a list with the length of every word. Use a list comprehension.
+
+```{py-exercise}
+#| label: comp-lengths
+#| task: def lengths(words) returning [len(w) for w in words].
+def lengths(words):
+    pass
+
+## TESTS ##
+assert lengths(["hi", "hello", "hey"]) == [2, 5, 3], f"lengths(['hi', 'hello', 'hey']) should be [2, 5, 3], got {lengths(['hi', 'hello', 'hey'])!r}."
+assert lengths([]) == [], "An empty list gives an empty list."
+```
+
+::: {.hint}
+`return [len(word) for word in words]`
+:::
+
+::: {.solution}
+```python
+def lengths(words):
+    return [len(word) for word in words]
+```
+:::
+
+**Exercise 3:** Write `to_fahrenheit(celsius)` that converts a list of Celsius temperatures to Fahrenheit with `c * 9 / 5 + 32`, each **rounded to 1 decimal**.
+
+```{py-exercise}
+#| label: comp-fahrenheit
+#| task: def to_fahrenheit(celsius) using a comprehension with round(c * 9 / 5 + 32, 1).
+def to_fahrenheit(celsius):
+    pass
+
+## TESTS ##
+assert to_fahrenheit([0, 100]) == [32.0, 212.0], f"to_fahrenheit([0, 100]) should be [32.0, 212.0], got {to_fahrenheit([0, 100])!r}."
+assert to_fahrenheit([-40, 37, 21.5]) == [-40.0, 98.6, 70.7], "to_fahrenheit([-40, 37, 21.5]) should be [-40.0, 98.6, 70.7]."
+```
+
+::: {.hint}
+The expression can be a whole calculation: `[round(c * 9 / 5 + 32, 1) for c in celsius]`.
+:::
+
+::: {.solution}
+```python
+def to_fahrenheit(celsius):
+    return [round(c * 9 / 5 + 32, 1) for c in celsius]
+```
+:::
