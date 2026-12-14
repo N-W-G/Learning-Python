@@ -127,3 +127,6 @@ span.begriff:hover, span.begriff:focus-visible { background: var(--lb-accent-sof
 .ns-body .callout { margin: .5rem 0; }
 .ns-open-lesson { margin: .5rem 0 0; font-size: .88rem; text-align: right; }
 .ns-open-lesson a { text-decoration: none; font-weight: 600; }
+.ns-body th, .ns-body td { padding: .25rem .4rem; }
+.ns-lesson .ns-body table { font-size: .82rem; }
+.ns-lesson .ns-body code { word-break: break-word; }

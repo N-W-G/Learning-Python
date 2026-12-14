@@ -38,8 +38,9 @@
     if (m) level = +m[1];
   }
   const locked = () => conf.hilfsmittel === 'keine' && !document.querySelector('.lp-test.lp-test-graded');
-  const EXERCISE = '[class*="exercise-cell"], .lp-test, .lp-help';
+  const EXERCISE = '[class*="exercise-cell"], .lp-exercise, .lp-test, .lp-help';
 
+  let mathjaxSrc = null, mathjaxLoading = null;
   // ── Hilfen zum Einlesen fremder Seiten ────────────────────────────────
   async function fetchDoc(url) {
     const r = await fetch(url);
@@ -49,6 +50,9 @@
     for (const a of doc.querySelectorAll('a[href]')) a.setAttribute('href', new URL(a.getAttribute('href'), url).href);
     for (const img of doc.querySelectorAll('img[src]')) img.setAttribute('src', new URL(img.getAttribute('src'), url).href);
     for (const el of doc.querySelectorAll('main [id]')) if (!el.matches('section')) el.removeAttribute('id');
+    // MathJax-Adresse merken: Seiten ohne eigene Formeln laden MathJax nicht
+    const mj = [...doc.querySelectorAll('script[src]')].find(s => /mathjax/i.test(s.getAttribute('src')));
+    if (mj && !mathjaxSrc) mathjaxSrc = new URL(mj.getAttribute('src'), url).href;
     for (const b of doc.querySelectorAll('.code-copy-button, .anchorjs-link, script, [hidden], .ctm-save-bar')) b.remove();
     return doc;
   }
@@ -124,7 +128,22 @@
   const loadAll = () => Promise.all([loadChapter(), loadRef()]).then(([ch, ref]) =>
     (ch && (ch.entries.length || !ref.length) ? [ch] : []).concat(ref));
 
+  function loadMathJax() {
+    if (!mathjaxLoading) {
+      mathjaxLoading = new Promise(res => {
+        window.MathJax = window.MathJax || { startup: { typeset: false } };
+        const s = document.createElement('script');
+        s.src = mathjaxSrc; s.async = true;
+        s.onload = () => (MathJax.startup && MathJax.startup.promise ? MathJax.startup.promise : Promise.resolve()).then(res, res);
+        s.onerror = res;
+        document.head.append(s);
+      });
+    }
+    return mathjaxLoading;
+  }
   function typeset(root) {
+    if (!(window.MathJax && MathJax.typesetPromise) && !window.renderMathInElement && mathjaxSrc && root.querySelector('.math'))
+      return loadMathJax().then(() => window.MathJax && MathJax.typesetPromise ? MathJax.typesetPromise([root]).catch(() => {}) : null);
     if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([root]).catch(() => {});
     if (window.renderMathInElement) window.renderMathInElement(root);
     return Promise.resolve();
