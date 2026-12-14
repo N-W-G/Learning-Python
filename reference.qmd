@@ -1,0 +1,393 @@
+---
+title: "Cheat Sheet & Glossary"
+description: "Everything from the course in short – also available in every lesson via the 📖 button."
+engine: markdown
+body-classes: ns-refpage
+---
+
+Open this page from any lesson with the **📖 Look up** button at the bottom left. The tab
+**This chapter so far** there shows the key points of the earlier lessons in the chapter you are in.
+
+## Cheat Sheet
+
+### Printing and input {ab="1"}
+
+```python
+print("Hi", name)        # several values
+print("a", "b", sep="-") # a-b
+print("no newline", end="")
+name = input("Name? ")   # always a str
+```
+
+### Numbers {ab="1"}
+
+| Example | Result | Meaning |
+|---|---|---|
+| `7 + 2` | `9` | plus (`-`, `*` too) |
+| `7 / 2` | `3.5` | division |
+| `7 // 2` | `3` | whole division |
+| `7 % 2` | `1` | remainder |
+| `7 ** 2` | `49` | power |
+
+`round(3.14159, 2)` → `3.14`, `abs(-4)` → `4`
+
+### Types and converting {ab="1"}
+
+```python
+int("42")      # 42
+float("2.5")   # 2.5
+str(7)         # "7"
+type(7)        # <class 'int'>
+```
+
+`input()` always gives a **str** – convert before calculating.
+
+### Indexing and slicing {ab="2"}
+
+```python
+s = "Python"
+s[0]      # "P"
+s[-1]     # "n"  (last)
+s[1:4]    # "yth" (end not included)
+s[:2]     # "Py"
+s[::-1]   # "nohtyP"
+len(s)    # 6
+```
+
+Works the same for lists.
+
+### f-strings {ab="2"}
+
+```python
+f"{name} is {age}"
+f"{price:.2f}"   # 2 decimals
+f"{n:5}"         # width 5
+f"{x + 1}"       # any expression
+```
+
+### String methods {ab="2"}
+
+| Method | Result |
+|---|---|
+| `.strip()` | remove spaces at both ends |
+| `.lower()` / `.upper()` | change case |
+| `.replace(a, b)` | swap `a` for `b` |
+| `.split()` | list of words |
+| `.count(x)` | how often `x` appears |
+| `.startswith(x)` | `True` / `False` |
+| `"-".join(lst)` | glue list together |
+
+Remove **all** spaces: `s.replace(" ", "")`. Methods return a **new** string – store it: `s = s.strip()`.
+
+### Comparisons and logic {ab="3"}
+
+`==  !=  <  <=  >  >=` give `True`/`False`.
+Combine with `and`, `or`, `not`.
+`"a" in "cat"` → `True`
+
+### if / elif / else {ab="3"}
+
+```python
+if score >= 90:
+    grade = "A"
+elif score >= 75:
+    grade = "B"
+else:
+    grade = "C"
+```
+
+Colon at the end, block indented by 4 spaces.
+
+### for and range {ab="4"}
+
+```python
+for i in range(5):        # 0 … 4
+for i in range(2, 10, 2): # 2 4 6 8
+for ch in "abc":          # each letter
+```
+
+### while, break, continue {ab="4"}
+
+```python
+while n > 0:
+    n -= 1
+    if n == 3:
+        continue  # skip rest
+    if n == 1:
+        break     # leave loop
+```
+
+### Lists {ab="5"}
+
+```python
+nums = [3, 1, 2]
+nums.append(4)    # add at end
+nums.insert(0, 9) # add at position
+nums.remove(1)    # first 1 removed
+nums.pop()        # take last out
+nums.sort()       # sorts in place
+sorted(nums)      # new sorted list
+sum(nums), min(nums), max(nums)
+```
+
+### Dictionaries {ab="6"}
+
+```python
+ages = {"Ada": 36}
+ages["Alan"] = 41       # add/change
+ages.get("Bob", 0)      # 0 if missing
+"Ada" in ages           # key there?
+for k, v in ages.items():
+    print(k, v)
+```
+
+### Counting with a dict {ab="6"}
+
+```python
+counts = {}
+for w in words:
+    counts[w] = counts.get(w, 0) + 1
+```
+
+### Sets {ab="6"}
+
+```python
+s = set([1, 2, 2])  # {1, 2}
+a | b   # union
+a & b   # both
+a - b   # in a, not in b
+```
+
+### Functions {ab="7"}
+
+```python
+def area(w, h=1):
+    return w * h
+
+area(3, 4)     # 12
+area(3)        # 3 (h default)
+area(h=2, w=5) # by name
+```
+
+`return` hands back a value; `print` only shows it.
+
+### Tuples and unpacking {ab="8"}
+
+```python
+point = (3, 4)
+x, y = point
+a, b = b, a           # swap
+first, *rest = [1, 2, 3]
+```
+
+### enumerate and zip {ab="8"}
+
+```python
+for i, name in enumerate(names, 1):
+    print(i, name)
+for n, a in zip(names, ages):
+    print(n, a)
+```
+
+### Comprehensions {ab="9"}
+
+```python
+[x * x for x in nums]
+[x for x in nums if x > 0]
+{w: len(w) for w in words}
+{x % 3 for x in nums}
+```
+
+### try / except {ab="10"}
+
+```python
+try:
+    n = int(text)
+except ValueError:
+    n = 0
+else:
+    print("worked")
+finally:
+    print("always")
+```
+
+`raise ValueError("too big")` raises your own error.
+
+### Modules {ab="11"}
+
+```python
+import math
+from random import randint
+math.sqrt(16)      # 4.0
+randint(1, 6)      # dice
+from collections import Counter
+Counter("hello")   # {'l': 2, …}
+```
+
+### Files {ab="12"}
+
+```python
+with open("a.txt", "w") as f:
+    f.write("Hi\n")
+with open("a.txt") as f:
+    for line in f:
+        print(line.strip())
+```
+
+`"w"` overwrites, `"a"` appends, `"r"` reads (default).
+
+### CSV and JSON {ab="12"}
+
+```python
+import csv, json
+with open("d.csv") as f:
+    rows = list(csv.reader(f))
+data = json.loads(text)
+text = json.dumps(data)
+```
+
+### Classes {ab="13"}
+
+```python
+class Dog:
+    def __init__(self, name):
+        self.name = name
+    def bark(self):
+        return self.name + " says woof"
+
+rex = Dog("Rex")
+rex.bark()
+```
+
+### Inheritance {ab="13"}
+
+```python
+class Puppy(Dog):
+    def bark(self):
+        return super().bark() + "!"
+```
+
+### Recursion {ab="14"}
+
+```python
+def fact(n):
+    if n <= 1:        # base case
+        return 1
+    return n * fact(n - 1)
+```
+
+Always need a **base case**, or it never stops.
+
+### lambda and key= {ab="15"}
+
+```python
+sorted(words, key=len)
+sorted(people, key=lambda p: p[1])
+max(nums, key=abs)
+```
+
+### any, all, generators {ab="15"}
+
+```python
+any(x < 0 for x in nums)
+all(x > 0 for x in nums)
+
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+```
+
+## Glossary
+
+### Argument {ab="7"}
+
+The value you pass into a function when calling it. In `area(3, 4)`, `3` and `4` are arguments.
+
+### Base case {ab="14"}
+
+The case in a recursive function that is answered **without** calling itself again. Without it the recursion never ends.
+
+### Boolean {ab="3"}
+
+A value that is either `True` or `False`. Comparisons like `x > 3` give booleans.
+
+### Comprehension {ab="9"}
+
+A short way to build a list, dict or set in one line: `[x * 2 for x in nums]`.
+
+### Dictionary {ab="6"}
+
+A collection of **key → value** pairs, like a phone book: `{"Ada": 36}`. You look things up by key, not by position.
+
+### Exception {ab="10"}
+
+An error that happens while the program runs, e.g. `ValueError` or `ZeroDivisionError`. You can catch it with `try`/`except`.
+
+### f-string {ab="2"}
+
+A string with an `f` in front, where `{…}` is filled with values: `f"Hi {name}"`.
+
+### Function {ab="7"}
+
+A named, reusable block of code. Defined with `def`, run by calling its name with `()`.
+
+### Index {ab="2"}
+
+The position of an item. Python starts counting at **0**; `-1` is the last item.
+
+### Indentation {ab="3"}
+
+The spaces at the start of a line. In Python they decide which lines belong to an `if`, a loop or a function – usually 4 spaces.
+
+### Iterable {ab="4"}
+
+Anything you can loop over with `for`: strings, lists, dicts, `range(…)`, files.
+
+### List {ab="5"}
+
+An ordered, changeable collection: `[3, 1, 2]`. Items are reached by index.
+
+### Loop {ab="4"}
+
+Code that repeats: `for` goes through a collection, `while` repeats as long as a condition is `True`.
+
+### Method {ab="2"}
+
+A function that belongs to a value and is called with a dot: `"hi".upper()`, `nums.append(4)`.
+
+### Module {ab="11"}
+
+A file of ready-made Python code you load with `import`, e.g. `math` or `random`.
+
+### Object {ab="13"}
+
+A value made from a class. It bundles data (attributes) and behaviour (methods).
+
+### Parameter {ab="7"}
+
+The name inside a function definition that receives a value. In `def area(w, h):`, `w` and `h` are parameters.
+
+### Return value {ab="7"}
+
+What a function hands back with `return`. Without `return` a function gives `None`.
+
+### Set {ab="6"}
+
+A collection without duplicates and without order: `{1, 2, 3}`.
+
+### Slice {ab="2"}
+
+A piece of a string or list: `s[1:4]` – from index 1 up to, **not including**, 4.
+
+### String {ab="1"}
+
+Text in quotes: `"hello"` or `'hello'`. Type `str`.
+
+### Tuple {ab="8"}
+
+Like a list, but cannot be changed: `(3, 4)`. Good for fixed pairs like coordinates.
+
+### Variable {ab="1"}
+
+A name that stores a value: `age = 12`. The `=` means "store", not "equals".

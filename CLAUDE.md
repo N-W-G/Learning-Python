@@ -15,6 +15,7 @@ das Repo `Husseinabdulameer11/wire`: Lektionen in Modulen (leicht → schwer) pl
 | `scripts/build_course.py` | pre-render: erzeugt `course.json`, prüft Labels + `engine: markdown` |
 | `_extensions/lernpfad/` | **eigene** Extension: Fortschritt, XP, Erfolge, Streak, Hinweise/Lösung, Toasts. `lernpfad.js/.lua/.css` sind identisch mit `../latex` – Änderungen in beiden Repos übernehmen (nur `_extension.yml` unterscheidet sich) |
 | `_extensions/ctm-assessment/`, `ctm-libs/`, `py-exercise/`, … | **CTM-Assessment-Paket** (AGPL), unverändert installiert per `quarto add https://erasmus-ctm.github.io/ctm-assessment/ctm-assessment.zip` (Version in `ctm-assessment/resolved-repos.json`), bis auf den Patch unten |
+| `_extensions/lernbausteine/` | **eigene** Extension, Dateien identisch mit `../mathe` (dort weiterentwickeln, dann kopieren): 📖-Leiste mit „This chapter so far“ (alles vor der ersten Aufgabe der früheren Lektionen des Moduls), Cheat Sheet + Glossary aus `reference.qmd` (`##` Reiter, `###` Eintrag, `{ab="N"}` ab Modul N), `[term]{.begriff}`; außerdem `.schrittweise`. Doku im Kopf von `lernbausteine.lua` |
 | `feedback.yml` | KI-Feedback-Policy `python-path` (Fehler: erst Fragen/Tipps; gelöst: Tipps für eleganteren Code) |
 | `../_ctm-referenz/` | unveränderte Git-Klone der CTM-Repos (nur zum Nachschlagen/Updaten, nicht Teil der Seite) |
 

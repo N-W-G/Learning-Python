@@ -28,6 +28,8 @@ website:
         href: practice/index.qmd
       - text: "Progress"
         href: progress.qmd
+      - text: "Cheat Sheet"
+        href: reference.qmd
     right:
       # Wird von lernpfad.js mit Streak / XP / Fortschrittsbalken befüllt
       - text: "&nbsp;"
@@ -62,7 +64,17 @@ format:
 
 filters:
   - lernpfad        # zuerst (siehe _extensions/lernpfad/_extension.yml)
+  - lernbausteine   # Nachschlagen (Spickzettel, Glossar, „This chapter so far“), Schritt für Schritt
   - ctm-assessment
+
+# Lernbausteine (eigene Extension, gleiche Dateien wie in ../mathe)
+lernbausteine:
+  fach: Python
+  nachschlagen:
+    seite: reference.html
+    stufe: learn/            # learn/02-strings/… -> Modul 2
+    stufe-name: module
+    titel: Look up
 
 # Einstellungen des CTM-Assessment-Pakets (quarto add https://erasmus-ctm.github.io/ctm-assessment/ctm-assessment.zip)
 py-exercise:
